@@ -1,4 +1,4 @@
-# رحيم والعلم | Rahim and Science | ラヒームとかがく
+# العلم مع رحيم ويزن | Science with Rahim and Yazan | ラヒームとヤザンとかがく
 
 A children's multiplication and division adventure game in Arabic, English and Japanese.
 
