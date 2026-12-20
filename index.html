@@ -24,6 +24,7 @@
   --shadow:0 10px 30px rgba(10,40,70,.28); --r:22px;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+img{max-width:100%}
 html,body{margin:0;padding:0;min-height:100%}
 body{
   font-family:"Baloo Bhaijaan 2","Fredoka","M PLUS Rounded 1c",system-ui,sans-serif;
@@ -41,7 +42,7 @@ h1.title{margin:0;text-align:center;font-size:clamp(2rem,7vw,3.4rem);font-weight
 .subtitle{text-align:center;color:#fff;font-weight:700;font-size:clamp(1rem,3.4vw,1.3rem);text-shadow:0 2px 10px rgba(0,0,0,.5);margin:0}
 .heroRow{display:flex;align-items:flex-end;justify-content:center;gap:6px}
 .heroRow img.rahim{width:clamp(120px,30vw,210px);border-radius:26px;box-shadow:var(--shadow);border:5px solid #fff}
-.heroRow img.usagi{width:clamp(84px,22vw,150px);filter:drop-shadow(0 10px 16px rgba(0,0,0,.35))}
+.heroRow img.usagi{width:clamp(84px,22vw,150px);height:auto;object-fit:contain;filter:drop-shadow(0 10px 16px rgba(0,0,0,.35))}
 .bob{animation:bob 2.2s ease-in-out infinite}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%}
@@ -124,10 +125,10 @@ h1.title{margin:0;text-align:center;font-size:clamp(2rem,7vw,3.4rem);font-weight
 .hintBox{background:#fff8e1;border:3px dashed var(--sun);border-radius:16px;padding:10px;margin-top:10px;font-weight:700;direction:ltr;font-size:1.05rem;word-break:break-word}
 .overlay{position:fixed;inset:0;z-index:50;background:rgba(6,28,52,.62);display:flex;align-items:center;justify-content:center;padding:10px;padding-bottom:max(10px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
 .overlayCard{background:#fff;border-radius:26px;box-shadow:var(--shadow);padding:16px 14px;max-width:520px;width:100%;text-align:center;max-height:calc(100dvh - 20px);overflow-y:auto;overflow-x:hidden}
-.usagiJump{width:min(220px,58vw);animation:jumpIn 1s cubic-bezier(.2,1.6,.4,1) both}
+.usagiJump{width:min(150px,40vw);height:auto;object-fit:contain;animation:jumpIn 1s cubic-bezier(.2,1.6,.4,1) both}
 /* End-of-level / result card: always fits a phone screen, nothing clipped */
 .resultCard{display:flex;flex-direction:column;align-items:center;gap:6px}
-.resultCard .usagiJump{width:min(150px,40vw);border-radius:22px}
+.resultCard .celebrateImg,.resultCard .usagiJump,.resultCard .usagiHop{width:min(132px,34vw);height:auto;max-height:24dvh;object-fit:contain;border-radius:22px;flex:none}
 .resultCard .speech{margin:2px 0;width:100%;font-size:clamp(1.08rem,4.8vw,1.45rem);padding:11px 12px;overflow-wrap:break-word}
 .resultCard .hostBar{max-width:100%;padding:6px 10px}
 .resultCard .hostBar img{width:48px;height:48px}
@@ -137,7 +138,7 @@ h1.title{margin:0;text-align:center;font-size:clamp(2rem,7vw,3.4rem);font-weight
 .resultBtns .btn{min-height:54px;font-size:1.05rem;padding:10px 8px;width:100%}
 .resultBtns .btn.wide{grid-column:1/-1;font-size:1.18rem}
 @media(max-height:640px){
-  .resultCard .usagiJump{width:min(104px,30vw)}
+  .resultCard .celebrateImg,.resultCard .usagiJump,.resultCard .usagiHop{width:min(96px,28vw)}
   .resultCard .hostBar{display:none}
   .resultCard .speech{font-size:1.02rem;padding:8px 10px}
   .resultCard .starRow{font-size:1.8rem}
@@ -256,7 +257,7 @@ body.reduced *{transition:none!important}
 .transFX{position:fixed;inset:0;z-index:65;pointer-events:none;overflow:hidden}
 .transFX .tStar{position:absolute;top:0;color:#ffd93c;text-shadow:0 0 12px #ffb03a;animation:starFall .9s ease-in both}
 @keyframes starFall{from{transform:translateY(-6vh) rotate(0);opacity:0}25%{opacity:1}to{transform:translateY(48vh) rotate(200deg);opacity:0}}
-.transUsagi{position:absolute;bottom:10vh;left:-20vw;width:min(150px,34vw);animation:usagiCross .95s cubic-bezier(.3,.7,.4,1) both;filter:drop-shadow(0 12px 18px rgba(0,0,0,.4))}
+.transUsagi{position:absolute;bottom:10vh;left:-20vw;width:min(120px,30vw);height:auto;object-fit:contain;animation:usagiCross .95s cubic-bezier(.3,.7,.4,1) both;filter:drop-shadow(0 12px 18px rgba(0,0,0,.4))}
 @keyframes usagiCross{0%{transform:translate(0,0) rotate(-6deg)}30%{transform:translate(40vw,-17vh) rotate(5deg)}55%{transform:translate(64vw,0) rotate(-4deg)}80%{transform:translate(90vw,-13vh) rotate(4deg)}100%{transform:translate(126vw,0) rotate(-3deg)}}
 [dir="rtl"] .transUsagi{left:auto;right:-20vw;animation-name:usagiCrossR}
 @keyframes usagiCrossR{0%{transform:translate(0,0) scaleX(-1) rotate(-6deg)}30%{transform:translate(-40vw,-17vh) scaleX(-1) rotate(5deg)}55%{transform:translate(-64vw,0) scaleX(-1) rotate(-4deg)}80%{transform:translate(-90vw,-13vh) scaleX(-1) rotate(4deg)}100%{transform:translate(-126vw,0) scaleX(-1) rotate(-3deg)}}
@@ -266,7 +267,7 @@ body.reduced *{transition:none!important}
 .homeTrio{display:flex;align-items:flex-end;justify-content:center;gap:8px;margin-bottom:6px}
 .homeTrio img{cursor:pointer}
 .homeTrio .tFace{width:clamp(100px,26vw,172px);aspect-ratio:1;object-fit:cover;border-radius:30px;border:5px solid #fff;box-shadow:var(--shadow)}
-.homeTrio .tUsagi{width:clamp(78px,20vw,136px);filter:drop-shadow(0 10px 16px rgba(0,0,0,.4))}
+.homeTrio .tUsagi{width:clamp(78px,20vw,136px);height:auto;object-fit:contain;filter:drop-shadow(0 10px 16px rgba(0,0,0,.4))}
 .wave{animation:wave 2.6s ease-in-out infinite;transform-origin:bottom center}
 .wave2{animation:wave 2.6s ease-in-out .5s infinite;transform-origin:bottom center}
 @keyframes wave{0%,100%{transform:rotate(-2.5deg) translateY(0)}50%{transform:rotate(2.5deg) translateY(-7px)}}
@@ -914,7 +915,7 @@ function showInstallHelp(){
   var L=t();
   var ov=document.createElement("div");ov.className="overlay";ov.id="installOverlay";
   ov.innerHTML='<div class="overlayCard resultCard">'+
-    '<img class="usagiJump" src="'+USAGI+'" alt="Usagi">'+
+    '<img class="usagiJump celebrateImg" src="'+USAGI+'" alt="Usagi">'+
     '<div class="speech">'+esc(L.installTitle)+'</div>'+
     '<p style="font-weight:700;margin:4px 0">'+esc(L.installIntro)+'</p>'+
     '<ul class="installSteps">'+L.installSteps.map(function(s){
@@ -1795,7 +1796,7 @@ function showLevelIntro(stageIdx,done){
   var i=0;
   var ov=document.createElement("div");ov.className="overlay";ov.id="introOverlay";
   ov.innerHTML='<div class="overlayCard resultCard">'+
-    '<img class="usagiJump" src="'+host.img+'" alt="'+esc(host[profile.lang])+'" style="border-radius:22px">'+
+    '<img class="usagiJump celebrateImg" src="'+host.img+'" alt="'+esc(host[profile.lang])+'" style="border-radius:22px">'+
     '<div class="hname" style="font-weight:800;opacity:.65">'+esc(host[profile.lang])+'</div>'+
     '<div class="speech" id="introSpeech"></div>'+
     '<div class="resultBtns">'+
@@ -1971,7 +1972,7 @@ function showUsagi(stageIdx,stars,newFriends){
   }).join("");
   var ov=document.createElement("div");ov.className="overlay";ov.id="usagiOverlay";
   ov.innerHTML='<div class="overlayCard resultCard">'+
-    '<img class="usagiJump" src="'+USAGI+'" alt="Usagi">'+
+    '<img class="usagiJump celebrateImg" src="'+USAGI+'" alt="Usagi">'+
     '<div class="speech">'+esc(L.usagiSay(done,next,profile.player.name))+'</div>'+
     hostBarHTML(hostForStage(stageIdx),L.hostCelebrate(profile.player.name))+
     '<div class="starRow">'+starStr+'</div>'+
@@ -2251,7 +2252,7 @@ function startRace(mode,set,d1,d2){
     sndFanfare();confetti();speak(msg,"usagi");
     var ov=document.createElement("div");ov.className="overlay";
     ov.innerHTML='<div class="overlayCard resultCard">'+
-      '<img class="usagiJump" src="'+USAGI+'" alt="Usagi">'+
+      '<img class="usagiJump celebrateImg" src="'+USAGI+'" alt="Usagi">'+
       '<div class="speech">'+esc(msg)+'</div>'+
       hostBarHTML(HOSTS[questions.length%HOSTS.length],L.hostResult(a.score===b.score?"":(a.score>b.score?a.name:b.name)))+
       '<div style="font-size:1.3rem;font-weight:800;direction:ltr">'+esc(a.name)+' '+a.score+' — '+b.score+' '+esc(b.name)+'</div>'+
