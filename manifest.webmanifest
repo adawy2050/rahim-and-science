@@ -1,0 +1,39 @@
+{
+  "name": "العلم مع رحيم ويزن | Science with Rahim and Yazan",
+  "short_name": "العلم ويزن",
+  "description": "لعبة جمع وطرح وضرب وقسمة للأطفال من مصر إلى اليابان. A children maths adventure from Egypt to Japan.",
+  "lang": "ar",
+  "dir": "rtl",
+  "display": "standalone",
+  "orientation": "any",
+  "scope": "./",
+  "start_url": "./index.html",
+  "theme_color": "#0b3b6e",
+  "background_color": "#021a3f",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
