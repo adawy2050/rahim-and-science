@@ -398,6 +398,23 @@ h1.title{animation:titleFloat 4.5s ease-in-out infinite}
 .voiceTestBtn{flex:none;width:74px;border-radius:var(--r);background:rgba(255,255,255,.94);
   box-shadow:var(--shadow);font-size:1.7rem;border:4px solid rgba(255,255,255,.65)}
 .voiceTestBtn:active{transform:scale(.94)}
+.voicePanel{background:rgba(255,255,255,.96);color:var(--ink);border-radius:var(--r);
+  box-shadow:var(--shadow);padding:14px 16px;margin:14px auto 4px;max-width:560px;width:100%;
+  text-align:start;font-size:.98rem;line-height:1.55}
+.voicePanel h2{font-size:1.08rem;margin:0 0 8px}
+.voiceRow{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;padding:7px 10px;border-radius:12px;background:#eef6fb;margin-top:6px}
+.voiceRow .vLabel{font-weight:800;white-space:nowrap}
+.voiceRow .vName{overflow-wrap:anywhere}
+.voiceRow.missing{background:#ffe3e3;color:#7a1020}
+.voiceSteps{margin-top:10px;background:#fff8e1;border-radius:12px;padding:10px 12px}
+.voiceSteps b{display:block;margin-bottom:4px}
+.voiceSteps li{margin:3px 0}
+.voiceNotice{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  z-index:90;width:min(560px,calc(100vw - 24px));max-height:62dvh;overflow:auto;background:#fff;color:var(--ink);
+  border-radius:18px;box-shadow:0 14px 40px rgba(0,0,0,.4);padding:16px 18px;text-align:start;line-height:1.6;font-size:1rem}
+.voiceNotice .vnTitle{font-weight:900;font-size:1.08rem;color:#a61e4d;margin-bottom:6px}
+.voiceNotice button{margin-top:10px;position:sticky;bottom:0}
+.voiceNotice .voiceSteps{font-size:.93rem}
 @media(prefers-reduced-motion:reduce){
   #ambient{display:none!important}
   h1.title,.homeHero,.homeHero::before,.bigCard,.bigCard::after,.envCard,.stageBtn,.charCard,
@@ -938,6 +955,39 @@ T.ar.voiceSample="أهلًا يا بطل! ده صوتك المصري. يلا ن�
 T.en.voiceSample="Hi, hero! This is your American English voice. Let's play and learn together!";
 T.ja.voiceSample="こんにちは、ヒーロー！ 日本語の こえだよ。いっしょに あそんで まなぼう！";
 T.ar.voiceName="العربي المصري 🇪🇬"; T.en.voiceName="American English 🇺🇸"; T.ja.voiceName="日本語 🇯🇵";
+/* Voice status: which device voice speaks each language, and what to do
+   when a language has no voice on this device at all. */
+T.ar.voicePanelTitle="أصوات الجهاز 🔊 — مين بيكلّمك بكل لغة؟";
+T.en.voicePanelTitle="Device voices 🔊 — who speaks each language?";
+T.ja.voicePanelTitle="この きかいの こえ 🔊 — ことばごとの こえ";
+T.ar.voiceUsing=function(name,tag){return "الصوت المستخدم: "+name+" ("+tag+")";};
+T.en.voiceUsing=function(name,tag){return "Voice used: "+name+" ("+tag+")";};
+T.ja.voiceUsing=function(name,tag){return "つかう こえ："+name+"（"+tag+"）";};
+T.ar.voiceLoading="لسه بنحمّل أصوات الجهاز…";
+T.en.voiceLoading="Still loading this device's voices…";
+T.ja.voiceLoading="こえを よみこみ中…";
+T.ar.voiceMissing=function(label){return "⚠️ مفيش صوت "+label+" على الجهاز ده، فمش هنطق اللغة دي بصوت لغة تانية. ثبّت صوتها من الخطوات اللي تحت وهتشتغل على طول.";};
+T.en.voiceMissing=function(label){return "⚠️ This device has no "+label+" voice, so we won't read that language with another language's voice. Install its voice with the steps below and it will work right away.";};
+T.ja.voiceMissing=function(label){return "⚠️ この きかいには "+label+" の こえが ないので、ほかの ことばの こえでは よみません。下の てじゅんで こえを いれてね。";};
+T.ar.voiceInstallTitle="إزاي تثبّت صوت عربي (مصري) على جهازك؟";
+T.en.voiceInstallTitle="How to install the missing voice (e.g. Arabic — Egypt) on your device";
+T.ja.voiceInstallTitle="たりない こえ（たとえば アラビアご・エジプト）の いれかた";
+T.ar.voiceInstallSteps=[
+ "🤖 أندرويد: الإعدادات ← الإدارة العامة أو النظام ← اللغة والإدخال ← تحويل النص إلى كلام ← إعدادات محرك Google ← تثبيت بيانات الصوت ← العربية (مصر) ونزّلها.",
+ "🍎 آيفون وآيباد: الإعدادات ← تسهيلات الاستخدام ← المحتوى المنطوق ← الأصوات ← العربية ← مصر، ونزّل صوتًا.",
+ "🪟 ويندوز: الإعدادات ← الوقت واللغة ← الكلام ← إضافة أصوات ← العربية (مصر) وثبّتها.",
+ "بعد التثبيت اقفل اللعبة وافتحها تاني (أو حدّث الصفحة)، وبعدين جرّب الصوت 🔊"];
+T.en.voiceInstallSteps=[
+ "🤖 Android: Settings → General management (or System) → Language & input → Text-to-speech → Google engine settings → Install voice data → Arabic (Egypt), then download it.",
+ "🍎 iPhone & iPad: Settings → Accessibility → Spoken Content → Voices → Arabic → Egypt, then download a voice.",
+ "🪟 Windows: Settings → Time & language → Speech → Add voices → Arabic (Egypt), then install it.",
+ "After installing, close and reopen the game (or reload the page), then test the voice 🔊"];
+T.ja.voiceInstallSteps=[
+ "🤖 Android：設定 → 一般管理（またはシステム）→ 言語と入力 → テキスト読み上げ → Google エンジンの設定 → 音声データをインストール → アラビア語（エジプト）をダウンロード。",
+ "🍎 iPhone・iPad：設定 → アクセシビリティ → 読み上げコンテンツ → 声 → アラビア語 → エジプト の声をダウンロード。",
+ "🪟 Windows：設定 → 時刻と言語 → 音声認識 → 音声を追加 → アラビア語（エジプト）をインストール。",
+ "いれたら ゲームを とじて 開きなおして（ページを さいよみこみして）、こえを ためしてね 🔊"];
+T.ar.voiceClose="تمام، فهمت ✓"; T.en.voiceClose="Got it ✓"; T.ja.voiceClose="わかった ✓";
 
 /* ---------- state & persistence: one saved profile per player ----------
    Every player (Rahim, Yazan, anyone) has their own profile: name, age,
@@ -1027,7 +1077,7 @@ function save(){
     localStorage.setItem(LS_KEY,JSON.stringify(profile));
   }catch(e){}
 }
-function setActivePlayer(p){profile=p;store.activeId=p.id;save();}
+function setActivePlayer(p){stopSpeak();profile=p;store.activeId=p.id;save();}
 function addPlayer(lang){
   var p=blankProfile(lang||profile.lang);
   if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)p.reduced=true;
@@ -1161,13 +1211,17 @@ var audioUnlocked=false;
   document.addEventListener(ev,function(){audioUnlocked=true;},{once:true,passive:true});
 });
 /* ---------- voices: Egyptian Arabic, American English, Japanese ----------
-   Locale always wins: ar-EG first, then any Arabic; en-US first, then
-   any English; ja-JP first, then any Japanese. Inside one locale the
-   most natural device voice wins. Spoken Arabic numbers are written
-   out as Egyptian words (اتنين، تلاتة، حداشر…) so the dialect is right
-   even when the device only has a non-Egyptian Arabic voice. */
+   STRICT same-language rule: text is only ever spoken by a voice of the
+   same language — ar-EG first, then any Arabic; en-US first, then any
+   English; ja-JP first, then any Japanese. If the device has no voice
+   for a language (e.g. a Japanese phone with no Arabic voice), that
+   language stays silent and we show how to install its voice instead
+   of letting the browser read it with the default foreign voice.
+   Inside one locale the most natural device voice wins. Spoken Arabic
+   numbers are written out as Egyptian words (اتنين، تلاتة، حداشر…) so
+   the dialect is right even with a non-Egyptian Arabic voice. */
 var LOCALE={ar:"ar-EG",en:"en-US",ja:"ja-JP"};
-var voiceCache={};
+var LANG_LABEL={ar:"العربي المصري 🇪🇬 (ar-EG)",en:"American English 🇺🇸 (en-US)",ja:"日本語 🇯🇵 (ja-JP)"};
 var GOOD_VOICES={
   ar:["salma","shakir","hoda","laila","tarek","google العربية"],
   en:["aria","jenny","guy","samantha","alex","zira","david","google us english","emma","brian","joanna"],
@@ -1193,24 +1247,83 @@ function voiceScore(v,lang){
   if(v.default)score+=10;
   return score;
 }
-function bestVoice(lang){
-  if(!("speechSynthesis" in window))return null;
-  if(voiceCache[lang])return voiceCache[lang];
-  var voices=[];
-  try{voices=speechSynthesis.getVoices()||[];}catch(e){}
-  if(!voices.length)return null; /* list still loading; never cache empty */
+/* Always re-read the device voice list: it loads asynchronously and
+   grows when the user installs a new voice, so a cached pick can go
+   stale (or cache a list that had no Arabic voice yet). */
+function refreshVoices(){
+  if(!("speechSynthesis" in window))return [];
+  try{return speechSynthesis.getVoices()||[];}catch(e){return [];}
+}
+/* Pick the best voice OF THE SAME LANGUAGE from a voice list, or null.
+   A voice of any other language scores -1 and can never be picked. */
+function bestVoice(lang,voices){
+  if(!voices)voices=refreshVoices();
   var best=null,bestScore=-1;
   voices.forEach(function(v){
     var s=voiceScore(v,lang);
     if(s>bestScore){bestScore=s;best=v;}
   });
-  if(best)voiceCache[lang]=best;
   return best;
+}
+/* ok = a same-language voice exists; missing = the device list loaded
+   and has none; loading = the list has not arrived yet. If the list is
+   still empty a few seconds after opening, the device simply has no
+   voices to offer, so report missing instead of loading forever. */
+var voicesSettled=false;
+setTimeout(function(){voicesSettled=true;updateVoicePanels();},4000);
+function voiceStatus(lang){
+  var voices=refreshVoices();
+  var v=bestVoice(lang,voices);
+  if(v)return{state:"ok",voice:v};
+  return{state:(voices.length||voicesSettled)?"missing":"loading",voice:null};
+}
+function voiceStepsHTML(){
+  var L=t();
+  return '<div class="voiceSteps"><b>'+esc(L.voiceInstallTitle)+'</b><ul style="margin:0;padding-inline-start:20px">'+
+    L.voiceInstallSteps.map(function(s){return '<li>'+esc(s)+'</li>';}).join("")+'</ul></div>';
+}
+function voicePanelInnerHTML(){
+  var L=t(),anyMissing=false;
+  var rows=["ar","en","ja"].map(function(lang){
+    var st=voiceStatus(lang);
+    if(st.state==="missing")anyMissing=true;
+    var detail=st.state==="ok"?esc(L.voiceUsing(st.voice.name||"",st.voice.lang||LOCALE[lang]))
+      :st.state==="loading"?esc(L.voiceLoading)
+      :esc(L.voiceMissing(LANG_LABEL[lang]));
+    return '<div class="voiceRow'+(st.state==="missing"?" missing":"")+'">'+
+      '<span class="vLabel">'+esc(LANG_LABEL[lang])+'</span>'+
+      '<span class="vName">'+detail+'</span></div>';
+  }).join("");
+  return '<h2>'+esc(L.voicePanelTitle)+'</h2>'+rows+(anyMissing?voiceStepsHTML():"");
+}
+function voicePanelHTML(){
+  return '<div class="voicePanel" data-voice-panel>'+voicePanelInnerHTML()+'</div>';
+}
+function updateVoicePanels(){
+  document.querySelectorAll("[data-voice-panel]").forEach(function(p){
+    p.innerHTML=voicePanelInnerHTML();
+  });
+}
+/* Clear, in-page explanation when a language has no voice here. */
+function showVoiceNotice(lang){
+  updateVoicePanels();
+  var old=document.getElementById("voiceNotice");
+  if(old)old.remove();
+  var L=t(),box=document.createElement("div");
+  box.className="voiceNotice";box.id="voiceNotice";box.setAttribute("role","alert");
+  box.innerHTML='<div class="vnTitle">'+esc(L.voiceMissing(LANG_LABEL[lang]))+'</div>'+
+    voiceStepsHTML()+
+    '<button class="btn teal" id="voiceNoticeClose">'+esc(L.voiceClose)+'</button>';
+  document.body.appendChild(box);
+  var closeBtn=box.querySelector("#voiceNoticeClose");
+  if(closeBtn)closeBtn.onclick=function(){box.remove();sndClick();};
 }
 if("speechSynthesis" in window){
   try{
-    speechSynthesis.getVoices(); /* nudge the browser to load the list */
-    speechSynthesis.onvoiceschanged=function(){voiceCache={};};
+    refreshVoices(); /* nudge the browser to load the list */
+    var onVoices=function(){refreshVoices();updateVoicePanels();};
+    if(speechSynthesis.addEventListener)speechSynthesis.addEventListener("voiceschanged",onVoices);
+    else speechSynthesis.onvoiceschanged=onVoices;
   }catch(e){}
 }
 /* Every character has their own little voice. */
@@ -1278,34 +1391,65 @@ function spokenQuestion(q){
            .replace(/=/g,"equals");
   return (q.kind==="missing"?"What number goes in the box? ":"What is ")+body+"?";
 }
+/* Bumped on every speak/stop so a pending retry (waiting for the voice
+   list) can never talk after the language changed or speech stopped. */
+var speakToken=0;
 function speak(text,persona,opts){
   opts=opts||{};
   var lang=opts.lang||profile.lang;
-  if(!audioUnlocked||!("speechSynthesis" in window))return;
-  if(!opts.force&&(!profile.voice||profile.muted))return;
-  try{
-    speechSynthesis.cancel();
-    var clean=spokenText(text,lang);
-    if(!clean)return;
-    /* Short chunks: some browsers cut off one very long utterance. */
-    var chunks=clean.match(/[^.!؟?]+[.!؟?]?/g)||[clean];
-    var v=bestVoice(lang),per=PERSONA[persona]||{pitch:1.12,rate:.98};
-    var baseRate=lang==="ja"?.95:lang==="ar"?.95:.98;
-    chunks.forEach(function(chunk){
-      chunk=chunk.trim();if(!chunk)return;
-      var u=new SpeechSynthesisUtterance(chunk);
-      u.lang=v?v.lang:LOCALE[lang];
-      if(v)u.voice=v;
-      u.rate=Math.max(.72,Math.min(1.12,baseRate*per.rate));
-      u.pitch=Math.max(.6,Math.min(1.55,per.pitch));
-      speechSynthesis.speak(u);
-    });
-  }catch(e){}
+  if(!audioUnlocked||!("speechSynthesis" in window))return false;
+  if(!opts.force&&(!profile.voice||profile.muted))return false;
+  var clean=spokenText(text,lang);
+  if(!clean)return false;
+  var token=speakToken=(speakToken||0)+1;
+  try{speechSynthesis.cancel();}catch(e){}
+  var attempt=function(triesLeft){
+    if(token!==speakToken)return; /* superseded or language switched */
+    /* Refresh the list right before speaking, every time. */
+    var voices=refreshVoices();
+    var v=bestVoice(lang,voices);
+    if(!v){
+      if(!voices.length&&triesLeft>0){
+        /* List still loading: wait a moment, then look again. */
+        setTimeout(function(){attempt(triesLeft-1);},350);
+        return;
+      }
+      /* No same-language voice on this device: stay silent rather than
+         read e.g. Arabic with the default Japanese voice. */
+      if(opts.notify||opts.force)showVoiceNotice(lang);
+      else updateVoicePanels();
+      return;
+    }
+    var stale=document.getElementById("voiceNotice");
+    if(stale)stale.remove();
+    try{
+      /* Short chunks: some browsers cut off one very long utterance. */
+      var chunks=clean.match(/[^.!؟?]+[.!؟?]?/g)||[clean];
+      var per=PERSONA[persona]||{pitch:1.12,rate:.98};
+      var baseRate=lang==="ja"?.95:lang==="ar"?.95:.98;
+      chunks.forEach(function(chunk){
+        chunk=chunk.trim();if(!chunk)return;
+        var u=new SpeechSynthesisUtterance(chunk);
+        u.lang=LOCALE[lang]; /* exact: ar-EG / en-US / ja-JP */
+        u.voice=v;           /* always a voice of that same language */
+        u.rate=Math.max(.72,Math.min(1.12,baseRate*per.rate));
+        u.pitch=Math.max(.6,Math.min(1.55,per.pitch));
+        speechSynthesis.speak(u);
+      });
+    }catch(e){}
+  };
+  attempt(5);
+  return true;
 }
 function speakSample(lang){
-  speak(T[lang].voiceSample,"usagi",{lang:lang,force:true});
+  speak(T[lang].voiceSample,"usagi",{lang:lang,force:true,notify:true});
 }
-function stopSpeak(){try{if("speechSynthesis" in window)speechSynthesis.cancel();}catch(e){}}
+function stopSpeak(){
+  speakToken=(speakToken||0)+1; /* also cancels any pending voice-list retry */
+  try{if("speechSynthesis" in window)speechSynthesis.cancel();}catch(e){}
+  var n=document.getElementById("voiceNotice");
+  if(n)n.remove();
+}
 function hostBarHTML(host,text,id){
   return '<div class="hostBar" '+(id?'id="'+id+'"':"")+'>'+
     '<img class="hostJump" data-persona="'+host.id+'" role="button" tabindex="0" src="'+host.img+'" alt="'+esc(host[profile.lang])+'">'+
@@ -1534,9 +1678,10 @@ function wireLangDock(root){
 }
 function setLang(lang){
   if(profile.lang===lang){sndClick();return;}
+  stopSpeak(); /* never let the old language keep talking */
   profile.lang=lang;save();applyLang();sndGood();burst(window.innerWidth/2,110);
   rerenderCurrent();
-  speak(t().langHello,"usagi");
+  speak(t().langHello,"usagi",{notify:true});
 }
 function rerenderCurrent(){
   var c=currentScreen;
@@ -1888,10 +2033,10 @@ function showLanguage(){
     '<button class="voiceTestBtn" data-voice-test="en" aria-label="Test the American English voice">🔊</button></div>'+
     '<div class="langRow"><button class="bigCard langCard ja" data-lang="ja" style="min-height:96px"><span class="n1">日本語 🇯🇵</span><small>Japanese from Japan · ja-JP</small></button>'+
     '<button class="voiceTestBtn" data-voice-test="ja" aria-label="日本語の こえを ためす">🔊</button></div>'+
-    '</div></div>';
+    '</div>'+voicePanelHTML()+'</div>';
   app.querySelectorAll("[data-lang]").forEach(function(b){
-    b.onclick=function(){profile.lang=b.getAttribute("data-lang");save();applyLang();sndGood();
-      showHome();speak(t().langHello,"usagi");};
+    b.onclick=function(){stopSpeak();profile.lang=b.getAttribute("data-lang");save();applyLang();sndGood();
+      showHome();speak(t().langHello,"usagi",{notify:true});};
   });
   app.querySelectorAll("[data-voice-test]").forEach(function(b){
     b.onclick=function(){burstAt(b);speakSample(b.getAttribute("data-voice-test"));};
@@ -1949,7 +2094,7 @@ function showHome(){
     '<button class="chip" id="voiceTestBtn">'+L.voiceTest+'</button>'+
     '<button class="btn ghost" id="editPlayerBtn" style="min-height:48px">✏️ '+L.editPlayer+'</button>'+
     '<button class="btn ghost" id="switchPlayerBtn" style="min-height:48px">'+L.switchPlayer+'</button>'+
-    installButtonHTML()+'</div>'+
+    installButtonHTML()+'</div>'+voicePanelHTML()+
     '<p class="footerNote">'+esc(L.envNow(envName))+' · '+L.savedNote+'</p>'+
     '<button class="btn ghost" id="resetBtn" style="font-size:.95rem;min-height:44px;padding:8px 20px">'+L.reset+'</button>'+
     '</div>';
