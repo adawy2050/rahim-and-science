@@ -605,6 +605,59 @@ body.reduced .prizeBarFill{transition:none!important}
 .platHow{color:#fff;font-weight:700;text-shadow:0 2px 8px rgba(0,0,0,.55);text-align:center;max-width:760px;line-height:1.55}
 @media(max-width:480px){.platBtn{width:68px;height:68px}.platBtn.jump{width:84px;height:84px}}
 
+/* ===== home: the jumping adventure, big and first ===== */
+.jumpHero{position:relative;overflow:hidden;width:100%;min-height:156px;border-radius:30px;
+  padding:20px 22px 38px;display:flex;align-items:center;gap:18px;text-align:start;color:#fff;
+  background:linear-gradient(150deg,#1db954 0%,#0ea5a4 52%,#12809e 100%);
+  border:5px solid #fff;box-shadow:0 14px 34px rgba(10,40,70,.4),inset 0 -8px 0 rgba(0,0,0,.16);
+  animation:cardIn .55s cubic-bezier(.2,1.25,.35,1) both,pulseRing 1.9s ease-in-out .7s infinite;
+  transition:transform .16s cubic-bezier(.2,1.4,.4,1),filter .16s}
+.jumpHero:active{transform:scale(.98)}
+@media(hover:hover){.jumpHero:hover{transform:translateY(-4px) scale(1.01);filter:brightness(1.06)}}
+.jumpHero::before{content:"✦  ★  ✦  ★  ✦";position:absolute;top:8px;inset-inline:0;text-align:center;
+  letter-spacing:1.6em;color:rgba(255,233,168,.85);font-size:.9rem;pointer-events:none}
+.jumpHeroIcon{position:relative;flex:none;width:104px;height:104px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#fff8e1,#ffd93c 68%,#ffb03a);
+  border:5px solid #fff;box-shadow:0 10px 22px rgba(0,0,0,.3);
+  display:flex;align-items:center;justify-content:center;font-size:3.9rem;line-height:1;
+  animation:jumpHeroHop 1.15s cubic-bezier(.3,.7,.4,1) infinite}
+.jumpHeroIcon .jumpArrow{position:absolute;top:-20px;inset-inline-end:-14px;font-size:2rem;
+  filter:drop-shadow(0 3px 4px rgba(0,0,0,.35));animation:jumpArrowBob 1.15s ease-in-out infinite}
+@keyframes jumpHeroHop{0%,100%{transform:translateY(5px) scale(1.04,.94)}
+  38%{transform:translateY(-17px) scale(.98,1.04) rotate(-4deg)}
+  62%{transform:translateY(-13px) rotate(3deg)}82%{transform:translateY(2px) scale(1.02,.97)}}
+@keyframes jumpArrowBob{0%,100%{transform:translateY(4px)}45%{transform:translateY(-7px)}}
+.jumpHeroText{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:5px;position:relative;z-index:1}
+.jumpHeroTitle{font-size:clamp(1.95rem,7.6vw,3rem);font-weight:800;line-height:1.15;
+  text-shadow:0 3px 0 rgba(0,0,0,.2),0 8px 22px rgba(0,0,0,.35);overflow-wrap:anywhere}
+.jumpHeroSub{font-size:clamp(1.02rem,4.2vw,1.28rem);font-weight:700;line-height:1.4;opacity:.97}
+.jumpHeroBadges{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:5px}
+.luckyBlock{display:inline-flex;align-items:center;gap:7px;background:linear-gradient(180deg,#ffb03a,#f07d00);
+  color:#fff;border:3px solid #fff;border-radius:14px;padding:4px 13px;font-weight:800;font-size:1.18rem;
+  direction:ltr;unicode-bidi:isolate;box-shadow:0 5px 0 #b95a00,0 9px 16px rgba(0,0,0,.28);
+  animation:luckyBob 1.15s ease-in-out .28s infinite}
+.luckyBlock .qmark{font-size:1.55rem;line-height:1;text-shadow:0 2px 0 rgba(0,0,0,.25)}
+@keyframes luckyBob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(2deg)}}
+.coinBadge{display:inline-flex;align-items:center;gap:2px;background:rgba(255,255,255,.95);
+  border:3px solid #ffd93c;border-radius:999px;padding:4px 13px;font-size:1.22rem;line-height:1.3;
+  box-shadow:0 5px 0 rgba(20,60,90,.3);animation:coinTwinkle 1.6s ease-in-out infinite}
+@keyframes coinTwinkle{0%,100%{transform:scale(1)}50%{transform:scale(1.07) rotate(-1.5deg)}}
+.jumpGround{position:absolute;inset-inline:0;bottom:0;height:24px;pointer-events:none;
+  background:
+    repeating-linear-gradient(90deg,rgba(255,255,255,.28) 0 3px,transparent 3px 46px),
+    linear-gradient(180deg,#57cc5e 0 9px,#2f9e44 9px 13px,#9c6642 13px 24px);
+  border-top:3px solid rgba(255,255,255,.65)}
+@media(max-width:560px){
+  .jumpHero{min-height:148px;padding:18px 16px 36px;gap:13px;border-radius:26px}
+  .jumpHeroIcon{width:82px;height:82px;font-size:3.1rem;border-width:4px}
+  .jumpHeroIcon .jumpArrow{top:-17px;inset-inline-end:-10px;font-size:1.6rem}
+}
+@media(prefers-reduced-motion:reduce){
+  .jumpHero,.jumpHeroIcon,.jumpHeroIcon .jumpArrow,.luckyBlock,.coinBadge{animation:none!important}
+}
+body.reduced .jumpHero,body.reduced .jumpHeroIcon,body.reduced .jumpHeroIcon .jumpArrow,
+body.reduced .luckyBlock,body.reduced .coinBadge{animation:none!important}
+
 </style>
 </head>
 <body>
@@ -3563,6 +3616,18 @@ function showHome(){
   var envName=typeof profile.env==="number"?ENV_META[profile.env][profile.lang]:L.envAuto;
   app.innerHTML='<div class="wrap">'+topBar(playerChipHTML()+
       '<button class="chip" id="diffBtn">'+d.icon+" "+d[profile.lang]+'</button>')+
+    '<button class="jumpHero" id="mPlatform" aria-label="'+esc(L.platformTitle)+'">'+
+      '<span class="jumpHeroIcon" aria-hidden="true">🏃<span class="jumpArrow">⬆️</span></span>'+
+      '<span class="jumpHeroText">'+
+        '<span class="jumpHeroTitle">'+esc(L.platformTitle)+'</span>'+
+        '<span class="jumpHeroSub">'+esc(L.platformSub)+'</span>'+
+        '<span class="jumpHeroBadges" aria-hidden="true">'+
+          '<span class="luckyBlock"><span class="qmark">؟</span>×2</span>'+
+          '<span class="coinBadge">🪙🪙🪙</span>'+
+        '</span>'+
+      '</span>'+
+      '<span class="jumpGround" aria-hidden="true"></span>'+
+    '</button>'+
     '<div class="homeHero">'+
       '<div class="homeTrio">'+
         '<img class="tFace wave" data-persona="rahim" role="button" tabindex="0" src="'+RAHIM+'" alt="Rahim">'+
@@ -3595,7 +3660,6 @@ function showHome(){
       '<button class="bigCard" id="m2P" style="background:linear-gradient(160deg,#e8590c,#ff922b)"><span class="ic">👥</span><span class="n1">'+L.twoP+'</span><small>'+L.twoPD+'</small></button>'+
       '<button class="bigCard" id="mFriends" style="background:linear-gradient(160deg,#c2255c,#ff6b9d)"><span class="ic">💛</span><span class="n1">'+L.friends+'</span><small>'+L.friendsCount(profile.friends.length,FRIENDS.length)+'</small></button>'+
       '<button class="bigCard" id="mShop" style="background:linear-gradient(160deg,#f5a623,#ff8a1e)"><span class="ic">🛒</span><span class="n1">'+esc(L.shopTitle)+'</span><small>🪙 '+esc(fmtCoins(coinsOf(profile),profile.lang))+'</small></button>'+
-      '<button class="bigCard" id="mPlatform" style="background:linear-gradient(160deg,#2fbf71,#12809e)"><span class="ic">🏃</span><span class="n1">'+esc(L.platformTitle)+'</span><small>'+esc(L.platformSub)+'</small></button>'+
     '</div>'+
     '<div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">'+
     '<button class="btn teal" id="envBtn" style="min-height:52px">'+L.chooseEnv+'</button>'+
