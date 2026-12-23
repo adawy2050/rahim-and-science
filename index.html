@@ -674,6 +674,210 @@ body.reduced .prizeBarFill{transition:none!important}
 body.reduced .jumpHero,body.reduced .jumpHeroIcon,body.reduced .jumpHeroIcon .jumpArrow,
 body.reduced .luckyBlock,body.reduced .coinBadge{animation:none!important}
 
+
+/* ===== arcade city: parallel mini-games beside the jump adventure ===== */
+.arcadeHero{position:relative;overflow:hidden;width:100%;min-height:118px;border-radius:28px;
+  display:flex;align-items:center;gap:16px;padding:18px 20px 30px;text-align:start;color:#fff;
+  background:linear-gradient(135deg,#3b2a8f 0%,#7c3aed 45%,#db2777 100%);
+  border:4px solid rgba(255,255,255,.7);box-shadow:var(--shadow);transition:transform .15s}
+.arcadeHero:active{transform:scale(.98)}
+@media(hover:hover){.arcadeHero:hover{transform:translateY(-3px) scale(1.01);filter:brightness(1.07)}}
+.arcadeHero::before{content:"🎈 🚗 🐠 🃏 ⚖️ 🎈 🚗 🐠";position:absolute;top:6px;inset-inline:0;
+  text-align:center;font-size:1.05rem;letter-spacing:6px;opacity:.85;pointer-events:none}
+.arcadeHeroIcon{flex:none;width:84px;height:84px;border-radius:50%;display:flex;align-items:center;
+  justify-content:center;font-size:2.7rem;background:rgba(255,255,255,.18);
+  border:4px solid rgba(255,255,255,.75);animation:arcadeBob 1.6s ease-in-out infinite}
+@keyframes arcadeBob{0%,100%{transform:translateY(4px) rotate(-3deg)}50%{transform:translateY(-7px) rotate(3deg)}}
+.arcadeHeroTitle{font-size:clamp(1.6rem,6.4vw,2.4rem);font-weight:800;line-height:1.15;text-shadow:0 3px 0 rgba(0,0,0,.22)}
+.arcadeHeroSub{font-size:clamp(.98rem,4vw,1.18rem);font-weight:700;line-height:1.4;opacity:.97}
+.dailyFlame{display:inline-flex;align-items:center;gap:6px;background:#fff;color:#c2410c;font-weight:800;
+  border-radius:999px;padding:4px 14px;margin-top:6px;box-shadow:0 4px 0 rgba(0,0,0,.25);animation:coinTwinkle 1.4s ease-in-out infinite}
+.arcGrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%}
+@media(max-width:560px){.arcGrid{gap:10px}}
+.arcCard{border-radius:26px;padding:18px 12px 14px;color:#fff;text-align:center;min-height:168px;
+  box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  border:4px solid rgba(255,255,255,.65);transition:transform .15s;position:relative;overflow:hidden}
+.arcCard:active{transform:scale(.96)}
+@media(hover:hover){.arcCard:hover{transform:translateY(-4px) scale(1.02);filter:brightness(1.06)}}
+.arcCard .arcIc{font-size:3.1rem;line-height:1.1;filter:drop-shadow(0 5px 6px rgba(0,0,0,.3))}
+.arcCard .arcName{font-size:clamp(1.15rem,4.6vw,1.55rem);font-weight:800;line-height:1.2}
+.arcCard small{opacity:.95;font-weight:700;line-height:1.35}
+.arcCard .arcBest{margin-top:6px;background:rgba(255,255,255,.92);color:var(--ink);font-weight:800;
+  border-radius:999px;padding:3px 13px;font-size:.92rem}
+.arcDaily{width:100%;border-radius:26px;padding:16px 18px;color:#fff;text-align:start;
+  background:linear-gradient(120deg,#b45309,#f59e0b 55%,#facc15);border:4px solid rgba(255,255,255,.7);
+  box-shadow:var(--shadow);display:flex;align-items:center;gap:14px;transition:transform .15s}
+.arcDaily:active{transform:scale(.98)}
+.arcDaily.done{filter:saturate(.55);opacity:.92}
+.arcDaily .arcIc{font-size:2.9rem;line-height:1}
+.badgeRow{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;width:100%}
+.badgeItem{width:86px;text-align:center;background:var(--paper);border-radius:18px;padding:10px 4px 8px;
+  box-shadow:0 5px 14px rgba(10,40,70,.22)}
+.badgeItem .bIc{font-size:2rem;line-height:1.15}
+.badgeItem .bName{font-size:.78rem;font-weight:800;line-height:1.2}
+.badgeItem.locked{opacity:.55;filter:grayscale(.9)}
+.arcHud{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;width:100%}
+.arcHud .chip{font-size:1.02rem}
+.arcQ{width:100%;max-width:640px;background:var(--paper);border-radius:22px;box-shadow:var(--shadow);
+  padding:10px 16px;text-align:center}
+.arcQ .arcQText{font-size:clamp(2rem,8.5vw,3.1rem);font-weight:800;direction:ltr;line-height:1.15}
+.arcQ .arcQHint{font-weight:700;opacity:.85;min-height:1.4em;font-size:.95rem;line-height:1.45}
+.arcStage{position:relative;width:100%;max-width:640px;height:min(46dvh,460px);min-height:300px;
+  border-radius:26px;overflow:hidden;box-shadow:var(--shadow);border:4px solid rgba(255,255,255,.7);
+  touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.arcMsg{position:absolute;inset-inline:0;top:8px;text-align:center;font-weight:800;font-size:1.08rem;line-height:1.35;
+  color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.55);pointer-events:none;z-index:30;padding:0 12px}
+.arcControls{display:flex;gap:14px;justify-content:center;align-items:center;width:100%}
+.arcBtn{width:84px;height:84px;border-radius:50%;font-size:2.2rem;background:rgba(255,255,255,.95);
+  box-shadow:0 7px 0 rgba(20,60,90,.4),var(--shadow);display:flex;align-items:center;justify-content:center}
+.arcBtn:active{transform:translateY(5px);box-shadow:0 2px 0 rgba(20,60,90,.4)}
+.arcBtn.nitro{width:96px;height:96px;background:linear-gradient(180deg,#ffb03a,#ff8a1e);color:#fff;font-size:2.5rem}
+.modeChips{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.modeChips .chip{cursor:pointer;font-size:1.05rem;min-height:48px;padding:9px 20px}
+.modeChips .chip.sel{background:var(--sun);outline:3px solid #fff}
+/* --- car race --- */
+.roadStage{background:linear-gradient(180deg,#7dd3fc 0 12%,#4ade80 12% 100%)}
+.road{direction:ltr;position:absolute;top:0;bottom:0;left:50%;transform:translateX(-50%);width:min(78%,420px);
+  background:linear-gradient(90deg,#334155,#475569 12%,#475569 88%,#334155);
+  border-inline:6px solid #f8fafc;overflow:hidden}
+.roadLines{position:absolute;inset:-80px 0;background:
+  repeating-linear-gradient(180deg,rgba(255,255,255,.9) 0 44px,transparent 44px 88px);
+  background-size:7px 88px;background-repeat:repeat-y;background-position:33.3% 0,66.6% 0;
+  background-image:
+    repeating-linear-gradient(180deg,rgba(255,255,255,.9) 0 44px,transparent 44px 88px),
+    repeating-linear-gradient(180deg,rgba(255,255,255,.9) 0 44px,transparent 44px 88px)}
+.roadCurve{position:absolute;inset:0;pointer-events:none;transition:transform .8s ease}
+.gateRow{direction:ltr;position:absolute;left:0;right:0;display:flex;gap:6px;padding:0 6px;z-index:6}
+.gateCell{flex:1;border-radius:16px;padding:12px 2px;text-align:center;font-weight:800;
+  font-size:clamp(1.5rem,6.5vw,2.2rem);color:#fff;direction:ltr;
+  background:linear-gradient(180deg,rgba(14,165,164,.92),rgba(8,120,110,.92));
+  border:4px dashed rgba(255,255,255,.9);box-shadow:0 8px 18px rgba(0,0,0,.35)}
+.gateCell.good{background:linear-gradient(180deg,#4ade80,#16a34a);border-style:solid}
+.gateCell.bad{background:linear-gradient(180deg,#f87171,#dc2626);border-style:solid}
+.roadCoin{position:absolute;font-size:1.9rem;z-index:5;transform:translate(-50%,-50%);
+  filter:drop-shadow(0 3px 4px rgba(0,0,0,.4));animation:coinTwinkle 1s ease-in-out infinite}
+.roadCone{position:absolute;font-size:2.1rem;z-index:5;transform:translate(-50%,-50%);
+  filter:drop-shadow(0 4px 5px rgba(0,0,0,.4))}
+.finishLine{position:absolute;left:0;right:0;height:34px;z-index:4;
+  background:repeating-conic-gradient(#111 0 25%,#fff 0 50%) 0 0/34px 34px;
+  border-block:4px solid #facc15}
+.heroCar{position:absolute;bottom:16px;width:74px;height:104px;z-index:10;
+  transform:translateX(-50%);transition:left .18s ease;pointer-events:none}
+.heroCar .carBody{position:absolute;inset:auto 0 8px 0;height:88px;border-radius:26px 26px 18px 18px;
+  background:linear-gradient(180deg,#f87171,#dc2626 60%,#991b1b);
+  border:4px solid rgba(255,255,255,.85);box-shadow:0 12px 22px rgba(0,0,0,.45)}
+.heroCar .carGlass{position:absolute;top:16px;left:10px;right:10px;height:38px;border-radius:16px;
+  background:linear-gradient(180deg,#bae6fd,#38bdf8);border:3px solid rgba(255,255,255,.8);
+  display:flex;align-items:center;justify-content:center;overflow:hidden}
+.heroCar .carGlass img{width:38px;height:38px;object-fit:cover;border-radius:50%;border:2px solid #fff}
+.heroCar .carGlass span{font-size:1.7rem;line-height:1}
+.heroCar .wheel{position:absolute;bottom:2px;width:16px;height:26px;border-radius:7px;background:#111827;
+  border:3px solid #6b7280}
+.heroCar .wheel.wl{left:-7px}.heroCar .wheel.wr{right:-7px}
+.heroCar .headlight{position:absolute;top:2px;width:13px;height:13px;border-radius:50%;
+  background:#fef08a;box-shadow:0 0 14px 5px rgba(254,240,138,.8)}
+.heroCar .headlight.hl{left:7px}.heroCar .headlight.hr{right:7px}
+
+.heroCar .carGlass{height:52px;top:8px}
+.drvWrap{width:56px;height:56px;animation:drvBob .5s ease-in-out infinite alternate}
+@keyframes drvBob{from{transform:translateY(1px)}to{transform:translateY(-2px)}}
+.drvArm{transition:transform .18s ease}
+.drvArmL{transform-origin:32px 62px}.drvArmR{transform-origin:68px 62px}
+.drvWheel{transition:transform .18s ease;transform-origin:50px 82px}
+.heroCar.steerL .drvWheel{transform:rotate(-38deg)}
+.heroCar.steerR .drvWheel{transform:rotate(38deg)}
+.heroCar.steerL .drvWrap{transform:rotate(-6deg)}
+.heroCar.steerR .drvWrap{transform:rotate(6deg)}
+.heroCar.nitro .drvArmL{transform:rotate(128deg)}
+.heroCar.nitro .drvArmR{transform:rotate(-128deg)}
+.heroCar.nitro .drvWrap{animation:drvCheer .32s ease-in-out infinite alternate}
+@keyframes drvCheer{from{transform:translateY(0)}to{transform:translateY(-6px)}}
+body.reduced .drvWrap{animation:none!important}
+.heroCar .flame{position:absolute;bottom:-26px;left:50%;transform:translateX(-50%);font-size:2rem;
+  opacity:0;transition:opacity .15s}
+.heroCar.nitro .flame{opacity:1;animation:flameFlick .18s ease-in-out infinite alternate}
+@keyframes flameFlick{from{transform:translateX(-50%) scale(.85)}to{transform:translateX(-50%) scale(1.2)}}
+.heroCar.shakeCar{animation:shake .45s}
+.speedLines{position:absolute;inset:0;pointer-events:none;z-index:8;opacity:0;transition:opacity .25s;
+  background:repeating-linear-gradient(180deg,transparent 0 46px,rgba(255,255,255,.35) 46px 52px)}
+.speedLines.on{opacity:1}
+/* --- balloons & fish --- */
+.skyStage{background:linear-gradient(180deg,#38bdf8,#bae6fd 70%,#fef9c3)}
+.seaStage{background:linear-gradient(180deg,#0ea5e9,#0369a1 75%,#0c4a6e)}
+.balloon{position:absolute;width:88px;height:104px;border-radius:50% 50% 48% 52%/56% 56% 44% 44%;
+  display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;direction:ltr;
+  font-size:1.75rem;text-shadow:0 2px 4px rgba(0,0,0,.35);z-index:6;
+  border:3px solid rgba(255,255,255,.65);box-shadow:inset -12px -14px 0 rgba(0,0,0,.14),0 10px 18px rgba(0,0,0,.25)}
+.balloon::after{content:"";position:absolute;bottom:-16px;left:50%;width:2px;height:18px;
+  background:rgba(30,60,90,.55);transform:translateX(-50%) rotate(4deg)}
+.balloon.golden{outline:4px solid #facc15;box-shadow:0 0 26px 8px rgba(250,204,21,.75)}
+.balloon.popGood{animation:popGood .38s ease-out both}
+@keyframes popGood{40%{transform:scale(1.45);opacity:1}100%{transform:scale(2.1);opacity:0}}
+.balloon.wobble{animation:shake .45s}
+.fishBtn{position:absolute;width:104px;height:64px;z-index:6;display:flex;align-items:center;justify-content:center;
+  background:none;filter:drop-shadow(0 8px 10px rgba(0,0,0,.35))}
+.fishBtn .fishBody{position:relative;width:88px;height:52px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;direction:ltr;
+  font-size:1.45rem;text-shadow:0 2px 4px rgba(0,0,0,.4);border:3px solid rgba(255,255,255,.6)}
+.fishBtn .fishTail{position:absolute;inset-inline-start:-16px;top:50%;transform:translateY(-50%);
+  width:0;height:0;border-block:16px solid transparent;border-inline-end:22px solid currentColor;opacity:.9}
+.fishBtn .fishEye{position:absolute;inset-inline-end:12px;top:9px;width:9px;height:9px;border-radius:50%;
+  background:#fff;box-shadow:inset 0 0 0 3px #17324f}
+.fishBtn.flipFish .fishBody{transform:scaleX(-1)}
+.fishBtn.flipFish .fishBody>span:last-child{transform:scaleX(-1)}
+.fishBtn.flipFish .fishBody{direction:ltr}
+.fishBtn.caught{animation:popGood .4s ease-out both}
+.fishBtn.wobble{animation:shake .45s}
+.bubbleBit{position:absolute;border-radius:50%;border:2px solid rgba(255,255,255,.75);
+  background:rgba(255,255,255,.22);pointer-events:none;z-index:2}
+.popBit{position:absolute;font-size:1.3rem;pointer-events:none;z-index:20;transform:translate(-50%,-50%)}
+.cloudBit{position:absolute;font-size:2.6rem;opacity:.9;pointer-events:none;z-index:1}
+.weedBit{position:absolute;bottom:0;font-size:2.2rem;pointer-events:none;z-index:1;opacity:.95}
+/* --- memory --- */
+.memGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;width:100%;max-width:560px}
+@media(min-width:640px){.memGrid{grid-template-columns:repeat(4,1fr)}}
+.memCard{height:104px;border-radius:20px;font-weight:800;direction:ltr;position:relative;
+  font-size:clamp(1.15rem,5vw,1.6rem);transition:transform .18s;transform-style:preserve-3d}
+.memCard .memFace{position:absolute;inset:0;border-radius:20px;display:flex;align-items:center;
+  justify-content:center;padding:6px;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  box-shadow:0 7px 0 rgba(20,60,90,.35),var(--shadow)}
+.memCard .memBack{background:linear-gradient(150deg,#7c3aed,#db2777);color:#fff;font-size:2.2rem;
+  border:4px solid rgba(255,255,255,.7)}
+.memCard .memFront{background:#fff;color:var(--ink);transform:rotateY(180deg);
+  border:4px solid #d7e6f2}
+.memCard.flipped{transform:rotateY(180deg)}
+.memCard.matched .memFront{background:#d8f7e3;border-color:var(--green)}
+.memCard.matched{animation:coinTwinkle .6s ease-in-out 2}
+.memCard.wrongPair .memFront{background:#ffe0e0;border-color:var(--coral)}
+/* --- balance --- */
+.balanceStage{background:linear-gradient(180deg,#fef3c7,#fde68a 60%,#fbbf24);height:auto;min-height:0;padding:26px 14px 20px}
+.beamWrap{position:relative;height:190px;max-width:560px;margin:0 auto}
+.beam{position:absolute;top:34px;left:4%;right:4%;height:14px;border-radius:8px;
+  background:linear-gradient(180deg,#b45309,#92400e);transition:transform .7s cubic-bezier(.3,1.4,.4,1);
+  transform-origin:center}
+.beamPost{position:absolute;top:34px;left:50%;transform:translateX(-50%);width:16px;height:130px;
+  background:linear-gradient(180deg,#92400e,#78350f);border-radius:8px}
+.beamBase{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);width:150px;height:18px;
+  border-radius:10px;background:#78350f}
+.beamPivot{position:absolute;top:22px;left:50%;transform:translateX(-50%);width:38px;height:38px;
+  border-radius:50%;background:radial-gradient(circle at 35% 35%,#fde68a,#f59e0b);border:4px solid #92400e;z-index:3}
+.panBtn{background:transparent;position:absolute;top:52px;width:44%;max-width:230px;transition:transform .7s cubic-bezier(.3,1.4,.4,1)}
+.panBtn.panL{left:0}.panBtn.panR{right:0}
+.panBtn .panRopes{height:44px;border-inline:3px solid rgba(120,53,15,.75);margin:0 26px}
+.panBtn .panDish{background:linear-gradient(180deg,#f59e0b,#b45309);color:#fff;border-radius:14px 14px 60px 60px;
+  padding:16px 6px 20px;font-size:clamp(1.5rem,7vw,2.3rem);font-weight:800;direction:ltr;
+  border:4px solid rgba(255,255,255,.75);box-shadow:0 10px 20px rgba(0,0,0,.28);text-shadow:0 2px 4px rgba(0,0,0,.3)}
+.panBtn.good .panDish{background:linear-gradient(180deg,#4ade80,#16a34a)}
+.panBtn.bad .panDish{background:linear-gradient(180deg,#f87171,#dc2626)}
+.eqBtn{font-size:1.7rem;font-weight:800;border-radius:999px;padding:12px 34px;background:#fff;
+  box-shadow:0 6px 0 rgba(20,60,90,.4);min-height:60px}
+.eqBtn.good{background:#d8f7e3}.eqBtn.bad{background:#ffe0e0}
+@media(prefers-reduced-motion:reduce){
+  .arcadeHeroIcon,.dailyFlame,.roadCoin,.heroCar.nitro .flame{animation:none!important}
+}
+body.reduced .arcadeHeroIcon,body.reduced .dailyFlame,body.reduced .roadCoin,
+body.reduced .heroCar.nitro .flame{animation:none!important}
+
 </style>
 </head>
 <body>
@@ -4396,7 +4600,7 @@ function blankProfile(lang){
     stars:{},friends:DEFAULT_FRIENDS.slice(),lang:lang||"ar",difficulty:"easy",
     muted:false,reduced:false,racesWon:0,lastLevel:1,coins:"0",coinsEarned:"0",levelsDone:0,prizesSeen:[],charLevels:{},
     player:{name:"",age:7,character:"rahim"},player2:{name:"",age:7,character:"yazan"},
-    customDraw:"",customDraw2:"",voice:true,env:"auto",weak:{},bestStreak:0};
+    customDraw:"",customDraw2:"",voice:true,env:"auto",weak:{},bestStreak:0,arcade:blankArcade()};
 }
 function normalizeProfile(raw){
   var p=blankProfile(raw&&raw.lang);
@@ -4431,6 +4635,7 @@ function normalizeProfile(raw){
     p.prizesSeen=Array.isArray(raw.prizesSeen)?raw.prizesSeen.slice():[];
   }
   p.charLevels=(raw.charLevels&&typeof raw.charLevels==="object")?raw.charLevels:{};
+  p.arcade=normalizeArcade(raw.arcade);
   if(!p.setupDone&&(p.player.name||Object.keys(p.stars).length))p.setupDone=true;
   return p;
 }
@@ -5044,7 +5249,7 @@ function arrayHTML(q){
 var app=document.getElementById("app"),bg=document.getElementById("bg");
 var timers=[];
 function later(fn,ms){var id=setTimeout(fn,ms);timers.push(id);return id;}
-function clearTimers(){timers.forEach(clearTimeout);timers=[];if(raceTick)clearInterval(raceTick);raceTick=null;if(soloTick)clearInterval(soloTick);soloTick=null;if(platStop){var ps=platStop;platStop=null;ps();}}
+function clearTimers(){timers.forEach(clearTimeout);timers=[];stopArcade();if(raceTick)clearInterval(raceTick);raceTick=null;if(soloTick)clearInterval(soloTick);soloTick=null;if(platStop){var ps=platStop;platStop=null;ps();}}
 var bgFront=bg,bgBack=document.getElementById("bg2"),lastBG="";
 function transitionFX(){
   if(profile.reduced||document.querySelector(".transFX"))return;
@@ -5531,6 +5736,7 @@ function showHome(){
       '</span>'+
       '<span class="jumpGround" aria-hidden="true"></span>'+
     '</button>'+
+    arcadeHeroHTML()+
     installButtonHTML(true)+
     '<div class="homeHero">'+
       '<div class="homeTrio">'+
@@ -5586,6 +5792,7 @@ function showHome(){
   document.getElementById("mFriends").onclick=function(){sndClick();showFriends();};
   document.getElementById("mShop").onclick=function(){sndCoin();showShop();};
   document.getElementById("mPlatform").onclick=function(){sndJump();showPlatformer();};
+  document.getElementById("mArcade").onclick=function(){sndJump();showArcade();};
   document.getElementById("envBtn").onclick=function(){sndClick();showEnvs();};
   document.getElementById("diffBtn").onclick=function(){sndClick();showDifficulty();};
   document.getElementById("editPlayerBtn").onclick=function(){sndClick();showSetup();};
@@ -5601,7 +5808,7 @@ function showHome(){
   var resetArm=false;
   document.getElementById("resetBtn").onclick=function(){
     if(!resetArm){resetArm=true;this.textContent=L.resetSure+" — "+L.yes+"؟";sndBad();return;}
-    profile.stars={};profile.friends=DEFAULT_FRIENDS.slice();profile.racesWon=0;profile.lastLevel=1;profile.weak={};profile.bestStreak=0;profile.coins="0";profile.coinsEarned="0";profile.levelsDone=0;profile.prizesSeen=[];profile.charLevels={};save();showHome();
+    profile.stars={};profile.friends=DEFAULT_FRIENDS.slice();profile.racesWon=0;profile.lastLevel=1;profile.weak={};profile.bestStreak=0;profile.coins="0";profile.coinsEarned="0";profile.levelsDone=0;profile.prizesSeen=[];profile.charLevels={};profile.arcade=blankArcade();save();showHome();
   };
 }
 
@@ -6355,6 +6562,1022 @@ function startRace(mode,set,d1,d2){
     if(e.key===" "||e.key==="Escape"){e.preventDefault();document.getElementById("pauseBtn").click();}
   };
   document.addEventListener("keydown",raceKeys);
+}
+
+/* ===== arcade city: parallel mini-games beside the jump adventure =====
+   Car gates, balloon popping / Nile fishing, memory match, balance pans
+   and a daily challenge. Same coins, prize ladder, shop, difficulty,
+   stage progress and weak-fact practice as every other mode. */
+var AL={
+ar:{city:"مدينة الألعاب 🎪",citySub:"سباق سيارات وبالونات وسمك وذاكرة وميزان… كلها بعملات ذهبية!",
+ play:"العب ▶",best:"الأفضل",plays:"مرة لعب",score:"النقاط",combo:"كومبو",time:"الوقت",
+ hearts:"قلوب",backCity:"مدينة الألعاب 🎪",newBest:"رقم قياسي جديد! 🏆",
+ earned:function(v){return "كسبت +"+v+" عملة ذهبية 🪙";},
+ yourScore:function(s){return "نقاطك: "+s;},
+ jumpName:"مغامرة النط والأرقام",jumpSub:"اجري وانط على الإجابة الصح من الأهرامات لفوجي",
+ carName:"سباق سيارات الأرقام 🏎️",carSub:"عدّي من بوابة الإجابة الصح واكسب نيترو وسرعة!",
+ carHow:"⬅️ ➡️ أو دوس على الحارة. بوابة الصح = نيترو 🔥 وعملات، واتجنب الأقماع. ١٠ بوابات صح وتوصل لخط النهاية!",
+ carQ:"عدّي من بوابة الإجابة الصح! 🏁",
+ nitro:"نيترو! 🔥 إجابة صح!",carWrong:function(h){return "البوابة دي غلط، العربية بطأت… تلميح: "+h;},
+ coneHit:"خبطنا في قمع! ولا يهمك، كمّل 💪",carFinish:"وصلت لخط النهاية يا بطل السباق! 🏆🏁",
+ balName:"فرقعة البالونات والسمك 🎈🐠",balSub:"فرقع بالون الصح أو اصطاد السمكة الصح من النيل!",
+ balHow:"دوس على بالون الصح أو اصطاد سمكة الصح. الذهبي ×2! كومبو أكتر = عملات أكتر، والوقت بيعدّ!",
+ balQ:"فرقع بالون الإجابة الصح! 🎈",fishQ:"اصطاد السمكة اللي شايلة الإجابة الصح! 🐠",
+ balloons:"🎈 بالونات",fish:"🐠 سمك النيل",golden:"بالون ذهبي! العملات ×2 🍀",
+ popped:"فرقعتها! 🎉",caught:"اصطدتها! 🎉",
+ memName:"ذاكرة الأرقام 🃏",memSub:"اقلب الكروت ووصّل كل سؤال بإجابته!",
+ memHow:"اقلب كرتين: سؤال وإجابته. وصّل الستة أزواج بأقل محاولات لمكافأة أكبر!",
+ memQ:"وصّل كل سؤال بإجابته 🃏",moves:"المحاولات",pairs:"أزواج",
+ memWin:"ذاكرة حديد يا بطل! 🧠🏆",matched:"زوج صح! 🎉",
+ bal2Name:"ميزان الأرقام ⚖️",bal2Sub:"أي كفة أتقل؟ دوس عليها وخلي الميزان يميل!",
+ bal2How:"دوس على الكفة الأتقل، ولو متساويين دوس يساوي =. الميزان هيميل ويوريك الصح!",
+ bal2Q:"أي كفة أتقل؟ ⚖️",equal:"يساوي =",
+ dailyName:"تحدي اليوم 🌞",dailySub:"١٠ أسئلة بعملات مضاعفة ×3، وتحدي جديد كل يوم!",
+ dailyDone:"خلّصت تحدي النهاردة! تعالى بكرة لتحدي جديد 🌞",
+ dailyStreak:function(n){return "سلسلة "+n+" يوم 🔥";},
+ dailyWin:"بطل تحدي اليوم! 🌞🏆",dailyQ:function(n,t){return "سؤال "+n+" من "+t+" — عملات ×3!";},
+ badges:"شاراتي 🏅",
+ badgeNames:["أول سباق","بطل البالونات","ذاكرة حديد","سيد الميزان","كومبو ×5","تحدي ٣ أيام","١٠٠ إجابة صح","نجم المدينة"],
+ badgeHints:["اخلص سباق السيارات","العب البالونات أو السمك","اخلص لعبة الذاكرة","اخلص لعبة الميزان","٥ إجابات صح ورا بعض","٣ أيام تحدي ورا بعض","١٠٠ إجابة صح في المدينة","العب الألعاب الأربعة"],
+ locked:"لسه مقفولة",hintPrefix:"تلميح: "},
+en:{city:"Arcade City 🎪",citySub:"Car racing, balloons, fish, memory and balance pans… all paying gold coins!",
+ play:"Play ▶",best:"Best",plays:"plays",score:"Score",combo:"Combo",time:"Time",
+ hearts:"Hearts",backCity:"Arcade City 🎪",newBest:"New record! 🏆",
+ earned:function(v){return "You earned +"+v+" gold coins 🪙";},
+ yourScore:function(s){return "Your score: "+s;},
+ jumpName:"Jumping Numbers Adventure",jumpSub:"Run and jump on the right answer, pyramids to Fuji",
+ carName:"Number Car Race 🏎️",carSub:"Drive through the right-answer gate for nitro and speed!",
+ carHow:"⬅️ ➡️ or tap a lane. Right gate = nitro 🔥 and coins; dodge cones. 10 right gates to the finish!",
+ carQ:"Drive through the right-answer gate! 🏁",
+ nitro:"Nitro! 🔥 Right answer!",carWrong:function(h){return "Wrong gate, the car slowed down… Hint: "+h;},
+ coneHit:"We hit a cone! No worries, keep going 💪",carFinish:"You reached the finish line, racing hero! 🏆🏁",
+ balName:"Balloon Pop & Fish Catch 🎈🐠",balSub:"Pop the right balloon or catch the right Nile fish!",
+ balHow:"Tap the right balloon or catch the right fish. Golden = ×2! More combo, more coins — clock is ticking!",
+ balQ:"Pop the right-answer balloon! 🎈",fishQ:"Catch the fish carrying the right answer! 🐠",
+ balloons:"🎈 Balloons",fish:"🐠 Nile Fish",golden:"Golden balloon! Coins ×2 🍀",
+ popped:"Popped it! 🎉",caught:"Caught it! 🎉",
+ memName:"Number Memory 🃏",memSub:"Flip the cards and match every question to its answer!",
+ memHow:"Flip two cards: one question, one answer. Match them right to earn coins and keep them face up. Finish all six pairs in as few moves as you can for a bigger bonus!",
+ memQ:"Match every question to its answer 🃏",moves:"Moves",pairs:"Pairs",
+ memWin:"Iron memory, hero! 🧠🏆",matched:"Right pair! 🎉",
+ bal2Name:"Number Balance ⚖️",bal2Sub:"Which pan is heavier? Tap it and watch the beam tilt!",
+ bal2How:"Look at both pans: which side gives the bigger result? Tap the heavier pan, or tap the equals = button when they match. The beam will tilt and show you the truth!",
+ bal2Q:"Which pan is heavier? ⚖️",equal:"Equals =",
+ dailyName:"Daily Challenge 🌞",dailySub:"10 questions at triple coins ×3, a new challenge every day!",
+ dailyDone:"Today's challenge is done! Come back tomorrow 🌞",
+ dailyStreak:function(n){return n+"-day streak 🔥";},
+ dailyWin:"Daily challenge champion! 🌞🏆",dailyQ:function(n,t){return "Question "+n+" of "+t+" — coins ×3!";},
+ badges:"My Badges 🏅",
+ badgeNames:["First Race","Balloon Hero","Iron Memory","Balance Master","Combo ×5","3-Day Streak","100 Right Answers","City Star"],
+ badgeHints:["Finish the car race","Play balloons or fish","Finish the memory game","Finish the balance game","5 right answers in a row","3 daily challenges in a row","100 right answers in the city","Play all four games"],
+ locked:"Still locked",hintPrefix:"Hint: "},
+ja:{city:"ゲームの まち 🎪",citySub:"くるまレース、ふうせん、さかな、メモリー、てんびん… ぜんぶ コインが もらえるよ！",
+ play:"あそぶ ▶",best:"ベスト",plays:"かい",score:"スコア",combo:"コンボ",time:"じかん",
+ hearts:"ハート",backCity:"ゲームの まち 🎪",newBest:"しんきろく！ 🏆",
+ earned:function(v){return "コイン +"+v+"まい ゲット 🪙";},
+ yourScore:function(s){return "スコア："+s;},
+ jumpName:"ジャンプ かず ぼうけん",jumpSub:"はしって せいかいに ジャンプ、ピラミッドから ふじまで",
+ carName:"かず くるまレース 🏎️",carSub:"せいかいの ゲートを とおって ニトロと スピードを ゲット！",
+ carHow:"⬅️ ➡️か レーンを タップ。せいかいゲートで ニトロ🔥と コイン。10かい せいかいで ゴール！",
+ carQ:"せいかいの ゲートを とおろう！ 🏁",
+ nitro:"ニトロ！ 🔥 せいかい！",carWrong:function(h){return "ちがう ゲート、おそくなった… ヒント："+h;},
+ coneHit:"コーンに ぶつかった！ だいじょうぶ、そのちょうし 💪",carFinish:"ゴールに ついたよ、レースの ヒーロー！ 🏆🏁",
+ balName:"ふうせん＆さかな 🎈🐠",balSub:"せいかいの ふうせんを わるか、ナイルの さかなを つろう！",
+ balHow:"せいかいの ふうせんを タップ、または さかなを つろう。きんは 2ばい！ コンボで コインアップ！",
+ balQ:"せいかいの ふうせんを わろう！ 🎈",fishQ:"せいかいの さかなを つろう！ 🐠",
+ balloons:"🎈 ふうせん",fish:"🐠 ナイルの さかな",golden:"きんの ふうせん！ コイン 2ばい 🍀",
+ popped:"われた！ 🎉",caught:"つれた！ 🎉",
+ memName:"かず メモリー 🃏",memSub:"カードを めくって もんだいと こたえを あわせよう！",
+ memHow:"カードを 2まい めくろう：もんだいと こたえ。あたると コインが もらえて そのまま。6ペアを できるだけ すくない かいすうで おわらせると ボーナスが 大きいよ！",
+ memQ:"もんだいと こたえを あわせよう 🃏",moves:"かいすう",pairs:"ペア",
+ memWin:"すごい きおくりょく、ヒーロー！ 🧠🏆",matched:"ペア せいかい！ 🎉",
+ bal2Name:"かず てんびん ⚖️",bal2Sub:"どっちが おもい？ タップして てんびんを かたむけよう！",
+ bal2How:"りょうほうの おさらを みて、どっちの こたえが 大きい？ おもいほうを タップ、おなじなら ＝ ボタン。てんびんが かたむいて こたえを おしえるよ！",
+ bal2Q:"どっちが おもい？ ⚖️",equal:"おなじ ＝",
+ dailyName:"きょうの チャレンジ 🌞",dailySub:"10もん、コイン 3ばい！ まいにち あたらしい チャレンジ！",
+ dailyDone:"きょうの チャレンジ クリア！ あした またきてね 🌞",
+ dailyStreak:function(n){return n+"にち れんぞく 🔥";},
+ dailyWin:"きょうの チャンピオン！ 🌞🏆",dailyQ:function(n,t){return "もんだい "+n+" / "+t+" — コイン 3ばい！";},
+ badges:"わたしの バッジ 🏅",
+ badgeNames:["はじめての レース","ふうせん ヒーロー","すごい メモリー","てんびん マスター","コンボ ×5","3にち れんぞく","せいかい 100","まちの スター"],
+ badgeHints:["くるまレースを クリア","ふうせんか さかなで あそぶ","メモリーを クリア","てんびんを クリア","5かい れんぞく せいかい","3にち れんぞく チャレンジ","まちで 100かい せいかい","4つの ゲームで あそぶ"],
+ locked:"まだ ロック",hintPrefix:"ヒント："}
+};
+function at(){return AL[profile.lang]||AL.ar;}
+function blankArcade(){
+  return {car:{best:0,plays:0,wins:0},balloon:{best:0,plays:0,wins:0},
+    memory:{best:0,plays:0,wins:0},balance:{best:0,plays:0,wins:0},
+    daily:{doneDate:"",streak:0,lastDate:""},totalCorrect:0,bestCombo:0};
+}
+function normalizeArcade(raw){
+  var a=blankArcade();
+  if(!raw||typeof raw!=="object")return a;
+  ["car","balloon","memory","balance"].forEach(function(k){
+    if(raw[k]&&typeof raw[k]==="object"){
+      a[k].best=raw[k].best||0;a[k].plays=raw[k].plays||0;a[k].wins=raw[k].wins||0;
+    }
+  });
+  if(raw.daily&&typeof raw.daily==="object"){
+    a.daily.doneDate=raw.daily.doneDate||"";a.daily.streak=raw.daily.streak||0;
+    a.daily.lastDate=raw.daily.lastDate||"";
+  }
+  a.totalCorrect=raw.totalCorrect||0;a.bestCombo=raw.bestCombo||0;
+  return a;
+}
+function arcadeStats(){if(!profile.arcade)profile.arcade=blankArcade();return profile.arcade;}
+var arcadeStop=null;
+function stopArcade(){if(arcadeStop){var s=arcadeStop;arcadeStop=null;s();}}
+/* Questions matched to the player's difficulty and current stage, with
+   extra practice on the fact they miss most. */
+function arcadePool(){
+  var diff=profile.difficulty,idx=nextStageIdx(),pool=[];
+  [idx,Math.max(0,idx-1),Math.min(STAGES.length-1,idx+1)].forEach(function(i){
+    stageQuestions(STAGES[i],diff).forEach(function(q){pool.push(q);});
+  });
+  return pool;
+}
+function arcadeQ(usedFacts){
+  var pool=arcadePool(),weak=topWeak(),q=null,tries=0;
+  while(tries++<40){
+    q=pool[rnd(0,pool.length-1)];
+    if(usedFacts&&usedFacts[q.fact]&&tries<25)continue;
+    if(weak&&Math.random()<.45&&weakKey(q)!==weak&&tries<18)continue;
+    break;
+  }
+  if(usedFacts)usedFacts[q.fact]=1;
+  return q;
+}
+function arcChoices3(q){
+  var others=q.choices.filter(function(c){return c!==q.answer;});
+  return shuffle([q.answer].concat(shuffle(others).slice(0,2)));
+}
+function arcAward(streak,firstTry,mult,fromEl){
+  var amount=answerCoins(profile.difficulty,null,streak,firstTry)*BigInt(mult||1);
+  awardCoins(amount,fromEl||null);sndCoin();
+  return amount;
+}
+function arcNoteCorrect(combo){
+  var a=arcadeStats();a.totalCorrect++;
+  if(combo>a.bestCombo)a.bestCombo=combo;
+  if(combo>(profile.bestStreak||0))profile.bestStreak=combo;
+  save();
+}
+function sndPop(){beep(520,.09,"square",0,.12);beep(980,.14,"square",.05,.1);}
+function sndSplash(){beep(340,.16,"sine",0,.12);beep(210,.22,"sine",.09,.1);beep(620,.14,"triangle",.16,.08);}
+function sndNitro(){beep(440,.14,"sawtooth",0,.06);beep(880,.16,"sawtooth",.09,.06);beep(1320,.22,"sawtooth",.18,.05);}
+function sndFlip(){beep(700,.08,"triangle",0,.09);}
+function sndMatch(){[659,784,1047].forEach(function(f,i){beep(f,.2,"triangle",i*.08,.14);});}
+function sndTilt(){beep(300,.3,"sine",0,.1);beep(420,.3,"sine",.16,.09);}
+function arcHudHTML(items){
+  return '<div class="arcHud">'+items.map(function(it){
+    return '<span class="chip" id="'+it[0]+'">'+it[1]+'</span>';}).join("")+'</div>';
+}
+function arcShell(title,stageHTML,extra){
+  var L=t(),A=at();
+  app.innerHTML='<div class="wrap" style="max-width:760px">'+
+    topBar('<button class="chip" id="arcBackBtn">'+A.backCity+'</button>')+
+    '<h1 class="title" style="font-size:clamp(1.7rem,6vw,2.5rem)">'+esc(title)+'</h1>'+
+    (extra||"")+stageHTML+'</div>';
+  wireTop();
+  document.getElementById("arcBackBtn").onclick=function(){
+    stopArcade();clearTimers();stopSpeak();sndClick();showArcade();};
+}
+function arcFinish(gameId,score,coinsEarned,headline,againFn){
+  var L=t(),A=at(),a=arcadeStats(),st=a[gameId];
+  var isBest=false;
+  if(st&&typeof st.best==="number"){st.plays++;st.wins++;
+    if(score>st.best){st.best=score;isBest=score>0;}
+    save();}
+  sndFanfare();confetti();
+  speak(headline,"usagi");
+  var ov=document.createElement("div");ov.className="overlay";ov.id="arcFinishOv";
+  ov.innerHTML='<div class="overlayCard resultCard">'+
+    '<img class="usagiJump celebrateImg" src="'+USAGI+'" alt="Usagi">'+
+    '<div class="speech">'+esc(headline)+'</div>'+
+    (isBest?'<div style="font-size:1.35rem;font-weight:800;color:#b45309">'+A.newBest+'</div>':"")+
+    '<div style="font-size:1.3rem;font-weight:800">'+A.yourScore(score)+
+    (st&&typeof st.best==="number"?' · '+A.best+": "+st.best:"")+'</div>'+
+    '<div style="font-size:1.3rem;font-weight:800">🪙 '+esc(A.earned(fmtCoins(coinsEarned,profile.lang)))+'</div>'+
+    '<div class="resultBtns">'+
+    '<button class="btn wide" id="arcAgainBtn">'+L.playAgain+'</button>'+
+    '<button class="btn teal" id="arcCityBtn">'+A.backCity+'</button>'+
+    '<button class="btn ghost" id="arcHomeBtn">'+L.home+'</button>'+
+    '</div></div>';
+  document.body.appendChild(ov);
+  if(gameId==="daily")document.getElementById("arcAgainBtn").textContent=A.backCity;
+  document.getElementById("arcAgainBtn").onclick=function(){ov.remove();sndClick();againFn();};
+  document.getElementById("arcCityBtn").onclick=function(){ov.remove();sndClick();showArcade();};
+  document.getElementById("arcHomeBtn").onclick=function(){ov.remove();sndClick();showHome();};
+  var pending=pendingPrizeIdxs();
+  if(pending.length)later(function(){showPrizeCelebration(pending);},1600);
+}
+function arcBadges(){
+  var a=arcadeStats();
+  var played=["car","balloon","memory","balance"].filter(function(k){return a[k].plays>0;}).length;
+  return [
+    {icon:"🏎️",on:a.car.wins>0},{icon:"🎈",on:a.balloon.plays>0},
+    {icon:"🧠",on:a.memory.wins>0},{icon:"⚖️",on:a.balance.wins>0},
+    {icon:"🔥",on:a.bestCombo>=5},{icon:"🌞",on:a.daily.streak>=3},
+    {icon:"💯",on:a.totalCorrect>=100},{icon:"⭐",on:played>=4}
+  ];
+}
+function todayKey(d){
+  d=d||new Date();
+  return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();
+}
+function showArcade(){
+  currentScreen={name:"arcade"};
+  stopArcade();clearTimers();applyLang();setBG(chosenEnvSrc()||JAPAN);
+  var L=t(),A=at(),a=arcadeStats();
+  var dailyDone=a.daily.doneDate===todayKey();
+  function card(id,icon,name,sub,grad){
+    var st=a[id];
+    return '<button class="arcCard" data-arc="'+id+'" style="background:'+grad+'">'+
+      '<span class="arcIc" aria-hidden="true">'+icon+'</span>'+
+      '<span class="arcName">'+esc(name)+'</span><small>'+esc(sub)+'</small>'+
+      '<span class="arcBest">🏆 '+A.best+": "+st.best+" · "+st.plays+" "+A.plays+'</span></button>';
+  }
+  var badges=arcBadges();
+  app.innerHTML='<div class="wrap">'+topBar(playerChipHTML())+
+    '<h1 class="title">'+A.city+'</h1><p class="subtitle">'+esc(A.citySub)+'</p>'+
+    '<button class="arcDaily'+(dailyDone?" done":"")+'" id="arcDailyBtn">'+
+      '<span class="arcIc" aria-hidden="true">🌞</span><span>'+
+      '<span class="arcadeHeroTitle" style="font-size:clamp(1.3rem,5.4vw,1.9rem)">'+esc(A.dailyName)+'</span><br>'+
+      '<span class="arcadeHeroSub">'+esc(dailyDone?A.dailyDone:A.dailySub)+'</span>'+
+      (a.daily.streak>0?'<br><span class="dailyFlame">🔥 '+esc(A.dailyStreak(a.daily.streak))+'</span>':"")+
+      '</span></button>'+
+    '<div class="arcGrid">'+
+      '<button class="arcCard" data-arc="jump" style="background:linear-gradient(160deg,#0ea5a4,#12809e)">'+
+        '<span class="arcIc" aria-hidden="true">🏃</span>'+
+        '<span class="arcName">'+esc(A.jumpName)+'</span><small>'+esc(A.jumpSub)+'</small>'+
+        '<span class="arcBest">🪙 ×2 ؟</span></button>'+
+      card("car","🏎️",A.carName,A.carSub,"linear-gradient(160deg,#e8590c,#ff922b)")+
+      card("balloon","🎈🐠",A.balName,A.balSub,"linear-gradient(160deg,#0284c7,#38bdf8)")+
+      card("memory","🃏",A.memName,A.memSub,"linear-gradient(160deg,#7c3aed,#db2777)")+
+      card("balance","⚖️",A.bal2Name,A.bal2Sub,"linear-gradient(160deg,#b45309,#f59e0b)")+
+    '</div>'+
+    '<div class="sectionTitle">'+A.badges+'</div>'+
+    '<div class="badgeRow">'+badges.map(function(b,i){
+      return '<div class="badgeItem'+(b.on?"":" locked")+'" title="'+esc(A.badgeHints[i])+'">'+
+        '<div class="bIc" aria-hidden="true">'+(b.on?b.icon:"🔒")+'</div>'+
+        '<div class="bName">'+esc(A.badgeNames[i])+'</div>'+
+        '<div style="font-size:.7rem;font-weight:700;opacity:.75">'+esc(b.on?A.badgeHints[i]:A.locked)+'</div></div>';
+    }).join("")+'</div>'+
+    coinPanelHTML()+
+    '<button class="btn ghost" id="arcHomeBtn">'+L.home+'</button>'+
+    '</div>';
+  wireTop();
+  document.getElementById("prizeRoomBtn").onclick=function(){sndCoin();showPrizes();};
+  document.getElementById("shopBtn").onclick=function(){sndCoin();showShop();};
+  document.getElementById("arcHomeBtn").onclick=function(){sndClick();showHome();};
+  document.getElementById("arcDailyBtn").onclick=function(){
+    if(dailyDone){sndClick();return;}
+    sndJump();showDaily();};
+  app.querySelectorAll("[data-arc]").forEach(function(b){
+    b.onclick=function(){
+      var id=b.getAttribute("data-arc");sndJump();
+      if(id==="jump")showPlatformer();
+      else if(id==="car")showCarRace();
+      else if(id==="balloon")showBalloonGame("balloon");
+      else if(id==="memory")showMemoryGame();
+      else if(id==="balance")showBalanceGame();
+    };
+  });
+}
+function arcadeHeroHTML(){
+  var A=at(),a=arcadeStats();
+  var dailyDone=a.daily.doneDate===todayKey();
+  return '<button class="arcadeHero" id="mArcade" aria-label="'+esc(A.city)+'">'+
+    '<span class="arcadeHeroIcon" aria-hidden="true">🎪</span>'+
+    '<span class="jumpHeroText">'+
+      '<span class="arcadeHeroTitle">'+esc(A.city)+'</span>'+
+      '<span class="arcadeHeroSub">'+esc(A.citySub)+'</span>'+
+      (dailyDone?"":'<span class="dailyFlame">🌞 '+esc(A.dailyName)+" ×3 🪙</span>")+
+    '</span></button>';
+}
+
+
+/* Articulated driver: jointed arms on the steering wheel, head, hair and
+   ears in the chosen hero's own colours — the same living character as
+   the jump adventure, never a moving picture. */
+var DRV_STYLES={
+ rahim:["#e63946","#f0bd8f","#3a2417","spiky"],yazan:["#ff8a1e","#f6c99b","#241407","spiky"],
+ usagi:["#ffd93c","#fff3d6","#ffd93c","bunny"],malak:["#17c3b2","#eebd93","#2b1a12","glasses"],
+ selim:["#38b6e8","#f0bd8f","#1c1108","curly"],youssef:["#5a7bd6","#e8b083","#140b05","curly"],
+ mody:["#ff8a1e","#f6c99b","#3a2417","cap"],layan:["#b388ff","#f8d3ae","#4a2c17","longhair"],
+ dema:["#ff7a59","#f8d3ae","#33200f","pigtails"],doda:["#ff8fab","#fadbb8","#4a2c17","pigtails"],
+ honey:["#c98a4b","#f3d9ae","#8a5a2b","bear"],koala:["#9db2c8","#eef2f5","#74879c","bear"],
+ bunny:["#ff8fab","#fff0f4","#ff8fab","bunny"],chick:["#ffd93c","#fff3bf","#ffb03a","tuft"],
+ giraffe:["#f2c14e","#fbe3ae","#8a5a2b","horns"],spider:["#e63946","#e63946","#a61e2c","mask"],
+ spiderette:["#f1f3f5","#f8d3ae","#e9ecef","hood"],bedfriends:["#38b6e8","#f0bd8f","#3a2417","spiky"],
+ bebo:["#37c8b4","#dbe7ef","#37c8b4","robot"]};
+function driverSVG(hero){
+  var st=DRV_STYLES[hero.id]||[hero.color||"#0ea5a4","#f0bd8f","#3a2417","spiky"];
+  var shirt=st[0],skin=st[1],hair=st[2],kind=st[3],top="";
+  if(kind==="bunny")top='<ellipse cx="38" cy="12" rx="6" ry="15" fill="'+hair+'"/><ellipse cx="62" cy="12" rx="6" ry="15" fill="'+hair+'"/><ellipse cx="38" cy="14" rx="3" ry="9" fill="#ff8fab"/><ellipse cx="62" cy="14" rx="3" ry="9" fill="#ff8fab"/>';
+  else if(kind==="bear")top='<circle cx="33" cy="24" r="9" fill="'+hair+'"/><circle cx="67" cy="24" r="9" fill="'+hair+'"/><circle cx="33" cy="24" r="4.5" fill="'+skin+'"/><circle cx="67" cy="24" r="4.5" fill="'+skin+'"/>';
+  else if(kind==="horns")top='<line x1="40" y1="24" x2="36" y2="10" stroke="'+hair+'" stroke-width="5" stroke-linecap="round"/><line x1="60" y1="24" x2="64" y2="10" stroke="'+hair+'" stroke-width="5" stroke-linecap="round"/><circle cx="36" cy="9" r="5" fill="'+hair+'"/><circle cx="64" cy="9" r="5" fill="'+hair+'"/>';
+  else if(kind==="robot")top='<line x1="50" y1="22" x2="50" y2="8" stroke="#5a6b7c" stroke-width="4" stroke-linecap="round"/><circle cx="50" cy="7" r="5" fill="#ffd93c"/>';
+  else if(kind==="cap")top='<path d="M30 32 A20 20 0 0 1 70 32 L78 36 L22 36 Z" fill="'+shirt+'"/>';
+  else if(kind==="longhair"||kind==="glasses")top='<path d="M28 78 L28 38 A22 22 0 0 1 72 38 L72 78 L62 78 L62 44 L38 44 L38 78 Z" fill="'+hair+'"/>';
+  else if(kind==="pigtails")top='<circle cx="27" cy="38" r="9" fill="'+hair+'"/><circle cx="73" cy="38" r="9" fill="'+hair+'"/><path d="M30 34 A20 20 0 0 1 70 34 L70 28 A20 14 0 0 0 30 28 Z" fill="'+hair+'"/>';
+  else if(kind==="hood")top='<path d="M26 52 A24 24 0 0 1 74 52 L74 34 A24 18 0 0 0 26 34 Z" fill="'+hair+'"/>';
+  else if(kind==="tuft")top='<path d="M44 24 Q46 10 52 18 Q56 8 58 22" fill="none" stroke="'+hair+'" stroke-width="5" stroke-linecap="round"/>';
+  else if(kind==="mask")top="";
+  else top='<path d="M31 36 L36 20 L43 30 L50 16 L57 30 L64 20 L69 36 A20 12 0 0 0 31 36 Z" fill="'+hair+'"/>';
+  var glasses=kind==="glasses"
+    ?'<circle cx="42" cy="42" r="7.5" fill="none" stroke="#17324f" stroke-width="2.6"/><circle cx="58" cy="42" r="7.5" fill="none" stroke="#17324f" stroke-width="2.6"/><line x1="49.5" y1="42" x2="50.5" y2="42" stroke="#17324f" stroke-width="2.6"/>':"";
+  var eyes=kind==="mask"
+    ?'<ellipse cx="42" cy="42" rx="6" ry="4.4" fill="#fff"/><ellipse cx="58" cy="42" rx="6" ry="4.4" fill="#fff"/>'
+    :'<circle cx="42" cy="42" r="3" fill="#17324f"/><circle cx="58" cy="42" r="3" fill="#17324f"/>';
+  return '<svg class="drvWrap" viewBox="0 0 100 100" aria-hidden="true">'+top+
+    '<path d="M28 100 L32 66 Q50 56 68 66 L72 100 Z" fill="'+shirt+'"/>'+
+    '<g class="drvArm drvArmL"><path d="M33 64 Q24 76 34 84" fill="none" stroke="'+shirt+'" stroke-width="10" stroke-linecap="round"/><circle cx="35" cy="85" r="5.5" fill="'+skin+'"/></g>'+
+    '<g class="drvArm drvArmR"><path d="M67 64 Q76 76 66 84" fill="none" stroke="'+shirt+'" stroke-width="10" stroke-linecap="round"/><circle cx="65" cy="85" r="5.5" fill="'+skin+'"/></g>'+
+    '<circle cx="50" cy="42" r="20" fill="'+skin+'"/>'+
+    (kind==="spiky"||kind==="curly"?'<path d="M31 38 A20 20 0 0 1 69 38 L64 30 L57 37 L50 28 L43 37 L36 30 Z" fill="'+hair+'"/>':"")+
+    eyes+glasses+
+    '<path d="M43 52 Q50 58 57 52" fill="none" stroke="#17324f" stroke-width="3" stroke-linecap="round"/>'+
+    '<circle cx="35" cy="50" r="4" fill="#ff8fab" opacity=".65"/><circle cx="65" cy="50" r="4" fill="#ff8fab" opacity=".65"/>'+
+    '<g class="drvWheel"><circle cx="50" cy="86" r="15" fill="none" stroke="#17324f" stroke-width="6"/><line x1="36" y1="86" x2="64" y2="86" stroke="#17324f" stroke-width="5"/><circle cx="50" cy="86" r="4.5" fill="#ffd93c"/></g>'+
+    '</svg>';
+}
+/* ----- car race: steer through the right-answer gates ----- */
+function showCarRace(){
+  currentScreen={name:"arcade-car"};
+  stopArcade();clearTimers();applyLang();setBG(EGYPT);
+  var L=t(),A=at(),diff=profile.difficulty;
+  var hero=charMeta(profile.player.character),heroImg=charImg(profile.player.character,1);
+  var GOAL=10;
+  var baseSpeed=diff==="easy"?150:diff==="hard"?205:diff==="impossible"?265:diff==="omg"?330:205;
+  if(profile.reduced)baseSpeed*=.65;
+  arcShell(A.carName,
+    '<div class="arcQ"><div style="font-weight:800;opacity:.75">'+esc(A.carQ)+'</div>'+
+    '<div class="arcQText" id="carQText">…</div>'+
+    '<div class="arcQHint" id="carHint">'+esc(A.carHow)+'</div></div>'+
+    '<div class="arcStage roadStage" id="carStage">'+
+      '<div class="road" id="carRoad"><div class="roadLines" id="roadLines"></div>'+
+      '<div id="roadEntities"></div>'+
+      '<div class="heroCar" id="heroCar"><div class="carBody"></div>'+
+      '<span class="headlight hl"></span><span class="headlight hr"></span>'+
+      '<div class="carGlass">'+driverSVG(hero)+'</div>'+
+      '<span class="wheel wl"></span><span class="wheel wr"></span>'+
+      '<span class="flame" aria-hidden="true">🔥</span></div>'+
+      '</div><div class="speedLines" id="speedLines"></div>'+
+      '<div class="arcMsg" id="carMsg"></div>'+
+    '</div>'+
+    '<div class="arcControls">'+
+      '<button class="arcBtn" id="carLeft" aria-label="⬅️">⬅️</button>'+
+      '<button class="arcBtn nitro" id="carNitro" aria-label="🔥">🔥</button>'+
+      '<button class="arcBtn" id="carRight" aria-label="➡️">➡️</button>'+
+    '</div>',
+    arcHudHTML([["carScore","🏁 0/"+GOAL],["carCombo","🔥 "+A.combo+" ×0"],
+      ["carHearts","❤️❤️❤️"],["carCoins","🪙 +0"]]));
+  var stage=document.getElementById("carStage"),road=document.getElementById("carRoad"),
+      entBox=document.getElementById("roadEntities"),carEl=document.getElementById("heroCar"),
+      linesEl=document.getElementById("roadLines"),msgEl=document.getElementById("carMsg"),
+      qEl=document.getElementById("carQText"),hintEl=document.getElementById("carHint"),
+      speedEl=document.getElementById("speedLines");
+  var lane=1,combo=0,correct=0,hearts=3,score=0,coins=BigInt(0),usedFacts={};
+  var q=arcadeQ(usedFacts),firstTry=true,entities=[],running=true,finished=false;
+  var speed=baseSpeed,slowUntil=0,nitroUntil=0,lineY=0,lastT=0,spawnGateAt=0,spawnCoinAt=900,
+      spawnConeAt=2600,curveDir=0,nextCurveAt=7000,raf=0,msgTimer=0;
+  function laneX(l){return (l+.5)/3*100;}
+  function placeCar(){carEl.style.left=laneX(lane)+"%";}
+  placeCar();
+  function hud(){
+    document.getElementById("carScore").textContent="🏁 "+correct+"/"+GOAL;
+    document.getElementById("carCombo").textContent="🔥 "+A.combo+" ×"+combo;
+    document.getElementById("carHearts").textContent="❤️".repeat(Math.max(0,hearts))+"🤍".repeat(3-Math.max(0,hearts));
+    document.getElementById("carCoins").textContent="🪙 +"+fmtCoins(coins,profile.lang);
+  }
+  function msg(text,ms){
+    msgEl.textContent=text;
+    clearTimeout(msgTimer);
+    msgTimer=setTimeout(function(){msgEl.textContent="";},ms||2200);
+  }
+  function newQuestion(){
+    q=arcadeQ(usedFacts);firstTry=true;
+    qEl.textContent=q.text;
+  }
+  qEl.textContent=q.text;hud();
+  speak(A.carQ+" "+spokenQuestion(q),"usagi");
+  function spawnGate(now){
+    var vals=arcChoices3(q);
+    var el=document.createElement("div");el.className="gateRow";
+    el.innerHTML=vals.map(function(v){
+      return '<div class="gateCell" data-v="'+v+'">'+v+'</div>';}).join("");
+    entBox.appendChild(el);
+    entities.push({type:"gate",el:el,y:-90,vals:vals,passed:false,q:q});
+  }
+  function spawnItem(type){
+    var l=rnd(0,2),el=document.createElement("div");
+    el.className=type==="coin"?"roadCoin":"roadCone";
+    el.textContent=type==="coin"?"🪙":"🚧";
+    el.style.left=laneX(l)+"%";
+    entBox.appendChild(el);
+    entities.push({type:type,el:el,y:-50,lane:l,passed:false});
+  }
+  function spawnFinish(){
+    var el=document.createElement("div");el.className="finishLine";
+    entBox.appendChild(el);
+    entities.push({type:"finish",el:el,y:-60,passed:false});
+  }
+  function carY(){return stage.clientHeight-118;}
+  function endRace(won){
+    if(finished)return;finished=true;running=false;
+    cancelAnimationFrame(raf);
+    if(won){score+=hearts*50+combo*10;msg("🏁🏆",3000);}
+    later(function(){
+      arcFinish("car",score,coins,won?A.carFinish:L.encourage[1],showCarRace);
+    },won?900:400);
+  }
+  function gatePassed(ent){
+    var v=ent.vals[lane],cells=ent.el.querySelectorAll(".gateCell");
+    cells.forEach(function(c){
+      var cv=parseInt(c.getAttribute("data-v"),10);
+      if(cv===ent.q.answer)c.classList.add("good");
+      else if(cv===v)c.classList.add("bad");
+    });
+    if(v===ent.q.answer){
+      combo++;correct++;score+=100+combo*15;
+      arcNoteCorrect(combo);
+      var earned=arcAward(combo,firstTry,combo>=3?2:1,carEl);
+      coins+=earned;
+      nitroUntil=performance.now()+1600;
+      carEl.classList.add("nitro");speedEl.classList.add("on");
+      sndNitro();burstAt(carEl);
+      msg(A.nitro+" +🪙 "+fmtCoins(earned,profile.lang));
+      hintEl.textContent=L.praise[rnd(0,L.praise.length-1)];
+      if(correct>=GOAL){spawnFinish();}
+      else newQuestion();
+    }else{
+      combo=0;firstTry=false;hearts--;
+      recordWeak(ent.q);
+      slowUntil=performance.now()+1800;
+      carEl.classList.remove("nitro");speedEl.classList.remove("on");
+      carEl.classList.remove("shakeCar");void carEl.offsetWidth;carEl.classList.add("shakeCar");
+      sndBad();
+      msg(A.carWrong(L.hintText(ent.q)),3200);
+      hintEl.textContent=A.hintPrefix+L.hintText(ent.q);
+      speak(A.hintPrefix+L.hintText(ent.q),"usagi");
+      if(hearts<=0){hud();endRace(false);return;}
+    }
+    hud();
+  }
+  function frame(now){
+    if(!running)return;
+    if(!lastT)lastT=now;
+    var dt=Math.min(.05,(now-lastT)/1000);lastT=now;
+    var cur=speed*(1+Math.min(combo,8)*.07);
+    if(now<slowUntil)cur*=.42;
+    if(now<nitroUntil)cur*=1.55;
+    else{carEl.classList.remove("nitro");speedEl.classList.remove("on");}
+    lineY=(lineY+cur*dt)%88;
+    linesEl.style.transform="translateY("+lineY+"px)";
+    if(!finished&&correct<GOAL&&now>=spawnGateAt){
+      spawnGate(now);
+      spawnGateAt=now+Math.max(1500,2900-cur*2.2);
+    }
+    if(now>=spawnCoinAt){spawnItem("coin");spawnCoinAt=now+rnd(1100,2200);}
+    if(now>=spawnConeAt){spawnItem("cone");spawnConeAt=now+rnd(2400,4200);}
+    if(now>=nextCurveAt&&!profile.reduced){
+      curveDir=curveDir===0?(Math.random()<.5?-1:1):0;
+      road.style.transform="translateX(-50%) skewX("+(curveDir*2.2)+"deg)";
+      nextCurveAt=now+rnd(5000,8000);
+    }
+    var cy=carY(),H=stage.clientHeight;
+    for(var i=entities.length-1;i>=0;i--){
+      var e=entities[i];
+      e.y+=cur*dt;
+      e.el.style.top=e.y+"px";
+      if(!e.passed&&e.y>=cy){
+        e.passed=true;
+        if(e.type==="gate")gatePassed(e);
+        else if(e.type==="finish"){endRace(true);}
+        else if(e.lane===lane){
+          if(e.type==="coin"){
+            score+=25;var earned=arcAward(combo,true,1,carEl);coins+=earned;
+            msg("+🪙 "+fmtCoins(earned,profile.lang),1200);hud();
+            e.el.remove();entities.splice(i,1);continue;
+          }else{
+            combo=0;slowUntil=now+1400;sndBad();
+            carEl.classList.remove("shakeCar");void carEl.offsetWidth;carEl.classList.add("shakeCar");
+            msg(A.coneHit,2000);hud();
+            e.el.remove();entities.splice(i,1);continue;
+          }
+        }
+      }
+      if(e.y>H+110){e.el.remove();entities.splice(i,1);}
+    }
+    if(running)raf=requestAnimationFrame(frame);
+  }
+  raf=requestAnimationFrame(frame);
+  function steer(d){
+    if(finished)return;
+    var nl=Math.max(0,Math.min(2,lane+d));
+    if(nl!==lane){var dir=nl>lane?"steerR":"steerL";lane=nl;placeCar();sndFlip();
+      carEl.classList.remove("steerL","steerR");carEl.classList.add(dir);
+      setTimeout(function(){carEl.classList.remove(dir);},420);}
+  }
+  function nitroTap(){
+    if(finished)return;
+    nitroUntil=performance.now()+700;
+    carEl.classList.add("nitro");speedEl.classList.add("on");sndNitro();
+  }
+  document.getElementById("carLeft").onclick=function(){steer(-1);};
+  document.getElementById("carRight").onclick=function(){steer(1);};
+  document.getElementById("carNitro").onclick=nitroTap;
+  stage.addEventListener("pointerdown",function(ev){
+    var r=road.getBoundingClientRect();
+    var rel=(ev.clientX-r.left)/r.width;
+    if(rel<0||rel>1)return;
+    var target=Math.max(0,Math.min(2,Math.floor(rel*3)));
+    if(target!==lane){var dir2=target>lane?"steerR":"steerL";lane=target;placeCar();sndFlip();
+      carEl.classList.remove("steerL","steerR");carEl.classList.add(dir2);
+      setTimeout(function(){carEl.classList.remove(dir2);},420);}
+  });
+  function keys(ev){
+    if(ev.key==="ArrowLeft"){ev.preventDefault();steer(-1);}
+    else if(ev.key==="ArrowRight"){ev.preventDefault();steer(1);}
+    else if(ev.key==="ArrowUp"||ev.key===" "){ev.preventDefault();nitroTap();}
+  }
+  document.addEventListener("keydown",keys);
+  arcadeStop=function(){
+    running=false;cancelAnimationFrame(raf);
+    clearTimeout(msgTimer);
+    document.removeEventListener("keydown",keys);
+  };
+}
+
+/* ----- balloon pop / Nile fish catch: tap the right answer ----- */
+function showBalloonGame(mode){
+  currentScreen={name:"arcade-balloon"};
+  stopArcade();clearTimers();applyLang();setBG(mode==="fish"?EGYPT:JAPAN);
+  var L=t(),A=at(),diff=profile.difficulty;
+  var isFish=mode==="fish";
+  var totalTime=diff==="easy"?75:diff==="hard"?60:diff==="impossible"?50:45;
+  var riseBase=diff==="easy"?52:diff==="hard"?74:diff==="impossible"?96:118;
+  if(profile.reduced)riseBase*=.6;
+  arcShell(A.balName,
+    '<div class="modeChips">'+
+      '<button class="chip'+(!isFish?" sel":"")+'" id="modeBalloon">'+A.balloons+'</button>'+
+      '<button class="chip'+(isFish?" sel":"")+'" id="modeFish">'+A.fish+'</button></div>'+
+    '<div class="arcQ"><div style="font-weight:800;opacity:.75">'+esc(isFish?A.fishQ:A.balQ)+'</div>'+
+    '<div class="arcQText" id="balQText">…</div>'+
+    '<div class="arcQHint" id="balHint">'+esc(A.balHow)+'</div></div>'+
+    '<div class="arcStage '+(isFish?"seaStage":"skyStage")+'" id="balStage">'+
+      '<div class="arcMsg" id="balMsg"></div></div>',
+    arcHudHTML([["balScore","⭐ "+A.score+": 0"],["balCombo","🔥 "+A.combo+" ×0"],
+      ["balTime","⏰ "+totalTime],["balCoins","🪙 +0"]]));
+  document.getElementById("modeBalloon").onclick=function(){if(isFish){sndClick();showBalloonGame("balloon");}};
+  document.getElementById("modeFish").onclick=function(){if(!isFish){sndClick();showBalloonGame("fish");}};
+  var stage=document.getElementById("balStage"),qEl=document.getElementById("balQText"),
+      hintEl=document.getElementById("balHint"),msgEl=document.getElementById("balMsg");
+  var COLORS=["#ef4444","#f59e0b","#10b981","#3b82f6","#8b5cf6","#ec4899","#14b8a6"];
+  var combo=0,score=0,correctCount=0,coins=BigInt(0),usedFacts={},q=null,firstTry=true;
+  var items=[],running=true,finished=false,raf=0,lastT=0,timeLeft=totalTime,msgTimer=0;
+  var goldenNext=false;
+  /* scenery */
+  for(var s=0;s<6;s++){
+    var deco=document.createElement("span");
+    if(isFish){deco.className="weedBit";deco.textContent=s%2?"🌿":"🪸";
+      deco.style.left=(4+s*17)+"%";}
+    else{deco.className="cloudBit";deco.textContent="☁️";
+      deco.style.left=(3+s*17)+"%";deco.style.top=(4+(s%3)*13)+"%";}
+    stage.appendChild(deco);
+  }
+  if(isFish)for(var b=0;b<14;b++){
+    var bub=document.createElement("span");bub.className="bubbleBit";
+    var sz=rnd(8,26);bub.style.width=sz+"px";bub.style.height=sz+"px";
+    bub.style.left=rnd(2,95)+"%";bub.style.top=rnd(8,92)+"%";
+    stage.appendChild(bub);
+  }
+  function hud(){
+    document.getElementById("balScore").textContent="⭐ "+A.score+": "+score;
+    document.getElementById("balCombo").textContent="🔥 "+A.combo+" ×"+combo;
+    document.getElementById("balTime").textContent="⏰ "+Math.max(0,Math.ceil(timeLeft));
+    document.getElementById("balCoins").textContent="🪙 +"+fmtCoins(coins,profile.lang);
+  }
+  function msg(text,ms){
+    msgEl.textContent=text;clearTimeout(msgTimer);
+    msgTimer=setTimeout(function(){msgEl.textContent="";},ms||2000);
+  }
+  function clearItems(){
+    items.forEach(function(it){it.el.remove();});items=[];
+  }
+  function spawnQuestion(){
+    clearItems();
+    q=arcadeQ(usedFacts);firstTry=true;
+    qEl.textContent=q.text;
+    var W=stage.clientWidth,H=stage.clientHeight;
+    var vals=shuffle(q.choices.slice());
+    var goldenIdx=Math.random()<.22?rnd(0,vals.length-1):-1;
+    vals.forEach(function(v,i){
+      var el=document.createElement("button");
+      var color=COLORS[rnd(0,COLORS.length-1)];
+      var golden=i===goldenIdx;
+      var it={el:el,val:v,golden:golden,phase:Math.random()*6.28,
+        speed:riseBase*(0.85+Math.random()*.45)*(1+Math.min(combo,10)*.05)};
+      if(isFish){
+        el.className="fishBtn";
+        var fromLeft=i%2===0;
+        it.dir=fromLeft?1:-1;
+        it.x=fromLeft?-120:W+20;
+        it.y=36+i*((H-130)/Math.max(1,vals.length-1||1))+rnd(-8,8);
+        if(!fromLeft)el.classList.add("flipFish");
+        el.innerHTML='<span class="fishBody" style="background:'+color+';color:'+color+'">'+
+          '<span class="fishTail"></span><span class="fishEye"></span>'+
+          '<span style="color:#fff">'+v+'</span></span>';
+      }else{
+        el.className="balloon"+(golden?" golden":"");
+        el.style.background=golden
+          ?"linear-gradient(160deg,#fde68a,#f59e0b)"
+          :"linear-gradient(160deg,"+color+","+color+")";
+        el.textContent=v;
+        it.x=(i+.5)/vals.length*W-44+rnd(-14,14);
+        it.y=H+10+i*46;
+      }
+      el.setAttribute("aria-label",String(v));
+      el.onclick=function(){tapItem(it);};
+      stage.appendChild(el);
+      items.push(it);
+    });
+    hud();
+  }
+  function popBits(x,y,golden){
+    if(profile.reduced)return;
+    var glyphs=golden?["⭐","🪙","✨","🎉"]:isFish?["💧","🫧","⭐","✨"]:["🎉","⭐","✨","💥"];
+    for(var i=0;i<8;i++){
+      (function(i){
+        var p=document.createElement("span");p.className="popBit";
+        p.textContent=glyphs[i%glyphs.length];
+        p.style.left=x+"px";p.style.top=y+"px";
+        stage.appendChild(p);
+        var dx=(Math.random()*150-75),dy=(Math.random()*-120-20);
+        if(p.animate)p.animate([
+          {transform:"translate(-50%,-50%) scale(.7)",opacity:1},
+          {transform:"translate(calc(-50% + "+dx+"px),calc(-50% + "+dy+"px)) scale(1.25)",opacity:0}
+        ],{duration:650+Math.random()*250,easing:"ease-out",fill:"both"})
+          .onfinish=function(){p.remove();};
+        else setTimeout(function(){p.remove();},500);
+      })(i);
+    }
+  }
+  function tapItem(it){
+    if(finished||it.dead)return;
+    var r=it.el.getBoundingClientRect(),sr=stage.getBoundingClientRect();
+    var cx=r.left-sr.left+r.width/2,cy=r.top-sr.top+r.height/2;
+    if(it.val===q.answer){
+      it.dead=true;combo++;correctCount++;
+      arcNoteCorrect(combo);
+      var mult=(it.golden||goldenNext)?2:1;
+      if(it.golden)msg(A.golden,1800);
+      goldenNext=false;
+      score+=100+combo*15+(it.golden?50:0);
+      var earned=arcAward(combo,firstTry,mult,it.el);coins+=earned;
+      it.el.classList.add(isFish?"caught":"popGood");
+      if(isFish)sndSplash();else sndPop();
+      sndGood();popBits(cx,cy,it.golden);burstAt(it.el);
+      if(!it.golden)msg((isFish?A.caught:A.popped)+" +🪙 "+fmtCoins(earned,profile.lang),1500);
+      hintEl.textContent=L.praise[rnd(0,L.praise.length-1)];
+      hud();
+      later(function(){if(!finished)spawnQuestion();},profile.reduced?250:520);
+    }else{
+      combo=0;firstTry=false;recordWeak(q);
+      it.el.classList.remove("wobble");void it.el.offsetWidth;it.el.classList.add("wobble");
+      sndBad();
+      hintEl.textContent=A.hintPrefix+L.hintText(q);
+      msg(L.encourage[rnd(0,L.encourage.length-1)],1600);
+      hud();
+    }
+  }
+  function endGame(){
+    if(finished)return;finished=true;running=false;
+    cancelAnimationFrame(raf);
+    arcFinish("balloon",score,coins,
+      correctCount>=8?A.balName+" 🏆":L.praise[rnd(0,L.praise.length-1)],
+      function(){showBalloonGame(mode);});
+  }
+  function frame(now){
+    if(!running)return;
+    if(!lastT)lastT=now;
+    var dt=Math.min(.05,(now-lastT)/1000);lastT=now;
+    timeLeft-=dt;
+    if(timeLeft<=0){timeLeft=0;hud();endGame();return;}
+    var W=stage.clientWidth,H=stage.clientHeight,t=now/1000;
+    var escaped=false;
+    items.forEach(function(it){
+      if(it.dead)return;
+      if(isFish){
+        it.x+=it.dir*it.speed*dt;
+        var bobY=it.y+Math.sin(t*2.2+it.phase)*(profile.reduced?2:9);
+        it.el.style.left=it.x+"px";it.el.style.top=bobY+"px";
+        if((it.dir>0&&it.x>W+30)||(it.dir<0&&it.x<-140)){
+          if(it.val===q.answer)escaped=true;
+          it.dead=true;it.el.remove();
+        }
+      }else{
+        it.y-=it.speed*dt;
+        var swayX=it.x+Math.sin(t*1.8+it.phase)*(profile.reduced?2:13);
+        it.el.style.left=swayX+"px";it.el.style.top=it.y+"px";
+        if(it.y<-130){
+          if(it.val===q.answer)escaped=true;
+          it.dead=true;it.el.remove();
+        }
+      }
+    });
+    if(escaped&&!finished){
+      combo=0;recordWeak(q);
+      hintEl.textContent=A.hintPrefix+L.hintText(q);
+      msg(L.encourage[rnd(0,L.encourage.length-1)],1600);
+      spawnQuestion();
+    }
+    hud();
+    if(running)raf=requestAnimationFrame(frame);
+  }
+  spawnQuestion();
+  speak((isFish?A.fishQ:A.balQ)+" "+spokenQuestion(q),"usagi");
+  raf=requestAnimationFrame(frame);
+  function keys(ev){
+    var n=parseInt(ev.key,10);
+    if(n>=1&&n<=items.length){
+      var alive=items.filter(function(it){return !it.dead;});
+      if(alive[n-1])tapItem(alive[n-1]);
+    }
+  }
+  document.addEventListener("keydown",keys);
+  arcadeStop=function(){
+    running=false;cancelAnimationFrame(raf);clearTimeout(msgTimer);
+    document.removeEventListener("keydown",keys);
+  };
+}
+
+/* ----- memory match: question card to answer card ----- */
+function showMemoryGame(){
+  currentScreen={name:"arcade-memory"};
+  stopArcade();clearTimers();applyLang();setBG(JAPAN);
+  var L=t(),A=at();
+  arcShell(A.memName,
+    '<div class="arcQ"><div class="arcQText" style="font-size:clamp(1.4rem,6vw,2rem)">'+esc(A.memQ)+'</div>'+
+    '<div class="arcQHint" id="memHint">'+esc(A.memHow)+'</div></div>'+
+    '<div class="memGrid" id="memGrid"></div>',
+    arcHudHTML([["memMoves","🃏 "+A.moves+": 0"],["memPairs","💛 "+A.pairs+": 0/6"],
+      ["memCoins","🪙 +0"]]));
+  var grid=document.getElementById("memGrid"),hintEl=document.getElementById("memHint");
+  var usedFacts={},usedAnswers={},pairs=[];
+  var guard=0;
+  while(pairs.length<6&&guard++<80){
+    var q=arcadeQ(usedFacts);
+    if(usedAnswers[q.answer])continue;
+    usedAnswers[q.answer]=1;pairs.push(q);
+  }
+  var cards=[];
+  pairs.forEach(function(q,i){
+    cards.push({pair:i,label:q.text.replace(" = ?","").replace("□","?"),q:q});
+    cards.push({pair:i,label:String(q.answer),q:q});
+  });
+  cards=shuffle(cards);
+  var open=[],matched=0,moves=0,combo=0,coins=BigInt(0),lock=false,finished=false;
+  function hud(){
+    document.getElementById("memMoves").textContent="🃏 "+A.moves+": "+moves;
+    document.getElementById("memPairs").textContent="💛 "+A.pairs+": "+matched+"/6";
+    document.getElementById("memCoins").textContent="🪙 +"+fmtCoins(coins,profile.lang);
+  }
+  cards.forEach(function(card){
+    var b=document.createElement("button");
+    b.className="memCard";b.setAttribute("aria-label","🃏");
+    b.innerHTML='<span class="memFace memBack" aria-hidden="true">⭐</span>'+
+      '<span class="memFace memFront">'+esc(card.label)+'</span>';
+    b.onclick=function(){
+      if(lock||finished||b.classList.contains("flipped"))return;
+      sndFlip();b.classList.add("flipped");
+      open.push({btn:b,card:card});
+      if(open.length<2)return;
+      moves++;lock=true;hud();
+      var first=open[0],second=open[1];open=[];
+      if(first.card.pair===second.card.pair){
+        combo++;matched++;arcNoteCorrect(combo);
+        first.btn.classList.add("matched");second.btn.classList.add("matched");
+        sndMatch();burstAt(second.btn);
+        var earned=arcAward(combo,true,2,second.btn);coins+=earned;
+        hintEl.textContent=A.matched+" +🪙 "+fmtCoins(earned,profile.lang);
+        lock=false;hud();
+        if(matched>=6){
+          finished=true;
+          var bonusMoves=Math.max(0,14-moves);
+          var score=Math.max(100,900-moves*45)+bonusMoves*25;
+          var bonus=arcAward(combo,true,3,grid);coins+=bonus;hud();
+          later(function(){arcFinish("memory",score,coins,A.memWin,showMemoryGame);},900);
+        }
+      }else{
+        combo=0;
+        first.btn.classList.add("wrongPair");second.btn.classList.add("wrongPair");
+        sndBad();
+        hintEl.textContent=A.hintPrefix+L.hintText(first.card.q);
+        later(function(){
+          first.btn.classList.remove("flipped","wrongPair");
+          second.btn.classList.remove("flipped","wrongPair");
+          lock=false;
+        },profile.reduced?500:950);
+      }
+    };
+    grid.appendChild(b);
+  });
+  hud();
+  speak(A.memQ,"usagi");
+  arcadeStop=function(){finished=true;};
+}
+/* ----- balance pans: which side is heavier? ----- */
+function balanceSide(diff){
+  var r=Math.random();
+  if(diff==="easy"||r<.3){
+    var a=rnd(2,20),b=rnd(2,20);
+    if(Math.random()<.5)return{text:a+" + "+b,value:a+b};
+    var big=Math.max(a,b),small=Math.min(a,b);
+    return{text:big+" − "+small,value:big-small};
+  }
+  if(r<.75){
+    var x=rnd(2,12),y=rnd(2,12);
+    return{text:x+" × "+y,value:x*y};
+  }
+  var d=rnd(2,12),quot=rnd(2,12);
+  return{text:(d*quot)+" ÷ "+d,value:quot};
+}
+function showBalanceGame(){
+  currentScreen={name:"arcade-balance"};
+  stopArcade();clearTimers();applyLang();setBG(EGYPT);
+  var L=t(),A=at(),diff=profile.difficulty,ROUNDS=10;
+  arcShell(A.bal2Name,
+    '<div class="arcQ"><div class="arcQText" style="font-size:clamp(1.4rem,6vw,2rem)">'+esc(A.bal2Q)+'</div>'+
+    '<div class="arcQHint" id="bal2Hint">'+esc(A.bal2How)+'</div></div>'+
+    '<div class="arcStage balanceStage" id="bal2Stage">'+
+      '<div class="beamWrap">'+
+        '<div class="beam" id="beam"></div><div class="beamPost"></div>'+
+        '<div class="beamBase"></div><div class="beamPivot"></div>'+
+        '<button class="panBtn panL" id="panL"><span class="panRopes" style="display:block"></span>'+
+          '<span class="panDish" id="panLText" style="display:block">…</span></button>'+
+        '<button class="panBtn panR" id="panR"><span class="panRopes" style="display:block"></span>'+
+          '<span class="panDish" id="panRText" style="display:block">…</span></button>'+
+      '</div>'+
+      '<div style="text-align:center;margin-top:4px">'+
+        '<button class="eqBtn" id="eqBtn">'+esc(A.equal)+'</button></div>'+
+    '</div>',
+    arcHudHTML([["bal2Round","⚖️ 1/"+ROUNDS],["bal2Combo","🔥 "+A.combo+" ×0"],
+      ["bal2Score","⭐ "+A.score+": 0"],["bal2Coins","🪙 +0"]]));
+  var beam=document.getElementById("beam"),panL=document.getElementById("panL"),
+      panR=document.getElementById("panR"),eqBtn=document.getElementById("eqBtn"),
+      hintEl=document.getElementById("bal2Hint");
+  var round=0,combo=0,score=0,coins=BigInt(0),left=null,right=null,lock=false,finished=false;
+  function hud(){
+    document.getElementById("bal2Round").textContent="⚖️ "+Math.min(round+1,ROUNDS)+"/"+ROUNDS;
+    document.getElementById("bal2Combo").textContent="🔥 "+A.combo+" ×"+combo;
+    document.getElementById("bal2Score").textContent="⭐ "+A.score+": "+score;
+    document.getElementById("bal2Coins").textContent="🪙 +"+fmtCoins(coins,profile.lang);
+  }
+  function tilt(deg){
+    beam.style.transform="rotate("+deg+"deg)";
+    panL.style.transform="translateY("+(deg*1.6)+"px)";
+    panR.style.transform="translateY("+(-deg*1.6)+"px)";
+  }
+  function nextRound(){
+    if(round>=ROUNDS){
+      finished=true;
+      arcFinish("balance",score,coins,A.bal2Name+" 🏆",showBalanceGame);
+      return;
+    }
+    lock=false;
+    left=balanceSide(diff);
+    if(Math.random()<.2){
+      /* a true equal pan: a different expression, same value */
+      var v=left.value;
+      if(v>=6&&v%2===0)right={text:(v/2)+" × 2",value:v};
+      else if(v>=4)right={text:(v-2)+" + 2",value:v};
+      else right={text:(v+3)+" − 3",value:v};
+      if(right.text===left.text)right={text:(v+5)+" − 5",value:v};
+    }else{
+      right=balanceSide(diff);
+      if(right.value===left.value)right={text:right.text+" + 1",value:right.value+1};
+    }
+    document.getElementById("panLText").textContent=left.text;
+    document.getElementById("panRText").textContent=right.text;
+    panL.classList.remove("good","bad");panR.classList.remove("good","bad");
+    eqBtn.classList.remove("good","bad");
+    tilt(0);hud();
+  }
+  function answer(side){
+    if(lock||finished)return;lock=true;
+    var truth=left.value>right.value?"L":right.value>left.value?"R":"=";
+    sndTilt();
+    tilt(truth==="L"?-7:truth==="R"?7:0);
+    var picked=side==="L"?panL:side==="R"?panR:eqBtn;
+    var rightEl=truth==="L"?panL:truth==="R"?panR:eqBtn;
+    rightEl.classList.add("good");
+    if(side===truth){
+      combo++;score+=100+combo*15;arcNoteCorrect(combo);
+      var earned=arcAward(combo,true,1,picked);coins+=earned;
+      sndGood();burstAt(picked);
+      hintEl.textContent=L.praise[rnd(0,L.praise.length-1)]+" "+
+        left.text+" = "+left.value+" · "+right.text+" = "+right.value+
+        " +🪙 "+fmtCoins(earned,profile.lang);
+    }else{
+      combo=0;picked.classList.add("bad");sndBad();
+      hintEl.textContent=left.text+" = "+left.value+" · "+right.text+" = "+right.value+
+        " — "+L.encourage[rnd(0,L.encourage.length-1)];
+    }
+    round++;hud();
+    later(nextRound,profile.reduced?900:1700);
+  }
+  panL.onclick=function(){answer("L");};
+  panR.onclick=function(){answer("R");};
+  eqBtn.onclick=function(){answer("=");};
+  function keys(ev){
+    if(ev.key==="ArrowLeft")answer(document.documentElement.dir==="rtl"?"R":"L");
+    else if(ev.key==="ArrowRight")answer(document.documentElement.dir==="rtl"?"L":"R");
+    else if(ev.key==="="||ev.key==="ArrowDown")answer("=");
+  }
+  document.addEventListener("keydown",keys);
+  arcadeStop=function(){finished=true;document.removeEventListener("keydown",keys);};
+  nextRound();
+  speak(A.bal2Q,"usagi");
+}
+/* ----- daily challenge: same 10 questions all day, triple coins ----- */
+function seededRnd(seed){
+  var s=seed>>>0;
+  return function(){s=(s*1664525+1013904223)>>>0;return s/4294967296;};
+}
+function showDaily(){
+  currentScreen={name:"arcade-daily"};
+  stopArcade();clearTimers();applyLang();setBG(JAPAN);
+  var L=t(),A=at(),a=arcadeStats();
+  var seedStr=todayKey()+"|"+profile.id,seed=0;
+  for(var i=0;i<seedStr.length;i++)seed=(seed*31+seedStr.charCodeAt(i))>>>0;
+  var rand=seededRnd(seed);
+  var pool=arcadePool(),qs=[],used={};
+  var guard=0;
+  while(qs.length<10&&guard++<300){
+    var q=pool[Math.floor(rand()*pool.length)];
+    if(used[q.fact])continue;
+    used[q.fact]=1;qs.push(q);
+  }
+  arcShell(A.dailyName,
+    '<div class="qPanel" id="dailyPanel" style="margin:0 auto"></div>',
+    arcHudHTML([["dailyCombo","🔥 "+A.combo+" ×0"],["dailyCoins","🪙 +0"],
+      ["dailyStreakChip","🌞 "+(a.daily.streak>0?A.dailyStreak(a.daily.streak):A.dailyName)]]));
+  var panel=document.getElementById("dailyPanel");
+  var qi=0,combo=0,correctCount=0,coins=BigInt(0),lock=false,finished=false;
+  function hud(){
+    document.getElementById("dailyCombo").textContent="🔥 "+A.combo+" ×"+combo;
+    document.getElementById("dailyCoins").textContent="🪙 +"+fmtCoins(coins,profile.lang);
+  }
+  function renderQ(){
+    if(qi>=qs.length)return finishDaily();
+    lock=false;
+    var q=qs[qi];
+    panel.innerHTML=
+      '<div style="font-weight:800;opacity:.75">'+esc(A.dailyQ(qi+1,qs.length))+'</div>'+
+      '<div class="progressTrack" style="background:#e3edf5;margin:8px 0">'+
+      '<div class="progressFill" style="width:'+Math.round(qi/qs.length*100)+'%"></div></div>'+
+      '<div class="qText">'+q.text+'</div>'+visualHTML(q)+
+      '<div class="choices">'+q.choices.map(function(c){
+        return '<button class="choice" data-c="'+c+'">'+c+'</button>';}).join("")+'</div>'+
+      '<div class="feedback" id="dailyFb"></div>';
+    panel.querySelectorAll(".choice").forEach(function(b){
+      b.onclick=function(){answer(parseInt(b.getAttribute("data-c"),10),b);};
+    });
+    hud();
+  }
+  function answer(val,btn){
+    if(lock||finished)return;
+    var q=qs[qi],fb=document.getElementById("dailyFb");
+    if(val===q.answer){
+      lock=true;combo++;correctCount++;arcNoteCorrect(combo);
+      btn.classList.add("good");burstAt(btn);sndGood();
+      var earned=arcAward(combo,true,3,btn);coins+=earned;
+      fb.textContent=L.praise[rnd(0,L.praise.length-1)]+" +🪙 "+fmtCoins(earned,profile.lang);
+      hud();
+      later(function(){qi++;renderQ();},950);
+    }else{
+      combo=0;btn.classList.add("bad");btn.disabled=true;sndBad();
+      recordWeak(q);
+      fb.textContent=A.hintPrefix+L.hintText(q);
+      hud();
+    }
+  }
+  function finishDaily(){
+    finished=true;
+    var today=todayKey(),yesterday=todayKey(new Date(Date.now()-864e5));
+    if(a.daily.doneDate!==today){
+      a.daily.streak=(a.daily.lastDate===yesterday)?a.daily.streak+1:1;
+      a.daily.lastDate=today;a.daily.doneDate=today;
+      save();
+    }
+    var score=correctCount*100+combo*10;
+    arcFinish("daily",score,coins,A.dailyWin,showArcade);
+  }
+  arcadeStop=function(){finished=true;};
+  renderQ();
+  speak(A.dailyName,"usagi");
 }
 
 /* ---------- init: restore a saved player, or create the first one ---------- */
