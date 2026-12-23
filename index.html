@@ -1159,6 +1159,90 @@ body.reduced .bossHeroIcon,body.reduced .bossSvg,body.reduced .superBtn.ready{an
 body.reduced .dailyHeroIcon,body.reduced .dailyDot.now,body.reduced .chestBtn.ready,
 body.reduced .chestBtn.opening .chestIc{animation:none!important}
 
+
+/* ===== toddler corner + realistic places (school / street / ocean) ===== */
+#sceneBG{position:fixed;inset:0;z-index:0;overflow:hidden;display:none}
+#sceneBG svg{width:100%;height:100%;display:block;direction:ltr}
+#sceneBG::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,35,66,.10),rgba(8,35,66,.38))}
+.toddlerHero{position:relative;overflow:hidden;width:100%;min-height:158px;border-radius:30px;display:flex;align-items:center;gap:16px;padding:18px 20px 26px;text-align:start;color:#fff;background:linear-gradient(140deg,#ff8fab 0%,#ffb03a 52%,#2fbf71 115%);border:5px solid rgba(255,255,255,.8);box-shadow:var(--shadow);transition:transform .15s,filter .15s}
+.toddlerHero:active{transform:scale(.98)}
+@media(hover:hover){.toddlerHero:hover{transform:translateY(-4px) scale(1.01);filter:brightness(1.06)}}
+.toddlerHero.suggested{outline:6px solid #fff;outline-offset:-12px;animation:toddlerPulse 1.8s ease-in-out infinite}
+@keyframes toddlerPulse{0%,100%{box-shadow:0 0 0 0 rgba(255,201,60,.85),var(--shadow)}50%{box-shadow:0 0 0 14px rgba(255,201,60,0),var(--shadow)}}
+.toddlerHero img{width:104px;height:104px;object-fit:contain;flex:none;filter:drop-shadow(0 10px 16px rgba(0,0,0,.35))}
+.toddlerTitle{font-size:clamp(1.9rem,7.4vw,2.9rem);font-weight:800;line-height:1.15;text-shadow:0 3px 0 rgba(0,0,0,.2)}
+.toddlerSub{font-size:clamp(1rem,4.2vw,1.25rem);font-weight:700;line-height:1.4}
+.toddlerIcons{font-size:1.7rem;letter-spacing:6px;margin-top:4px}
+.forYouBadge{display:inline-block;background:#fff;color:#c2255c;border-radius:999px;padding:4px 16px;font-weight:800;font-size:1rem;margin-top:7px;box-shadow:0 4px 10px rgba(0,0,0,.25)}
+@media(max-width:480px){.toddlerHero{min-height:142px;padding:16px 16px 24px;gap:12px}.toddlerHero img{width:82px;height:82px}}
+.tdGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;width:100%}
+.tdCard{border-radius:28px;padding:20px 16px;color:#fff;text-align:center;min-height:196px;border:5px solid rgba(255,255,255,.8);box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;transition:transform .15s,filter .15s}
+.tdCard:active{transform:scale(.97)}
+@media(hover:hover){.tdCard:hover{transform:translateY(-4px) scale(1.01);filter:brightness(1.06)}}
+.tdCard .tdIc{font-size:3.8rem;line-height:1.1;filter:drop-shadow(0 6px 10px rgba(0,0,0,.3))}
+.tdCard .tdName{font-size:clamp(1.45rem,5.6vw,1.95rem);font-weight:800;line-height:1.2;text-shadow:0 3px 0 rgba(0,0,0,.2)}
+.tdCard .tdSub{font-weight:700;line-height:1.45}
+.tdCard.match{background:linear-gradient(155deg,#c2255c,#ff6b9d)}
+.tdCard.count{background:linear-gradient(155deg,#0369a1,#22d3ee)}
+.tdCard.color{background:linear-gradient(155deg,#7c3aed,#f59e0b)}
+.tdBigBtn{min-height:72px!important;font-size:1.25rem!important;padding:14px 30px!important}
+.tdScene{width:100%;border-radius:26px;overflow:hidden;box-shadow:var(--shadow);position:relative;border:5px solid rgba(255,255,255,.85);background:#0b3b6e}
+.tdScene svg{width:100%;height:auto;display:block;direction:ltr}
+.tdScene .sceneCap{position:absolute;bottom:0;inset-inline:0;color:#fff;font-weight:800;font-size:clamp(1.05rem,4.4vw,1.35rem);padding:30px 16px 10px;text-align:center;background:linear-gradient(transparent,rgba(6,28,52,.78));text-shadow:0 2px 8px rgba(0,0,0,.6)}
+.heroBadge{position:absolute;top:10px;inset-inline-start:10px;display:flex;align-items:center;gap:2px;background:rgba(255,255,255,.94);border-radius:999px;padding:4px 12px 4px 4px;box-shadow:var(--shadow);z-index:3}
+[dir="rtl"] .heroBadge{padding:4px 4px 4px 12px}
+.heroBadge img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:3px solid var(--sun)}
+.heroBadge .hbIc{font-size:1.9rem;line-height:1}
+.stickerStrip{width:100%;background:linear-gradient(160deg,#fff8e1,#ffe3f1);border:4px solid var(--sun);border-radius:24px;box-shadow:var(--shadow);padding:14px 16px;text-align:center}
+.stickerStrip .ssTitle{font-weight:800;font-size:1.25rem;color:#7a4a00}
+.stickerRow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:8px;min-height:56px;align-items:center}
+.sticker{width:56px;height:56px;border-radius:50%;background:#fff;border:3px dashed #f5a623;display:flex;align-items:center;justify-content:center;font-size:1.9rem;box-shadow:0 4px 10px rgba(10,40,70,.18)}
+.sticker.empty{opacity:.45;filter:grayscale(.6)}
+.matchGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;width:100%;max-width:620px;direction:ltr}
+@media(max-width:480px){.matchGrid{grid-template-columns:repeat(3,1fr);gap:10px}}
+.matchCard{min-height:96px;border-radius:22px;background:linear-gradient(155deg,#7c5cd6,#38b6e8);border:5px solid #fff;box-shadow:0 7px 0 rgba(20,60,90,.35),var(--shadow);font-size:3rem;line-height:1;display:flex;align-items:center;justify-content:center;transition:transform .18s,background .18s;color:#fff}
+.matchCard:active{transform:scale(.95)}
+.matchCard.open{background:#fff;transform:scale(1.05) rotate(-2deg)}
+.matchCard.done{background:#d8f7e3;border-color:var(--green);animation:goodPop .55s cubic-bezier(.2,1.9,.4,1)}
+.matchCard.wiggle{animation:shake .4s}
+.countStage{position:relative;width:100%;max-width:760px;min-height:clamp(360px,58vw,460px);border-radius:26px;overflow:hidden;box-shadow:var(--shadow);border:5px solid rgba(255,255,255,.85)}
+.countStage .countBg{position:absolute;inset:0}.countStage .countBg svg{width:100%;height:100%;display:block;direction:ltr}
+.countItems{position:relative;z-index:2;min-height:inherit;display:grid;grid-template-columns:repeat(5,1fr);align-content:center;justify-items:center;gap:4px;padding:12px;direction:ltr}
+@media(max-width:480px){.countItems{grid-template-columns:repeat(3,1fr)}}
+.countItem{position:relative;width:clamp(76px,17vw,104px);height:clamp(76px,17vw,104px);border-radius:50%;background:rgba(255,255,255,.88);border:4px solid #fff;box-shadow:0 6px 16px rgba(6,28,52,.35);font-size:clamp(2.4rem,9vw,3.4rem);line-height:1;display:flex;align-items:center;justify-content:center;transition:transform .18s,background .18s}
+.countItem:active{transform:scale(.93)}
+.countItem.counted{background:#fff3bf;border-color:var(--sun);transform:scale(1.06)}
+.countItem .cNum{position:absolute;top:-10px;inset-inline-end:-6px;width:40px;height:40px;border-radius:50%;background:linear-gradient(180deg,#ffb03a,#ff8a1e);color:#fff;font-size:1.35rem;font-weight:800;display:none;align-items:center;justify-content:center;border:3px solid #fff;box-shadow:0 4px 10px rgba(0,0,0,.3)}
+.countItem.counted .cNum{display:flex;animation:starPop .5s cubic-bezier(.2,2,.4,1) both}
+.bigCountNum{font-size:clamp(4.2rem,18vw,7rem);font-weight:800;color:#fff;line-height:1.05;min-height:1.05em;text-shadow:0 4px 0 rgba(0,0,0,.18),0 10px 30px rgba(0,0,0,.45);direction:ltr}
+.bigCountNum.pop{animation:pop .5s cubic-bezier(.2,1.8,.4,1) both}
+.colorPages{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;width:100%}
+.colorPageBtn{min-width:104px;min-height:84px;border-radius:20px;background:#fff;font-weight:800;font-size:1rem;box-shadow:0 5px 14px rgba(10,40,70,.22);border:4px solid transparent;padding:8px 10px;line-height:1.3}
+.colorPageBtn .cpIc{font-size:2.1rem;display:block;line-height:1.15}
+.colorPageBtn.sel{border-color:var(--teal);background:#e6fbf8;transform:scale(1.05)}
+.colorCanvas{background:#fff;border-radius:26px;border:5px solid var(--sun);box-shadow:var(--shadow);width:100%;max-width:640px;padding:10px}
+.colorCanvas svg{width:100%;height:auto;display:block}
+.colorCanvas .region{cursor:pointer;stroke:#17324f;stroke-width:5;stroke-linejoin:round;transition:fill .15s}
+.palette{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:640px}
+.palBtn{width:72px;height:72px;border-radius:50%;border:5px solid #fff;box-shadow:0 5px 14px rgba(10,40,70,.35);font-size:1.5rem;transition:transform .15s}
+.palBtn.sel{transform:scale(1.18);border-color:var(--ink)}
+.placeGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:12px;width:100%}
+.placeCard{position:relative;border-radius:20px;overflow:hidden;padding:0;background:#fff;text-align:center;box-shadow:0 5px 14px rgba(10,40,70,.25);border:4px solid transparent;transition:transform .15s,border-color .15s}
+.placeCard:active{transform:scale(.97)}
+.placeCard svg{width:100%;height:104px;display:block;direction:ltr}
+.placeCard .plName{font-weight:800;padding:8px 6px 10px;font-size:.98rem;line-height:1.3;color:var(--ink)}
+.placeCard.sel{border-color:var(--sun);transform:scale(1.03)}
+.placeCard .plCheck{position:absolute;top:6px;inset-inline-end:6px;background:var(--green);color:#fff;border-radius:50%;width:32px;height:32px;display:none;align-items:center;justify-content:center;font-weight:800;box-shadow:var(--shadow);z-index:2}
+.placeCard.sel .plCheck{display:flex}
+.placeToggles{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;width:100%}
+.placeToggles .chip{min-height:56px;font-size:1.05rem;padding:10px 20px}
+.placeToggles .chip.sel{background:linear-gradient(180deg,#ffd93c,#ffb03a);color:#5b3400;outline:3px solid #fff}
+.worldCard.school{background:linear-gradient(160deg,#b45309,#f59e0b 55%,#fbbf24)}
+.worldCard.street{background:linear-gradient(160deg,#0f766e,#14b8a6 50%,#f472b6 130%)}
+.worldCard.ocean{background:linear-gradient(165deg,#082f49,#0369a1 50%,#0891b2)}
+@media(prefers-reduced-motion:reduce){.toddlerHero.suggested,.matchCard.done,.matchCard.wiggle,.countItem.counted .cNum,.bigCountNum.pop{animation:none!important}}
+body.reduced .toddlerHero.suggested,body.reduced .matchCard.done,body.reduced .matchCard.wiggle,body.reduced .countItem.counted .cNum,body.reduced .bigCountNum.pop{animation:none!important}
+
 </style>
 </head>
 <body>
@@ -5215,8 +5299,8 @@ function blankProfile(lang){
     muted:false,musicOn:true,sfxOn:true,reduced:false,racesWon:0,lastLevel:1,coins:"0",coinsEarned:"0",levelsDone:0,prizesSeen:[],charLevels:{},
     player:{name:"",age:7,character:"rahim"},player2:{name:"",age:7,character:"yazan"},
     customDraw:"",customDraw2:"",voice:true,env:"auto",weak:{},bestStreak:0,arcade:blankArcade(),
-    jumpWorlds:{water:{best:0,plays:0,wins:0},ice:{best:0,plays:0,wins:0},night:{best:0,plays:0,wins:0}},
-    customLevels:[],
+    jumpWorlds:{water:{best:0,plays:0,wins:0},ice:{best:0,plays:0,wins:0},night:{best:0,plays:0,wins:0},school:{best:0,plays:0,wins:0},street:{best:0,plays:0,wins:0},ocean:{best:0,plays:0,wins:0}},
+    customLevels:[],toddler:{stickers:[],plays:{}},sceneEnv:"",sceneNight:false,sceneWeather:"sun",
     stats:{correct:0,wrong:0,ops:{add:0,sub:0,mul:0,div:0},coinsSpent:"0",lastPlayed:""}};
 }
 function normalizeProfile(raw){
@@ -5261,7 +5345,7 @@ function normalizeProfile(raw){
   /* jump worlds + kid-made levels, additive only: older saves gain
      empty world stats and an empty level shelf, nothing else moves */
   if(raw.jumpWorlds&&typeof raw.jumpWorlds==="object")
-    ["water","ice","night"].forEach(function(k){
+    ["water","ice","night","school","street","ocean"].forEach(function(k){
       var w=raw.jumpWorlds[k];
       if(w&&typeof w==="object")p.jumpWorlds[k]={best:w.best||0,plays:w.plays||0,wins:w.wins||0};
     });
@@ -5272,6 +5356,14 @@ function normalizeProfile(raw){
         name:String(l.name||"").slice(0,40),
         cells:l.cells.map(function(c){return String(c||"");}).slice(0,16*8),
         plays:l.plays||0,wins:l.wins||0};});
+  if(raw.toddler&&typeof raw.toddler==="object"){
+    p.toddler={stickers:Array.isArray(raw.toddler.stickers)?
+      raw.toddler.stickers.filter(function(x){return x&&x.icon;}).slice(-120):[],
+      plays:(raw.toddler.plays&&typeof raw.toddler.plays==="object")?raw.toddler.plays:{}};
+  }
+  p.sceneEnv=typeof raw.sceneEnv==="string"?raw.sceneEnv:"";
+  p.sceneNight=!!raw.sceneNight;
+  p.sceneWeather=["sun","rain","snow"].indexOf(raw.sceneWeather)>=0?raw.sceneWeather:"sun";
   p.arcade=normalizeArcade(raw.arcade);
   /* parent-summary counters, additive only. A save from before they
      existed is seeded from numbers the game already recorded for real:
@@ -6368,6 +6460,7 @@ function burstAt(el){
   burst(r.left+r.width/2,r.top+r.height/2);
 }
 function setBG(src,fx){
+  if(typeof applySceneBG==="function"&&typeof profile!=="undefined")applySceneBG();
   if(!src||src===lastBG){updateMusicForScreen();return;}
   var first=!lastBG;lastBG=src;
   bgBack.style.backgroundImage="url('"+src+"')";
@@ -6438,6 +6531,11 @@ function rerenderCurrent(){
   else if(c.name==="shop")showShop();
   else if(c.name==="prizes")showPrizes();
   else if(c.name==="platformer")showPlatformer();
+  else if(c.name==="toddler")showToddler();
+  else if(c.name==="toddlerMatch")showToddlerMatch();
+  else if(c.name==="toddlerCount")showToddlerCount(c.set);
+  else if(c.name==="toddlerColor")showToddlerColor(c.page||0);
+  else if(c.name==="places")showPlaces(c.place);
   else if(c.name==="jumpWorlds")showJumpWorlds();
   else if(c.name==="jumpWorld")showJumpWorld(c.world);
   else if(c.name==="editorList")showEditorList();
@@ -6853,6 +6951,7 @@ function showHome(){
       '</span>'+
       '<span class="jumpGround" aria-hidden="true"></span>'+
     '</button>'+
+    toddlerHeroHTML()+
     dailyHeroHTML()+
     arcadeHeroHTML()+
     rocketHeroHTML()+
@@ -6915,6 +7014,7 @@ function showHome(){
   document.getElementById("mFriends").onclick=function(){sndClick();showFriends();};
   document.getElementById("mShop").onclick=function(){sndCoin();showShop();};
   document.getElementById("mPlatform").onclick=function(){sndJump();showJumpWorlds();};
+  document.getElementById("mToddler").onclick=function(){sndJump();showToddler();};
   document.getElementById("mDaily").onclick=function(){sndJump();showDailyHub();};
   document.getElementById("mArcade").onclick=function(){sndJump();showArcade();};
   document.getElementById("mRocket").onclick=function(){sndJump();showRocketGame();};
@@ -6934,7 +7034,7 @@ function showHome(){
   var resetArm=false;
   document.getElementById("resetBtn").onclick=function(){
     if(!resetArm){resetArm=true;this.textContent=L.resetSure+" — "+L.yes+"؟";sndBad();return;}
-    profile.stars={};profile.friends=DEFAULT_FRIENDS.slice();profile.racesWon=0;profile.lastLevel=1;profile.weak={};profile.bestStreak=0;profile.coins="0";profile.coinsEarned="0";profile.levelsDone=0;profile.prizesSeen=[];profile.charLevels={};profile.arcade=blankArcade();profile.jumpWorlds={water:{best:0,plays:0,wins:0},ice:{best:0,plays:0,wins:0},night:{best:0,plays:0,wins:0}};profile.customLevels=[];profile.stats={correct:0,wrong:0,ops:{add:0,sub:0,mul:0,div:0},coinsSpent:"0",lastPlayed:""};save();showHome();
+    profile.stars={};profile.friends=DEFAULT_FRIENDS.slice();profile.racesWon=0;profile.lastLevel=1;profile.weak={};profile.bestStreak=0;profile.coins="0";profile.coinsEarned="0";profile.levelsDone=0;profile.prizesSeen=[];profile.charLevels={};profile.arcade=blankArcade();profile.jumpWorlds={water:{best:0,plays:0,wins:0},ice:{best:0,plays:0,wins:0},night:{best:0,plays:0,wins:0},school:{best:0,plays:0,wins:0},street:{best:0,plays:0,wins:0},ocean:{best:0,plays:0,wins:0}};profile.customLevels=[];profile.toddler={stickers:[],plays:{}};profile.sceneEnv="";applySceneBG();profile.stats={correct:0,wrong:0,ops:{add:0,sub:0,mul:0,div:0},coinsSpent:"0",lastPlayed:""};save();showHome();
   };
 }
 
@@ -7034,7 +7134,9 @@ function showEnvs(){
     hostBarHTML(hostForStage(nextStageIdx()),L.envTitle,"envHost")+
     '<div class="envPreview" id="envPreview">'+previewHTML()+'</div>'+
     '<button class="btn bigContinue" id="envPlayBtn" style="max-width:520px">'+esc(L.continueBig(nextStageIdx()+1))+'</button>'+
-    '<div class="envGrid">'+cards+'</div></div>';
+    '<div class="envGrid">'+cards+'</div>'+
+    '<h2 class="sectionTitle" style="font-size:1.6rem">'+esc(pl().title)+'</h2>'+
+    '<p class="subtitle">'+esc(pl().sub)+'</p>'+placesGridHTML(profile.sceneEnv||"")+'</div>';
   wireTop();
   document.getElementById("homeBtn").onclick=function(){sndClick();showHome();};
   document.getElementById("envPlayBtn").onclick=function(){sndClick();startSolo(nextStageIdx());};
@@ -7042,7 +7144,7 @@ function showEnvs(){
     b.onclick=function(){
       var v=b.getAttribute("data-env");
       sel=v==="auto"?"auto":parseInt(v,10);
-      profile.env=sel;save();sndGood();
+      profile.env=sel;profile.sceneEnv="";save();applySceneBG();sndGood();
       app.querySelectorAll("[data-env]").forEach(function(x){
         x.classList.toggle("sel",x.getAttribute("data-env")===String(sel));});
       document.getElementById("envPreview").innerHTML=previewHTML();
@@ -7050,6 +7152,9 @@ function showEnvs(){
       var name=sel==="auto"?L.envAuto:ENV_META[sel][profile.lang];
       hostSay("envHost",hostForStage(nextStageIdx()),L.envChosen(name));
     };
+  });
+  app.querySelectorAll("[data-place]").forEach(function(b){
+    b.onclick=function(){sndJump();showPlaces(b.getAttribute("data-place"));};
   });
 }
 
@@ -10371,6 +10476,12 @@ ar:{hub:"عوالم النط 🌈",hubSub:"اختار عالمك يا بطل: م
  water:"عالم المية 🐠",waterSub:"عوم مع السمك واللؤلؤ! دوس ⬆️ وافضل دايس عشان تطلع لفوق، وسيبها عشان تنزل بشويش. المس السمكة اللي شايلة الإجابة الصح!",
  ice:"عالم التلج ❄️",iceSub:"الأرض بتزحلق! هتجري وتتزحلق بعيد، ففرمل بدري. انط على كورة التلج اللي شايلة الإجابة الصح!",
  night:"عالم الليل 🌙",nightSub:"الدنيا ضلمة، بس فانوسك بينوّر حواليك. نوّر النجمة اللي شايلة الإجابة الصح!",
+ school:"جوه المدرسة اليابانية 🏫",schoolSub:"اجري بين التخت والسبورة وشنط الراندوسيرو! انط على الشنطة اللي شايلة الإجابة الصح!",
+ street:"جوه شوارع اليابان 🏮",streetSub:"اجري في شارع التسوق بين الفوانيس والمحلات! انط على الفانوس اللي شايل الإجابة الصح!",
+ ocean:"جوه المحيط 🌊",oceanSub:"اغطس بين الشعاب وغابة الكِلب والغواصة الصديقة! المس السمكة اللي شايلة الإجابة الصح!",
+ schoolHow:"⬅️ ➡️ للجري بين التخت و⬆️ للنط. انط على شنطة المدرسة أو الكتاب اللي شايل الإجابة الصح عشان بوابة الكتب تفتح!",
+ streetHow:"⬅️ ➡️ للجري في شارع التسوق و⬆️ للنط. انط على الفانوس أو إشارة المرور اللي شايلة الإجابة الصح عشان البوابة تفتح!",
+ oceanHow:"⬅️ ➡️ للعوم، وافضل دايس ⬆️ عشان تطلع لفوق وسيبها عشان تغطس بشويش. المس السمكة اللي شايلة الإجابة الصح عشان بوابة المرجان تفتح!",
  editor:"اصنع مرحلتك 🎨",editorSub:"حط بلوكات وعملات ونوابض وعلم نهاية، وبعدين العب مرحلتك بنفسك!",
  plays:"مرة",wins:"فوز",best:"أحسن نتيجة",myLevels:function(n){return n+"/3 مراحل من صنعك 🎨";},
  checkpoint:"🚩 نقطة حفظ! لو وقعت هترجع هنا يا بطل",
@@ -10404,6 +10515,12 @@ en:{hub:"Jump Worlds 🌈",hubSub:"Pick your world, hero: pyramids to Fuji, swim
  water:"Water World 🐠",waterSub:"Swim with the fish and pearls! Hold ⬆️ to rise, let go to sink gently. Touch the fish carrying the right answer!",
  ice:"Ice World ❄️",iceSub:"The ground is slippery! You'll slide far, so brake early. Jump on the snowball carrying the right answer!",
  night:"Night World 🌙",nightSub:"It's dark, but your lantern lights the way. Light up the star carrying the right answer!",
+ school:"Inside a Japanese School 🏫",schoolSub:"Run between the desks, the blackboard and the randoseru bags! Jump on the bag carrying the right answer!",
+ street:"Inside Japanese Streets 🏮",streetSub:"Run through the shopping street between lanterns and shops! Jump on the lantern carrying the right answer!",
+ ocean:"Inside the Ocean 🌊",oceanSub:"Dive through the coral reef, the kelp forest and past the friendly submersible! Touch the fish carrying the right answer!",
+ schoolHow:"⬅️ ➡️ to run between the desks and ⬆️ to jump. Land on the school bag or book carrying the right answer so the book gate opens!",
+ streetHow:"⬅️ ➡️ to run through the shopping street and ⬆️ to jump. Land on the lantern or traffic light carrying the right answer so the gate opens!",
+ oceanHow:"⬅️ ➡️ to swim, hold ⬆️ to rise and let go to sink gently. Touch the fish carrying the right answer so the coral gate opens!",
  editor:"Build Your Level 🎨",editorSub:"Place blocks, coins, springs and a finish flag, then play your own level!",
  plays:"plays",wins:"wins",best:"Best score",myLevels:function(n){return n+"/3 levels made by you 🎨";},
  checkpoint:"🚩 Checkpoint! If you fall, you'll come back here, hero",
@@ -10437,6 +10554,12 @@ ja:{hub:"ジャンプ ワールド 🌈",hubSub:"どの ワールドに いく�
  water:"みずの ワールド 🐠",waterSub:"さかなと しんじゅと およごう！ ⬆️を おしつづけると うかんで、はなすと ゆっくり しずむよ。せいかいの さかなに タッチ！",
  ice:"こおりの ワールド ❄️",iceSub:"じめんが つるつる！ とおくまで すべるから はやめに ブレーキ。せいかいの ゆきだまに ジャンプ！",
  night:"よるの ワールド 🌙",nightSub:"まっくらだけど ランタンが てらしてくれるよ。せいかいの ほしを ひからせよう！",
+ school:"にほんの がっこうの なか 🏫",schoolSub:"つくえと こくばんと ランドセルの あいだを はしろう！ せいかいの ランドセルに ジャンプ！",
+ street:"にほんの まちの なか 🏮",streetSub:"しょうてんがいの ランタンと おみせの あいだを はしろう！ せいかいの ランタンに ジャンプ！",
+ ocean:"うみの なか 🌊",oceanSub:"サンゴしょうと こんぶの もりと せんすいていの そばを およごう！ せいかいの さかなに タッチ！",
+ schoolHow:"⬅️ ➡️で つくえの あいだを はしって ⬆️で ジャンプ。せいかいの ランドセルか ほんに のると ほんの ゲートが ひらくよ！",
+ streetHow:"⬅️ ➡️で しょうてんがいを はしって ⬆️で ジャンプ。せいかいの ランタンか しんごうに のると ゲートが ひらくよ！",
+ oceanHow:"⬅️ ➡️で およいで、⬆️を おしつづけると うかんで、はなすと ゆっくり しずむよ。せいかいの さかなに タッチすると サンゴの ゲートが ひらくよ！",
  editor:"レベルを つくろう 🎨",editorSub:"ブロックや コイン、バネ、ゴールの はたを おいて、じぶんの レベルを あそぼう！",
  plays:"かい",wins:"クリア",best:"ベスト",myLevels:function(n){return "じぶんの レベル "+n+"/3 🎨";},
  checkpoint:"🚩 チェックポイント！ おちたら ここに もどるよ",
@@ -10468,7 +10591,7 @@ ja:{hub:"ジャンプ ワールド 🌈",hubSub:"どの ワールドに いく�
 function jw(){return JW[profile.lang]||JW.ar;}
 function ensureJumpData(){
   if(!profile.jumpWorlds||typeof profile.jumpWorlds!=="object")profile.jumpWorlds={};
-  ["water","ice","night"].forEach(function(k){
+  ["water","ice","night","school","street","ocean"].forEach(function(k){
     if(!profile.jumpWorlds[k])profile.jumpWorlds[k]={best:0,plays:0,wins:0};});
   if(!Array.isArray(profile.customLevels))profile.customLevels=[];
   return profile.jumpWorlds;
@@ -10506,6 +10629,15 @@ function showJumpWorlds(){
     '<button class="worldCard night" data-world="night"><span class="wIc" aria-hidden="true">🌙🏮</span>'+
       '<span class="wName">'+esc(J.night)+'</span><span class="wSub">'+esc(J.nightSub)+'</span>'+
       '<span class="wMeta">'+esc(meta("night"))+'</span></button>'+
+    '<button class="worldCard school" data-world="school"><span class="wIc" aria-hidden="true">🏫🎒</span>'+
+      '<span class="wName">'+esc(J.school)+'</span><span class="wSub">'+esc(J.schoolSub)+'</span>'+
+      '<span class="wMeta">'+esc(meta("school"))+'</span></button>'+
+    '<button class="worldCard street" data-world="street"><span class="wIc" aria-hidden="true">🏮🚦</span>'+
+      '<span class="wName">'+esc(J.street)+'</span><span class="wSub">'+esc(J.streetSub)+'</span>'+
+      '<span class="wMeta">'+esc(meta("street"))+'</span></button>'+
+    '<button class="worldCard ocean" data-world="ocean"><span class="wIc" aria-hidden="true">🌊🤿</span>'+
+      '<span class="wName">'+esc(J.ocean)+'</span><span class="wSub">'+esc(J.oceanSub)+'</span>'+
+      '<span class="wMeta">'+esc(meta("ocean"))+'</span></button>'+
     '<button class="worldCard editor" id="jwEditor" style="grid-column:1/-1;min-height:160px">'+
       '<span class="wIc" aria-hidden="true">🎨🧱</span>'+
       '<span class="wName">'+esc(J.editor)+'</span><span class="wSub">'+esc(J.editorSub)+'</span>'+
@@ -10536,14 +10668,15 @@ function playCustomLevel(id){
 function runJumpStage(cfg){
   var J=jw(),L=t(),hero=charMeta(profile.player.character);
   var isCustom=!!cfg.custom,world=isCustom?"custom":cfg.world;
+  var swim=(world==="water"||world==="ocean");
   currentScreen=isCustom?{name:"customPlay",levelId:cfg.custom.id}
                          :{name:"jumpWorld",world:world};
   powerRunStart("platform");
   clearTimers();applyLang();
   setBG(world==="night"?JAPAN:EGYPT);
   ensureJumpData();
-  var title=isCustom?cfg.custom.name:(world==="water"?J.water:world==="ice"?J.ice:J.night);
-  var how=isCustom?J.customGoal:(world==="water"?J.waterHow:world==="ice"?J.iceHow:J.nightHow);
+  var title=isCustom?cfg.custom.name:(J[world]||J.water);
+  var how=isCustom?J.customGoal:(J[world+"How"]||J.waterHow);
   if(isCustom){cfg.custom.plays=(cfg.custom.plays||0)+1;save();}
   else{profile.jumpWorlds[world].plays++;save();}
   app.innerHTML='<div class="wrap" style="max-width:980px">'+
@@ -10559,7 +10692,7 @@ function runJumpStage(cfg){
     '<div class="platControls"><button class="platBtn" id="jwLeft" aria-label="◀">◀</button>'+
     '<button class="platBtn" id="jwRight" aria-label="▶">▶</button>'+
     '<span class="spacer"></span>'+
-    '<button class="platBtn jump" id="jwJump" aria-label="⬆">'+(world==="water"?"🫧":"⬆")+'</button></div>'+
+    '<button class="platBtn jump" id="jwJump" aria-label="⬆">'+(swim?"🫧":"⬆")+'</button></div>'+
     '<p class="platHow">'+esc(how)+'</p></div>';
   wireTop();
   document.getElementById("jwBackBtn").onclick=function(){
@@ -10601,7 +10734,7 @@ function runJumpStage(cfg){
             tried:false,triedT:0,shake:0,phase:bi*1.4+zi*2,lit:false};
         })});
       plats.push({x:x0+150,y:352,w:116,h:18},{x:x0+340,y:352,w:116,h:18});
-      if(world!=="water"){
+      if(!swim){
         var pitX=x0+690;
         pits.push({x:pitX,w:104});
         springs.push({x:pitX-78,y:GROUND-24,w:54,h:24,squash:0,cool:0});
@@ -10692,7 +10825,7 @@ function runJumpStage(cfg){
       else saved=powerTriggerLine(activePower())+" ";}
     player.inv=1.6;sndBad();
     burst(player.x+27,player.y+26,12,["#ffd43b","#ff8787","#ffffff"]);
-    player.vy=world==="water"?-260:-500;
+    player.vy=swim?-260:-500;
     player.vx=(player.x+27<srcX?-1:1)*290;player.knockT=.35;player.grounded=false;
     banner(null,null,saved+J.ouch);
     speak(saved+J.ouch,hero.id);
@@ -10706,7 +10839,7 @@ function runJumpStage(cfg){
       arcNoteCorrect(combo,zone.q);
       var earned=arcAward(combo,!zone.missed,1,canvas);
       runCoins+=earned;score+=100+combo*15;
-      if(world==="water")sndSplash();else if(world==="ice")sndPop();else sndChime();
+      if(swim)sndSplash();else if(world==="ice")sndPop();else sndChime();
       sndGood();
       burst(obj.x,obj.y,30,["#ffd93c","#6ee7b7","#ffffff","#ff8fab"]);
       floater(obj.x,obj.y-52,"+"+fmtCoins(earned,profile.lang)+" 🪙");
@@ -10721,7 +10854,7 @@ function runJumpStage(cfg){
       else combo=0;
       recordWeak(zone.q);sndBad();
       burst(obj.x,obj.y,12,["#ff6b6b","#ffa8a8","#ffd43b"]);
-      player.vy=world==="water"?-240:-520;
+      player.vy=swim?-240:-520;
       player.vx=(player.x+27<obj.x?-1:1)*260;player.knockT=.32;player.grounded=false;
       var hint=L.hintText(zone.q);
       banner(null,null,saved+J.wrong(hint));
@@ -10780,7 +10913,7 @@ function runJumpStage(cfg){
     time+=dt;
     particles=particles.filter(function(p){
       p.life-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;
-      if(p.type==="spark")p.vy+=(world==="water"?-160:520)*dt;
+      if(p.type==="spark")p.vy+=(swim?-160:520)*dt;
       return p.life>0;});
     floaters=floaters.filter(function(f){f.life-=dt;f.y-=46*dt;return f.life>0;});
     zones.forEach(function(z){
@@ -10808,7 +10941,7 @@ function runJumpStage(cfg){
       if(celebrateT>1.4)showFinish();
       return;
     }
-    var inWater=world==="water";
+    var inWater=swim;
     var maxSpeed=inWater?265:(world==="ice"?430:360);
     var accel=inWater?1500:(world==="ice"?(player.grounded?620:900):2600);
     var friction=inWater?2.2:(world==="ice"?(player.grounded?.32:.12):(player.grounded?9:1.1));
@@ -10936,13 +11069,15 @@ function runJumpStage(cfg){
   function hash(n){var x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x);}
   function drawBG(){
     var g=ctx.createLinearGradient(0,0,0,H);
-    if(world==="water"){g.addColorStop(0,"#38bdf8");g.addColorStop(.55,"#0284c7");g.addColorStop(1,"#075985");}
+    if(swim){g.addColorStop(0,"#38bdf8");g.addColorStop(.55,"#0284c7");g.addColorStop(1,"#075985");}
     else if(world==="ice"){g.addColorStop(0,"#7dd3fc");g.addColorStop(.6,"#e0f2fe");g.addColorStop(1,"#f0f9ff");}
     else if(world==="night"){g.addColorStop(0,"#0b1026");g.addColorStop(.65,"#1e1b4b");g.addColorStop(1,"#312e81");}
+    else if(world==="school"){g.addColorStop(0,"#fef3c7");g.addColorStop(1,"#fde68a");}
+    else if(world==="street"){g.addColorStop(0,"#7dd3fc");g.addColorStop(.7,"#bae6fd");g.addColorStop(1,"#fef9c3");}
     else{g.addColorStop(0,"#7dd3fc");g.addColorStop(.7,"#bae6fd");g.addColorStop(1,"#e0f2fe");}
     ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
     var i,x,y;
-    if(world==="water"){
+    if(swim){
       ctx.fillStyle="rgba(255,255,255,.16)";
       for(i=0;i<6;i++){
         x=((i*230-camX*.25)%(W+260)+(W+260))%(W+260)-130;
@@ -11005,6 +11140,45 @@ function runJumpStage(cfg){
         x=((i*431-camX*.6)%(W+100)+(W+100))%(W+100)-50;
         ctx.fillText("🌲",x,GROUND-4);
       }
+    }else if(world==="school"){
+      ctx.fillStyle="#fde68a";ctx.fillRect(0,0,W,GROUND);
+      for(i=0;i<4;i++){
+        x=((i*340-camX*.35)%(W+420)+(W+420))%(W+420)-210;
+        ctx.fillStyle="#14532d";rr(x,64,250,150,10);ctx.fill();
+        ctx.strokeStyle="#8a5a2b";ctx.lineWidth=9;rr(x,64,250,150,10);ctx.stroke();
+        ctx.fillStyle="#ffffff";ctx.font="800 34px Fredoka, sans-serif";
+        ctx.fillText(i%2?"4 × 2 = 8":"2 + 3 = 5",x+34,128);
+        ctx.fillStyle="#fef9c3";ctx.font="28px sans-serif";
+        ctx.fillText(i%2?"あ い う":"1 2 3 ★",x+34,176);
+        ctx.fillStyle="#bae6fd";rr(x+272,64,92,150,8);ctx.fill();
+        ctx.strokeStyle="#8a5a2b";ctx.lineWidth=6;rr(x+272,64,92,150,8);ctx.stroke();
+        ctx.fillStyle="#ffd93c";ctx.beginPath();ctx.arc(x+340,96,17,0,6.29);ctx.fill();
+      }
+      ctx.font="34px sans-serif";
+      for(i=0;i<8;i++){
+        x=((i*397-camX*.6)%(W+110)+(W+110))%(W+110)-55;
+        ctx.fillText(i%2?"🎒":"📚",x,GROUND-8);
+      }
+    }else if(world==="street"){
+      var bcols=["#38b6e8","#ff8fab","#ffc93c","#7c5cd6","#2fbf71"];
+      for(i=0;i<6;i++){
+        x=((i*300-camX*.32)%(W+380)+(W+380))%(W+380)-190;
+        var bh=210+hash(i*3)*90;
+        ctx.fillStyle=bcols[i%5];ctx.globalAlpha=.88;
+        ctx.fillRect(x,GROUND-bh,240,bh);ctx.globalAlpha=1;
+        ctx.fillStyle="#e0f2fe";
+        for(var wy=0;wy<3;wy++)for(var wx=0;wx<3;wx++)
+          ctx.fillRect(x+24+wx*72,GROUND-bh+26+wy*58,44,36);
+        ctx.fillStyle="#c2255c";rr(x+44,GROUND-58,152,40,10);ctx.fill();
+        ctx.font="30px sans-serif";ctx.textAlign="center";
+        ctx.fillText(["🍜","🍰","🐟","🍎","🏪","📚"][i%6],x+120,GROUND-28);
+        ctx.textAlign="left";
+      }
+      ctx.font="36px sans-serif";
+      for(i=0;i<9;i++){
+        x=((i*293-camX*.55)%(W+110)+(W+110))%(W+110)-55;
+        ctx.fillText(i%3===0?"🚦":i%3===1?"🏮":"🚲",x,120+Math.sin(time*2+i)*6);
+      }
     }else{
       ctx.fillStyle="#fff7d6";ctx.beginPath();ctx.arc(96,80,42,0,6.29);ctx.fill();
       ctx.fillStyle="rgba(255,255,255,.92)";
@@ -11025,7 +11199,7 @@ function runJumpStage(cfg){
   function drawGround(){
     groundSegs.forEach(function(g){
       var x=X(g.x);if(x+g.w<-40||x>W+40)return;
-      if(world==="water"){
+      if(swim){
         ctx.fillStyle="#fde68a";ctx.fillRect(x,GROUND,g.w,H-GROUND);
         ctx.fillStyle="#f59e0b";ctx.fillRect(x,GROUND,g.w,10);
         ctx.font="26px sans-serif";
@@ -11053,6 +11227,31 @@ function runJumpStage(cfg){
           var nx=g.x+k*170+50;
           if(X(nx)>-40&&X(nx)<W+40)ctx.fillText(k%2?"🍄":"🌿",X(nx),GROUND+34);
         }
+      }else if(world==="school"){
+        ctx.fillStyle="#c98a4b";ctx.fillRect(x,GROUND,g.w,H-GROUND);
+        ctx.fillStyle="#a66a2e";ctx.fillRect(x,GROUND,g.w,10);
+        ctx.strokeStyle="rgba(122,74,33,.65)";ctx.lineWidth=3;
+        for(var si=0;si<g.w/130;si++){
+          var sx2=X(g.x+si*130);
+          if(sx2>-40&&sx2<W+40){ctx.beginPath();ctx.moveTo(sx2,GROUND+8);ctx.lineTo(sx2-16,H);ctx.stroke();}
+        }
+        ctx.font="24px sans-serif";
+        for(var sj=0;sj<g.w/190;sj++){
+          var sdx=g.x+sj*190+52;
+          if(X(sdx)>-40&&X(sdx)<W+40)ctx.fillText(sj%2?"✏️":"📐",X(sdx),GROUND+38);
+        }
+      }else if(world==="street"){
+        ctx.fillStyle="#475569";ctx.fillRect(x,GROUND,g.w,H-GROUND);
+        ctx.fillStyle="#f8fafc";ctx.fillRect(x,GROUND,g.w,8);
+        for(var ti=0;ti<g.w/150;ti++){
+          var tx=X(g.x+ti*150+26);
+          if(tx>-60&&tx<W+60)ctx.fillRect(tx,GROUND+30,78,13);
+        }
+        ctx.font="24px sans-serif";
+        for(var tj=0;tj<g.w/210;tj++){
+          var tdx=g.x+tj*210+60;
+          if(X(tdx)>-40&&X(tdx)<W+40)ctx.fillText(tj%2?"🏮":"🌸",X(tdx),GROUND+66);
+        }
       }else{
         ctx.fillStyle="#9c6642";ctx.fillRect(x,GROUND,g.w,H-GROUND);
         ctx.fillStyle="#57cc5e";ctx.fillRect(x,GROUND,g.w,14);
@@ -11075,7 +11274,7 @@ function runJumpStage(cfg){
   }
   function drawPlat(p){
     var x=X(p.x);if(x+p.w<-40||x>W+40)return;
-    if(world==="water"){
+    if(swim){
       ctx.fillStyle="#fb7185";rr(x,p.y,p.w,p.h,9);ctx.fill();
       ctx.fillStyle="#fda4af";rr(x,p.y,p.w,8,4);ctx.fill();
       ctx.font="20px sans-serif";ctx.fillText("🪸",x+6,p.y+2);
@@ -11088,6 +11287,15 @@ function runJumpStage(cfg){
       ctx.fillStyle="#475569";rr(x,p.y,p.w,p.h,8);ctx.fill();
       ctx.fillStyle="#64748b";rr(x,p.y,p.w,7,4);ctx.fill();
       ctx.font="18px sans-serif";ctx.fillText("✨",x+p.w/2-9,p.y+2);
+    }else if(world==="school"){
+      ctx.fillStyle="#d9a05b";rr(x,p.y,p.w,p.h,7);ctx.fill();
+      ctx.fillStyle="#8a5a2b";ctx.fillRect(x+8,p.y+p.h,10,20);ctx.fillRect(x+p.w-18,p.y+p.h,10,20);
+      ctx.font="20px sans-serif";ctx.fillText("📖",x+p.w/2-11,p.y+2);
+    }else if(world==="street"){
+      ctx.fillStyle="#ff8fab";rr(x,p.y,p.w,p.h,8);ctx.fill();
+      ctx.fillStyle="#ffffff";
+      for(var aw=0;aw<p.w/24;aw++)if(aw%2===0)ctx.fillRect(x+aw*24,p.y,24,8);
+      ctx.font="19px sans-serif";ctx.fillText("🏮",x+p.w/2-10,p.y+1);
     }else{
       ctx.fillStyle="#b07d4f";rr(x,p.y,p.w,p.h,8);ctx.fill();
       ctx.fillStyle="#57cc5e";rr(x,p.y,p.w,8,4);ctx.fill();
@@ -11098,7 +11306,7 @@ function runJumpStage(cfg){
     var open=z.gateOpen,h=300*(1-open);
     if(h<=4)return;
     var top=GROUND-h;
-    if(world==="water"){
+    if(swim){
       ctx.fillStyle="rgba(251,113,133,.92)";rr(x,top,34,h,14);ctx.fill();
       ctx.font="26px sans-serif";
       for(var y=top+34;y<GROUND-8;y+=52)ctx.fillText("🪸",x+3,y);
@@ -11107,10 +11315,16 @@ function runJumpStage(cfg){
       ctx.strokeStyle="#38bdf8";ctx.lineWidth=3;rr(x,top,34,h,10);ctx.stroke();
       ctx.font="24px sans-serif";
       for(var y2=top+36;y2<GROUND-8;y2+=56)ctx.fillText("❄️",x+4,y2);
+    }else if(world==="school"||world==="street"){
+      ctx.fillStyle=world==="school"?"rgba(180,83,9,.95)":"rgba(15,118,110,.95)";
+      rr(x,top,34,h,10);ctx.fill();
+      ctx.font="24px sans-serif";
+      for(var y3=top+36;y3<GROUND-8;y3+=56)
+        ctx.fillText(world==="school"?"📚":"🏮",x+4,y3);
     }else{
       ctx.fillStyle="rgba(71,85,105,.95)";rr(x,top,34,h,10);ctx.fill();
       ctx.font="24px sans-serif";
-      for(var y3=top+36;y3<GROUND-8;y3+=56)ctx.fillText("🌙",x+4,y3);
+      for(var y4=top+36;y4<GROUND-8;y4+=56)ctx.fillText("🌙",x+4,y4);
     }
     ctx.font="30px sans-serif";ctx.fillText("🔒",x+1,top-10);
   }
@@ -11121,7 +11335,7 @@ function runJumpStage(cfg){
     var active=zone.zi===qi&&!zone.resolved;
     ctx.save();
     if(o.tried)ctx.globalAlpha=.45;
-    if(world==="water"){
+    if(swim){
       if(o.phase%2<1){
         ctx.font="58px sans-serif";ctx.textAlign="center";
         ctx.fillText("🐠",x,bobY+20);
@@ -11143,6 +11357,11 @@ function runJumpStage(cfg){
         ctx.lineTo(x,bobY+44);ctx.closePath();ctx.fill();
         ctx.strokeStyle="#38bdf8";ctx.lineWidth=3;ctx.stroke();
       }
+    }else if(world==="school"||world==="street"){
+      ctx.fillStyle="#ffffff";ctx.beginPath();ctx.arc(x,bobY,36,0,6.29);ctx.fill();
+      ctx.strokeStyle=world==="school"?"#f59e0b":"#14b8a6";ctx.lineWidth=5;ctx.stroke();
+      ctx.font="46px sans-serif";ctx.textAlign="center";
+      ctx.fillText(world==="school"?(o.phase%2<1?"🎒":"📚"):(o.phase%2<1?"🏮":"🚦"),x,bobY+17);
     }else{
       var glow=ctx.createRadialGradient(x,bobY,4,x,bobY,66);
       glow.addColorStop(0,o.lit?"rgba(255,217,60,.95)":"rgba(255,217,60,.55)");
@@ -11181,7 +11400,7 @@ function runJumpStage(cfg){
     var x=X(player.x),y=player.y;
     if(player.inv>0&&Math.floor(time*14)%2===0&&!finished)ctx.globalAlpha=.45;
     var squash=player.squash>0?1-player.squash*.55:1;
-    var stretch=world==="water"?1:(!player.grounded&&player.vy<-200?1.07:1);
+    var stretch=swim?1:(!player.grounded&&player.vy<-200?1.07:1);
     ctx.save();
     ctx.translate(x+27,y+player.h);
     ctx.scale(player.dir*(2-squash)*.92,squash*stretch);
@@ -11197,7 +11416,7 @@ function runJumpStage(cfg){
     }
     ctx.restore();
     ctx.globalAlpha=1;
-    if(world==="water"){
+    if(swim){
       ctx.strokeStyle="rgba(255,255,255,.85)";ctx.lineWidth=3;
       ctx.beginPath();ctx.arc(x+27,y+26,31,0,6.29);ctx.stroke();
       ctx.fillStyle="rgba(255,255,255,.18)";
@@ -11210,6 +11429,10 @@ function runJumpStage(cfg){
         ctx.beginPath();
         ctx.arc(x+27-player.dir*(30+i*13),GROUND-4-i*3,4+i*1.6,0,6.29);ctx.fill();
       }
+    }
+    if(world==="school"||world==="street"){
+      ctx.font="27px sans-serif";
+      ctx.fillText(world==="school"?"🎒":"🧢",x+40,y+8);
     }
     if(world==="night"){
       var lx=x+27+player.dir*40,ly=y+44+Math.sin(time*5)*3;
@@ -11253,7 +11476,7 @@ function runJumpStage(cfg){
       var x=X(hz.x);if(x+hz.w<-60||x>W+60)return;
       var bobY=hz.y+Math.sin(hz.phase)*4;
       ctx.font="46px sans-serif";ctx.textAlign="center";
-      ctx.fillText(world==="water"?"🪼":world==="ice"?"⛄":"🦉",
+      ctx.fillText(swim?"🪼":world==="ice"?"⛄":world==="school"?"🧹":world==="street"?"🚲":"🦉",
         x+hz.w/2,bobY+40);
       ctx.textAlign="left";
     });
@@ -11346,10 +11569,10 @@ function runJumpStage(cfg){
         player.dir=key==="left"?-1:1;
         player.vx+=player.dir*110; /* a tap also nudges the hero */
       }
-      if(key==="jump"&&world!=="water")player.buffer=.13;
+      if(key==="jump"&&!swim)player.buffer=.13;
       try{b.setPointerCapture(e.pointerId);}catch(err){}}
     function off(e){if(e)e.preventDefault();keys[key]=false;b.classList.remove("held");
-      if(key==="jump"&&world!=="water"&&player.vy<-360)player.vy=-360;}
+      if(key==="jump"&&!swim&&player.vy<-360)player.vy=-360;}
     b.addEventListener("pointerdown",on);
     ["pointerup","pointerleave","pointercancel"].forEach(function(ev){
       b.addEventListener(ev,off);});
@@ -11365,7 +11588,7 @@ function runJumpStage(cfg){
       if(!e.repeat){player.dir=1;player.vx+=110;}
       keys.right=true;e.preventDefault();}
     else if(k==="ArrowUp"||k==="w"||k==="W"||k===" "){
-      if(!e.repeat){keys.jump=true;if(world!=="water")player.buffer=.13;}
+      if(!e.repeat){keys.jump=true;if(!swim)player.buffer=.13;}
       e.preventDefault();
     }
   }
@@ -11375,7 +11598,7 @@ function runJumpStage(cfg){
     else if(k==="ArrowRight"||k==="d"||k==="D")keys.right=false;
     else if(k==="ArrowUp"||k==="w"||k==="W"||k===" "){
       keys.jump=false;
-      if(world!=="water"&&player.vy<-360)player.vy=-360;
+      if(!swim&&player.vy<-360)player.vy=-360;
     }
   }
   document.addEventListener("keydown",keyDown);
@@ -11560,6 +11783,875 @@ function showLevelEditor(levelId){
   speak(J.edSub,"usagi");
 }
 
+
+
+/* ===== toddler corner + realistic places: Japanese school, Japanese
+   streets, inside the ocean (plus an Egyptian balance). All new save
+   data is additive (toddler stickers, chosen scene, three new jump
+   worlds) — older progress, coins, prizes and shop levels untouched. */
+var TD={
+ar:{title:"ركن الصغار 🧸",sub:"ألعاب كبيرة وسهلة للصغيرين: طابِق، عُدّ، ولوّن… من غير وقت ومن غير خسارة!",
+ forYou:"دي ليك يا صغير! 🌟",stickers:"ألبوم الملصقات 🏅",
+ stickerEmpty:"العب أي لعبة واكسب أول ملصق!",
+ match:"طابِق الصور 🃏",matchSub:"في الفصل الياباني 🏫 دوس على صورتين زي بعض!",
+ count:"عُدّ معايا 🔢",countSub:"عُدّ السمك في المحيط 🐠 والفوانيس في الشارع 🏮 لحد ١٠!",
+ color:"لوّن وارسم 🎨",colorSub:"اختار لون ودوس على الصورة عشان تتلون!",
+ back:"رجوع 🏠",again:"العب تاني 🔁",home:"البيت 🏠",places:"الأماكن الحلوة 🌄",
+ matchHow:"دوس على كارت، وبعدين دوس على اللي شبهه يا بطل!",
+ matchTap:["برافو! 👏","جميل! 🌟","شاطر! 💛","كمل يا بطل! 🎈"],
+ matchYes:"أيوه! زي بعض! 🎉",matchNo:"قربنا! جرّب كارت تاني 💛",
+ countHowFish:"دوس على كل سمكة واحدة واحدة وعدّ معايا!",
+ countHowLamp:"دوس على كل فانوس واحد واحد وعدّ معايا!",
+ fishSet:"سمك المحيط 🐠",lampSet:"فوانيس الشارع 🏮",
+ nums:["واحد","اتنين","تلاتة","أربعة","خمسة","ستة","سبعة","تمانية","تسعة","عشرة"],
+ countDone:"عشرة! عدّيت لحد عشرة يا بطل! 🎉",
+ colorHow:"اختار لون من تحت، وبعدين دوس على أي حتة في الصورة!",
+ undo:"ارجع خطوة ↩️",clear:"امسح الكل 🧽",savePic:"احفظ صورتي 💾",finish:"خلصت! 🌟",
+ savedPic:"اتحفظت صورتك يا فنان! 🎨",
+ pages:["أوساجي 🐰","الأهرامات 🔺","جبل فوجي 🗻","المدرسة اليابانية 🏫","سمكة المحيط 🐠"],
+ win:function(v){return "برافو يا بطل! 🎉 كسبت ملصق جديد و+"+v+" عملة ذهبية 🪙 أوساجي بيحتفل بيك!";},
+ praise:["برافو! 👏","رائع! 🌟","شاطر قوي! 💛","يا سلام! 🎈","جميل جدًا! 🌸"]},
+en:{title:"Toddler Corner 🧸",sub:"Big, easy games for little ones: match, count, and color… no timers and no losing!",
+ forYou:"This one is for you, little hero! 🌟",stickers:"My Sticker Album 🏅",
+ stickerEmpty:"Play any game and win your first sticker!",
+ match:"Match the Pictures 🃏",matchSub:"In the Japanese classroom 🏫 Tap two pictures that are the same!",
+ count:"Count With Me 🔢",countSub:"Count the fish in the ocean 🐠 and the lanterns on the street 🏮 up to 10!",
+ color:"Color and Draw 🎨",colorSub:"Pick a color and tap the picture to fill it!",
+ back:"Back 🏠",again:"Play again 🔁",home:"Home 🏠",places:"Wonderful Places 🌄",
+ matchHow:"Tap a card, then tap the one that looks the same, hero!",
+ matchTap:["Way to go! 👏","Lovely! 🌟","Smart! 💛","Keep going, hero! 🎈"],
+ matchYes:"Yes! They match! 🎉",matchNo:"Almost! Try another card 💛",
+ countHowFish:"Tap each fish one by one and count with me!",
+ countHowLamp:"Tap each lantern one by one and count with me!",
+ fishSet:"Ocean fish 🐠",lampSet:"Street lanterns 🏮",
+ nums:["one","two","three","four","five","six","seven","eight","nine","ten"],
+ countDone:"Ten! You counted all the way to ten, hero! 🎉",
+ colorHow:"Pick a color below, then tap any part of the picture!",
+ undo:"Undo ↩️",clear:"Clear all 🧽",savePic:"Save my picture 💾",finish:"I finished! 🌟",
+ savedPic:"Your picture is saved, artist! 🎨",
+ pages:["Usagi 🐰","The Pyramids 🔺","Mount Fuji 🗻","Japanese School 🏫","Ocean Fish 🐠"],
+ win:function(v){return "Way to go, hero! 🎉 You won a new sticker and +"+v+" gold coins 🪙 Usagi is celebrating you!";},
+ praise:["Way to go! 👏","Wonderful! 🌟","So smart! 💛","Wow! 🎈","So beautiful! 🌸"]},
+ja:{title:"ちいさいこの コーナー 🧸",sub:"ちいさいこ向けの おおきくて かんたんな ゲーム。あわせて、かぞえて、ぬってね。タイマーも まけも ないよ！",
+ forYou:"ちいさい ヒーローに ぴったり！ 🌟",stickers:"シール アルバム 🏅",
+ stickerEmpty:"ゲームを あそんで さいしょの シールを ゲットしよう！",
+ match:"おなじ えを あわせよう 🃏",matchSub:"にほんの きょうしつで 🏫 おなじ えを 2つ タップ！",
+ count:"いっしょに かぞえよう 🔢",countSub:"うみの さかな 🐠 と まちの ランタン 🏮 を 10まで かぞえよう！",
+ color:"ぬりえ 🎨",colorSub:"いろを えらんで えを タップすると ぬれるよ！",
+ back:"もどる 🏠",again:"もういちど 🔁",home:"ホーム 🏠",places:"すてきな ばしょ 🌄",
+ matchHow:"カードを タップして、おなじ カードを タップしてね！",
+ matchTap:["やったね！ 👏","すてき！ 🌟","かしこい！ 💛","そのちょうし！ 🎈"],
+ matchYes:"そう！ おなじだね！ 🎉",matchNo:"おしい！ べつの カードを ためしてね 💛",
+ countHowFish:"さかなを ひとつずつ タップして いっしょに かぞえよう！",
+ countHowLamp:"ランタンを ひとつずつ タップして いっしょに かぞえよう！",
+ fishSet:"うみの さかな 🐠",lampSet:"まちの ランタン 🏮",
+ nums:["いち","に","さん","よん","ご","ろく","なな","はち","きゅう","じゅう"],
+ countDone:"じゅう！ 10まで かぞえられたね！ 🎉",
+ colorHow:"したの いろを えらんで、えの すきな ところを タップしてね！",
+ undo:"もどす ↩️",clear:"ぜんぶ けす 🧽",savePic:"えを ほぞん 💾",finish:"できた！ 🌟",
+ savedPic:"えを ほぞんしたよ、がかさん！ 🎨",
+ pages:["うさぎ 🐰","ピラミッド 🔺","ふじさん 🗻","にほんの がっこう 🏫","うみの さかな 🐠"],
+ win:function(v){return "やったね！ 🎉 あたらしい シールと コイン +"+v+"まい ゲット 🪙 うさぎが おいわいしてるよ！";},
+ praise:["やったね！ 👏","すばらしい！ 🌟","かしこい！ 💛","わあ！ 🎈","とっても きれい！ 🌸"]}};
+function td(){return TD[profile.lang]||TD.ar;}
+var PL={
+ar:{title:"الأماكن الحلوة 🌄",sub:"ادخل جوه المدرسة اليابانية، وامشِ في شوارع اليابان، واغطس جوه المحيط!",
+ day:"نهار ☀️",night:"ليل 🌙",sun:"شمس ☀️",rain:"مطر 🌧️",snow:"تلج ❄️",
+ apply:"خليه خلفية لعبي 🖼️",applied:"بقى خلفية لعبك! 🎉",playJump:"العب النط هنا 🏃",
+ groups:{school:"جوه المدرسة اليابانية 🏫",street:"جوه شوارع اليابان 🏮",ocean:"جوه المحيط 🌊",egypt:"من مصر 🇪🇬"}},
+en:{title:"Wonderful Places 🌄",sub:"Step inside a Japanese school, walk the streets of Japan, and dive inside the ocean!",
+ day:"Day ☀️",night:"Night 🌙",sun:"Sun ☀️",rain:"Rain 🌧️",snow:"Snow ❄️",
+ apply:"Make it my play background 🖼️",applied:"It is your play background now! 🎉",playJump:"Jump and play here 🏃",
+ groups:{school:"Inside a Japanese School 🏫",street:"Inside Japanese Streets 🏮",ocean:"Inside the Ocean 🌊",egypt:"From Egypt 🇪🇬"}},
+ja:{title:"すてきな ばしょ 🌄",sub:"にほんの がっこうの なか、にほんの まちの なか、そして うみの なかに いってみよう！",
+ day:"ひる ☀️",night:"よる 🌙",sun:"たいよう ☀️",rain:"あめ 🌧️",snow:"ゆき ❄️",
+ apply:"ゲームの はいけいに する 🖼️",applied:"はいけいに なったよ！ 🎉",playJump:"ここで ジャンプ 🏃",
+ groups:{school:"にほんの がっこうの なか 🏫",street:"にほんの まちの なか 🏮",ocean:"うみの なか 🌊",egypt:"エジプトから 🇪🇬"}}};
+function pl(){return PL[profile.lang]||PL.ar;}
+var PLACES=[
+ {id:"jp-classroom",group:"school",icon:"🏫",badge:"🎒",jump:"school",ar:"الفصل الياباني",en:"Japanese Classroom",ja:"にほんの きょうしつ"},
+ {id:"jp-gym",group:"school",icon:"🏀",badge:"🎒",jump:"school",ar:"صالة الرياضة",en:"School Gym",ja:"たいいくかん"},
+ {id:"jp-lunch",group:"school",icon:"🍱",badge:"🎒",jump:"school",ar:"أوضة أكل المدرسة",en:"School Lunch Room",ja:"きゅうしょくの へや"},
+ {id:"jp-library",group:"school",icon:"📚",badge:"🎒",jump:"school",ar:"مكتبة المدرسة",en:"School Library",ja:"がっこうの としょしつ"},
+ {id:"jp-shotengai",group:"street",icon:"🏮",badge:"🧢",jump:"street",ar:"شارع التسوق الياباني",en:"Japanese Shopping Street",ja:"しょうてんがい"},
+ {id:"jp-station",group:"street",icon:"🚃",badge:"🧢",jump:"street",ar:"محطة القطر",en:"Train Station",ja:"えき"},
+ {id:"jp-crossing",group:"street",icon:"🚦",badge:"🧢",jump:"street",ar:"معبر المشاة الكبير",en:"Big Pedestrian Crossing",ja:"おおきな おうだんほどう"},
+ {id:"jp-konbini",group:"street",icon:"🏪",badge:"🧢",jump:"street",ar:"محل الكونبيني",en:"Konbini Store",ja:"コンビニ"},
+ {id:"ocean-reef",group:"ocean",icon:"🪸",badge:"🤿",jump:"ocean",ar:"الشعاب المرجانية",en:"Coral Reef",ja:"サンゴしょう"},
+ {id:"ocean-kelp",group:"ocean",icon:"🌿",badge:"🤿",jump:"ocean",ar:"غابة الكِلب البحرية",en:"Kelp Forest",ja:"こんぶの もり"},
+ {id:"ocean-deep",group:"ocean",icon:"🛸",badge:"🤿",jump:"ocean",ar:"أعماق المحيط والغواصة",en:"Deep Sea & Submersible",ja:"しんかいと せんすいてい"},
+ {id:"eg-classroom",group:"egypt",icon:"🇪🇬",badge:"🎒",jump:"school",ar:"الفصل المصري",en:"Egyptian Classroom",ja:"エジプトの きょうしつ"},
+ {id:"eg-nile",group:"egypt",icon:"⛵",badge:"🧢",jump:"street",ar:"مركب النيل",en:"Nile Boat",ja:"ナイルの ふね"}];
+function placeMeta(id){for(var i=0;i<PLACES.length;i++)if(PLACES[i].id===id)return PLACES[i];return PLACES[0];}
+function ensureToddlerData(){
+  if(!profile.toddler||typeof profile.toddler!=="object")profile.toddler={stickers:[],plays:{}};
+  if(!Array.isArray(profile.toddler.stickers))profile.toddler.stickers=[];
+  if(!profile.toddler.plays||typeof profile.toddler.plays!=="object")profile.toddler.plays={};
+  return profile.toddler;
+}
+
+/* ----- detailed hand-drawn SVG scenes: inside the places ----- */
+var scUid=0;
+function scSky(night,top,bottom){
+  var gid="scg"+(++scUid);
+  return '<defs><linearGradient id="'+gid+'" x1="0" y1="0" x2="0" y2="1">'+
+   '<stop offset="0" stop-color="'+(night?"#0b1026":top)+'"/>'+
+   '<stop offset="1" stop-color="'+(night?"#1e2a5a":bottom)+'"/></linearGradient></defs>'+
+   '<rect width="800" height="450" fill="url(#'+gid+')"/>';
+}
+function scSunMoon(night,x,y){
+  if(night)return '<circle cx="'+x+'" cy="'+y+'" r="34" fill="#fef3c7"/>'+
+   '<circle cx="'+(x+16)+'" cy="'+(y-10)+'" r="28" fill="#141c42"/>'+
+   '<g fill="#fef9c3"><circle cx="90" cy="52" r="3"/><circle cx="210" cy="34" r="2.4"/>'+
+   '<circle cx="360" cy="60" r="3"/><circle cx="540" cy="38" r="2.4"/><circle cx="700" cy="120" r="2.6"/></g>';
+  return '<circle cx="'+x+'" cy="'+y+'" r="40" fill="#ffd93c"/>'+
+   '<circle cx="'+x+'" cy="'+y+'" r="54" fill="#ffd93c" opacity=".28"/>';
+}
+function scWeather(w,night){
+  if(w==="rain"){var s='<g stroke="#7dd3fc" stroke-width="3" stroke-linecap="round" opacity=".75">';
+    for(var i=0;i<26;i++){var x=20+i*31,y=(i*53)%300;
+      s+='<line x1="'+x+'" y1="'+y+'" x2="'+(x-9)+'" y2="'+(y+30)+'"/>';}
+    return s+'</g>';}
+  if(w==="snow"){var s2='<g fill="#ffffff" opacity=".92">';
+    for(var j=0;j<40;j++){s2+='<circle cx="'+((j*67)%800)+'" cy="'+((j*41)%430)+
+      '" r="'+(2.4+(j%3)*1.3)+'"/>';}
+    return s2+'</g>';}
+  return "";
+}
+function scNightVeil(night){return night?'<rect width="800" height="450" fill="#0b1026" opacity=".26"/>':"";}
+function scWindows(night,xs,y,w,h){
+  var s="";
+  xs.forEach(function(x){
+    s+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="8" fill="'+
+      (night?"#fde68a":"#bae6fd")+'" stroke="#8a5a2b" stroke-width="7"/>'+
+      '<line x1="'+(x+w/2)+'" y1="'+y+'" x2="'+(x+w/2)+'" y2="'+(y+h)+'" stroke="#8a5a2b" stroke-width="5"/>'+
+      '<line x1="'+x+'" y1="'+(y+h/2)+'" x2="'+(x+w)+'" y2="'+(y+h/2)+'" stroke="#8a5a2b" stroke-width="5"/>';
+    if(!night)s+='<circle cx="'+(x+w-26)+'" cy="'+(y+26)+'" r="13" fill="#ffd93c"/>';
+  });
+  return s;
+}
+function scDesk(x,y,bag){
+  return '<g><rect x="'+x+'" y="'+y+'" width="118" height="16" rx="6" fill="#d9a05b"/>'+
+   '<rect x="'+(x+8)+'" y="'+(y+16)+'" width="12" height="52" fill="#8a5a2b"/>'+
+   '<rect x="'+(x+98)+'" y="'+(y+16)+'" width="12" height="52" fill="#8a5a2b"/>'+
+   '<rect x="'+(x+26)+'" y="'+(y-16)+'" width="46" height="16" rx="3" fill="#ffffff"/>'+
+   '<rect x="'+(x+34)+'" y="'+(y-13)+'" width="30" height="4" fill="#38b6e8"/>'+
+   '<rect x="'+(x+78)+'" y="'+(y-12)+'" width="26" height="12" rx="3" fill="#ff8fab"/>'+
+   '<rect x="'+(x+122)+'" y="'+(y+6)+'" width="34" height="46" rx="12" fill="'+bag+'"/>'+
+   '<rect x="'+(x+130)+'" y="'+(y+16)+'" width="18" height="20" rx="6" fill="#ffffff" opacity=".75"/></g>';
+}
+function scClassroom(night,egypt){
+  var s=scSky(night,"#fde68a","#fff7d6");
+  s+='<rect y="330" width="800" height="120" fill="#c98a4b"/>'+
+   '<g stroke="#a66a2e" stroke-width="3" opacity=".6"><line x1="0" y1="362" x2="800" y2="362"/>'+
+   '<line x1="0" y1="396" x2="800" y2="396"/></g>';
+  s+=scWindows(night,[596,700],46,86,150);
+  /* blackboard with chalk maths */
+  s+='<rect x="70" y="52" width="470" height="196" rx="10" fill="#14532d" stroke="#8a5a2b" stroke-width="12"/>'+
+   '<text x="110" y="118" font-size="46" font-weight="800" fill="#ffffff">2 + 3 = 5</text>'+
+   '<text x="110" y="178" font-size="42" font-weight="800" fill="#fef9c3">4 × 2 = 8</text>'+
+   '<text x="356" y="118" font-size="40" fill="#ffffff">'+(egypt?"أ ب ت":"あ い う")+'</text>'+
+   '<text x="356" y="178" font-size="36" fill="#bae6fd">'+(egypt?"١ ٢ ٣":"1 2 3")+'</text>'+
+   '<rect x="96" y="222" width="54" height="9" rx="4" fill="#ffffff"/>'+
+   '<rect x="168" y="220" width="38" height="12" rx="4" fill="#f59e0b"/>';
+  /* clock + poster */
+  s+='<circle cx="572" cy="74" r="30" fill="#ffffff" stroke="#17324f" stroke-width="6"/>'+
+   '<line x1="572" y1="74" x2="572" y2="54" stroke="#17324f" stroke-width="5" stroke-linecap="round"/>'+
+   '<line x1="572" y1="74" x2="588" y2="84" stroke="#e63946" stroke-width="5" stroke-linecap="round"/>'+
+   '<rect x="18" y="66" width="40" height="92" rx="6" fill="#ff8fab"/>'+
+   '<text x="26" y="112" font-size="26">🌸</text><text x="26" y="146" font-size="24">⭐</text>';
+  if(egypt)s+='<g><rect x="556" y="212" width="86" height="56" rx="6" fill="#ffffff"/>'+
+   '<rect x="556" y="212" width="86" height="18" fill="#e63946"/>'+
+   '<rect x="556" y="250" width="86" height="18" fill="#111827"/>'+
+   '<text x="586" y="250" font-size="20">🦅</text></g>'+
+   '<path d="M660 330 L716 238 L772 330 Z" fill="#f59e0b" opacity=".85"/>';
+  else s+='<circle cx="600" cy="240" r="26" fill="#ffffff"/><circle cx="600" cy="240" r="15" fill="#e63946"/>';
+  s+=scDesk(90,318,"#e63946")+scDesk(300,318,"#17324f")+scDesk(510,318,"#ff8fab")+
+     scDesk(196,392,"#0ea5a4")+scDesk(430,392,"#f59e0b");
+  return s+scNightVeil(night);
+}
+function scGym(night){
+  var s=scSky(night,"#e0f2fe","#fef9c3");
+  s+='<rect y="300" width="800" height="150" fill="#d9a05b"/>'+
+   '<g stroke="#ffffff" stroke-width="5" opacity=".85"><line x1="0" y1="330" x2="800" y2="330"/>'+
+   '<ellipse cx="400" cy="392" rx="150" ry="42" fill="none"/>'+
+   '<line x1="400" y1="330" x2="400" y2="450"/></g>';
+  s+=scWindows(night,[60,190,320,450,580],40,104,110);
+  s+='<rect x="330" y="176" width="140" height="86" rx="8" fill="#ffffff" stroke="#e8590c" stroke-width="7"/>'+
+   '<rect x="376" y="206" width="48" height="36" fill="none" stroke="#e8590c" stroke-width="5"/>'+
+   '<ellipse cx="400" cy="262" rx="30" ry="9" fill="none" stroke="#e63946" stroke-width="7"/>'+
+   '<g stroke="#ffffff" stroke-width="3"><path d="M374 266 L388 306 L400 266 L412 306 L426 266" fill="none"/></g>'+
+   '<circle cx="400" cy="356" r="30" fill="#f97316"/><path d="M372 342 Q400 356 428 342 M400 326 L400 386" stroke="#7c2d12" stroke-width="4" fill="none"/>'+
+   '<circle cx="150" cy="396" r="24" fill="#ffffff"/><path d="M132 384 L150 396 L168 384 L160 410 L140 410 Z" fill="#17324f"/>'+
+   '<circle cx="650" cy="392" r="26" fill="#ffd93c"/><path d="M626 380 Q650 394 674 380" stroke="#b96a00" stroke-width="4" fill="none"/>'+
+   '<g font-size="34"><text x="66" y="262">🏃</text><text x="700" y="262">🤸</text></g>'+
+   '<rect x="40" y="176" width="150" height="20" rx="8" fill="#38b6e8"/>'+
+   '<rect x="610" y="176" width="150" height="20" rx="8" fill="#ff8fab"/>';
+  return s+scNightVeil(night);
+}
+function scLunch(night){
+  var s=scSky(night,"#fef3c7","#fff7d6");
+  s+=scWindows(night,[70,640],44,96,140);
+  s+='<rect y="322" width="800" height="128" fill="#b07d4f"/>'+
+   '<rect x="230" y="58" width="340" height="104" rx="14" fill="#ffffff" stroke="#0ea5a4" stroke-width="7"/>'+
+   '<text x="262" y="104" font-size="34" font-weight="800" fill="#0a9384">きゅうしょく</text>'+
+   '<text x="290" y="146" font-size="30">🍚 🥛 🐟 🍊</text>';
+  [120,330,540].forEach(function(x,i){
+    s+='<rect x="'+x+'" y="300" width="170" height="26" rx="10" fill="#e8eef4"/>'+
+     '<rect x="'+(x+14)+'" y="326" width="14" height="66" fill="#8a5a2b"/>'+
+     '<rect x="'+(x+142)+'" y="326" width="14" height="66" fill="#8a5a2b"/>'+
+     '<ellipse cx="'+(x+48)+'" cy="294" rx="34" ry="15" fill="#ffffff"/>'+
+     '<ellipse cx="'+(x+48)+'" cy="290" rx="24" ry="10" fill="#fff7d6"/>'+
+     '<rect x="'+(x+96)+'" y="262" width="26" height="38" rx="4" fill="#38b6e8"/>'+
+     '<rect x="'+(x+96)+'" y="274" width="26" height="10" fill="#ffffff"/>'+
+     '<circle cx="'+(x+146)+'" cy="292" r="14" fill="#ff922b"/>'+
+     '<text x="'+(x+18)+'" y="262" font-size="30">'+["🧒","👧","🧑"][i]+'</text>';
+  });
+  return s+scNightVeil(night);
+}
+function scLibrary(night){
+  var s=scSky(night,"#ede9fe","#fef9c3");
+  s+='<rect y="356" width="800" height="94" fill="#8a5a2b"/>';
+  var cols=["#e63946","#38b6e8","#2fbf71","#ffc93c","#ff8fab","#7c5cd6","#ff922b"];
+  [36,286,536].forEach(function(x,si){
+    s+='<rect x="'+x+'" y="48" width="228" height="318" rx="10" fill="#7c4a21"/>';
+    for(var r=0;r<3;r++){
+      var y=70+r*100;
+      s+='<rect x="'+(x+12)+'" y="'+(y+72)+'" width="204" height="12" fill="#a66a2e"/>';
+      for(var b=0;b<7;b++){
+        s+='<rect x="'+(x+20+b*28)+'" y="'+(y+((b+si+r)%3)*6)+'" width="22" height="'+
+          (72-((b+si+r)%3)*6)+'" rx="3" fill="'+cols[(b+si*2+r)%7]+'"/>';
+      }
+    }
+  });
+  s+='<ellipse cx="400" cy="404" rx="150" ry="34" fill="#c2255c"/>'+
+   '<g font-size="40"><text x="330" y="414">📖</text><text x="430" y="414">🧸</text></g>'+
+   (night?'<circle cx="400" cy="120" r="90" fill="#fde68a" opacity=".35"/>':"");
+  return s+scNightVeil(night);
+}
+function scShotengai(night){
+  var s=scSky(night,"#7dd3fc","#fef9c3")+scSunMoon(night,716,70);
+  s+='<path d="M0 450 L300 300 L500 300 L800 450 Z" fill="#94a3b8"/>'+
+   '<path d="M400 450 L392 300 L408 300 L420 450 Z" fill="#f8fafc" opacity=".8"/>';
+  var shops=[["#ff8fab","🍰",0],["#38b6e8","🐟",1],["#ffc93c","🍜",2],["#2fbf71","🍎",3]];
+  shops.forEach(function(sh,i){
+    var left=i%2===0,x=left?18+i*8:618-i*8,y=120+Math.floor(i/2)*118,w=168;
+    s+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="118" fill="#fff7d6" stroke="#8a5a2b" stroke-width="5"/>'+
+     '<path d="M'+(x-8)+' '+y+' L'+(x+w+8)+' '+y+' L'+(x+w-16)+' '+(y+34)+' L'+(x+16)+' '+(y+34)+' Z" fill="'+sh[0]+'"/>'+
+     '<rect x="'+(x+18)+'" y="'+(y+48)+'" width="'+(w-36)+'" height="52" fill="'+(night?"#fde68a":"#bae6fd")+'" stroke="#8a5a2b" stroke-width="5"/>'+
+     '<text x="'+(x+w/2-20)+'" y="'+(y+88)+'" font-size="38">'+sh[1]+'</text>';
+  });
+  s+='<path d="M180 84 Q400 150 620 84" stroke="#17324f" stroke-width="4" fill="none"/>';
+  for(var i=0;i<7;i++){
+    var x=214+i*62,y=104+Math.sin(i/6*Math.PI)*26;
+    s+='<ellipse cx="'+x+'" cy="'+y+'" rx="17" ry="23" fill="'+(night?"#ffd93c":"#ff6b6b")+'"/>'+
+     '<rect x="'+(x-9)+'" y="'+(y-28)+'" width="18" height="7" fill="#17324f"/>';
+    if(night)s+='<circle cx="'+x+'" cy="'+y+'" r="34" fill="#ffd93c" opacity=".3"/>';
+  }
+  s+='<rect x="330" y="196" width="140" height="52" rx="12" fill="#c2255c"/>'+
+   '<text x="352" y="233" font-size="30" font-weight="800" fill="#ffffff">しょうてん</text>'+
+   '<g font-size="34"><text x="300" y="420">🚲</text><text x="468" y="420">🧒</text></g>';
+  return s+scNightVeil(night);
+}
+function scStation(night){
+  var s=scSky(night,"#bae6fd","#e0f2fe")+scSunMoon(night,90,66);
+  s+='<rect x="0" y="86" width="800" height="54" fill="#334155"/>'+
+   '<rect x="250" y="98" width="300" height="32" rx="8" fill="#ffffff"/>'+
+   '<text x="306" y="123" font-size="25" font-weight="800" fill="#17324f">えき 🚃 Station</text>'+
+   '<circle cx="690" cy="112" r="24" fill="#ffffff" stroke="#17324f" stroke-width="5"/>'+
+   '<line x1="690" y1="112" x2="690" y2="96" stroke="#17324f" stroke-width="4"/>'+
+   '<line x1="690" y1="112" x2="702" y2="118" stroke="#e63946" stroke-width="4"/>'+
+   '<rect y="352" width="800" height="98" fill="#64748b"/>'+
+   '<rect y="352" width="800" height="16" fill="#facc15"/>'+
+   '<g stroke="#334155" stroke-width="6"><line x1="0" y1="420" x2="800" y2="420"/></g>';
+  s+='<rect x="70" y="196" width="660" height="132" rx="34" fill="#e8eef4" stroke="#94a3b8" stroke-width="5"/>'+
+   '<rect x="70" y="286" width="660" height="22" fill="#2fbf71"/>';
+  for(var i=0;i<6;i++){
+    s+='<rect x="'+(104+i*104)+'" y="218" width="76" height="56" rx="10" fill="'+
+      (night?"#fde68a":"#7dd3fc")+'" stroke="#64748b" stroke-width="4"/>';
+  }
+  s+='<circle cx="170" cy="344" r="20" fill="#17324f"/><circle cx="630" cy="344" r="20" fill="#17324f"/>'+
+   '<g font-size="32"><text x="150" y="402">🧒</text><text x="600" y="402">👧</text></g>';
+  return s+scNightVeil(night);
+}
+function scCrossing(night){
+  var s=scSky(night,"#7dd3fc","#fef9c3")+scSunMoon(night,724,64);
+  var bcols=["#38b6e8","#ff8fab","#ffc93c","#7c5cd6","#2fbf71"];
+  for(var i=0;i<5;i++){
+    var x=i*164,h=170+(i%3)*46;
+    s+='<rect x="'+x+'" y="'+(292-h)+'" width="150" height="'+h+'" fill="'+bcols[i]+'" opacity=".9"/>';
+    for(var r=0;r<4;r++)for(var c=0;c<3;c++)
+      s+='<rect x="'+(x+18+c*44)+'" y="'+(306-h+r*40)+'" width="28" height="24" fill="'+
+        (night?"#fde68a":"#e0f2fe")+'"/>';
+  }
+  s+='<rect y="292" width="800" height="158" fill="#475569"/>';
+  for(var z=0;z<6;z++)
+    s+='<path d="M'+(40+z*126)+' 450 L'+(96+z*126)+' 318 L'+(140+z*126)+' 318 L'+(112+z*126)+' 450 Z" fill="#f8fafc"/>';
+  s+='<rect x="640" y="150" width="14" height="170" fill="#17324f"/>'+
+   '<rect x="606" y="96" width="82" height="66" rx="12" fill="#17324f"/>'+
+   '<circle cx="630" cy="129" r="15" fill="'+(night?"#334155":"#e63946")+'"/>'+
+   '<circle cx="664" cy="129" r="15" fill="'+(night?"#2fbf71":"#334155")+'"/>'+
+   '<g font-size="36"><text x="180" y="404">🧒</text><text x="420" y="384">👧</text><text x="560" y="424">🐰</text></g>';
+  return s+scNightVeil(night);
+}
+function scKonbini(night){
+  var s=scSky(night,"#7dd3fc","#fef9c3")+scSunMoon(night,96,66);
+  s+='<rect y="360" width="800" height="90" fill="#94a3b8"/>'+
+   '<rect x="120" y="118" width="560" height="252" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="6"/>'+
+   '<rect x="120" y="118" width="560" height="58" fill="#0ea5a4"/>'+
+   '<rect x="120" y="158" width="560" height="18" fill="#ff922b"/>'+
+   '<text x="286" y="158" font-size="36" font-weight="800" fill="#ffffff">コンビニ 🏪</text>'+
+   '<rect x="150" y="196" width="330" height="150" fill="'+(night?"#fef3c7":"#bae6fd")+'" stroke="#94a3b8" stroke-width="6"/>';
+  var cols=["#e63946","#ffc93c","#2fbf71","#38b6e8","#ff8fab"];
+  for(var r=0;r<3;r++){
+    s+='<rect x="166" y="'+(240+r*42)+'" width="298" height="8" fill="#94a3b8"/>';
+    for(var b=0;b<8;b++)
+      s+='<rect x="'+(174+b*37)+'" y="'+(214+r*42)+'" width="26" height="26" rx="4" fill="'+cols[(b+r)%5]+'"/>';
+  }
+  s+='<rect x="516" y="196" width="128" height="174" fill="'+(night?"#fde68a":"#e0f2fe")+'" stroke="#94a3b8" stroke-width="6"/>'+
+   '<line x1="580" y1="196" x2="580" y2="370" stroke="#94a3b8" stroke-width="6"/>'+
+   '<g font-size="34"><text x="196" y="428">🚲</text><text x="560" y="428">🧒</text></g>';
+  return s+scNightVeil(night);
+}
+function scFish(x,y,emoji,size,flip){
+  return '<text x="'+x+'" y="'+y+'" font-size="'+size+'"'+
+   (flip?' transform="translate('+(x*2+size)+' 0) scale(-1 1)"':"")+'>'+emoji+'</text>';
+}
+function scOceanBase(night,deep){
+  var s=scSky(night||deep,"#38bdf8","#0369a1");
+  if(!deep)s+='<g fill="#ffffff" opacity=".16"><path d="M120 0 L190 0 L300 450 L170 450 Z"/>'+
+   '<path d="M420 0 L470 0 L560 450 L460 450 Z"/></g>';
+  s+='<g fill="none" stroke="#ffffff" stroke-width="2.4" opacity=".7">';
+  for(var i=0;i<18;i++)
+    s+='<circle cx="'+((i*97)%780+10)+'" cy="'+((i*61)%400+24)+'" r="'+(3+(i%4)*2)+'"/>';
+  return s+'</g>';
+}
+function scReef(night){
+  var s=scOceanBase(night,false);
+  s+='<path d="M0 450 L0 392 Q200 356 400 388 Q620 356 800 392 L800 450 Z" fill="#fde68a"/>';
+  var corals=["🪸","🪸","🌿","🐚","⭐","🪸","🌿"];
+  corals.forEach(function(c,i){
+    s+='<text x="'+(36+i*108)+'" y="'+(430-(i%2)*22)+'" font-size="'+(52+(i%3)*10)+'">'+c+'</text>';
+  });
+  s+=scFish(120,150,"🐠",64,false)+scFish(300,104,"🐟",52,true)+
+     scFish(520,168,"🐡",58,false)+scFish(650,96,"🐠",46,true)+
+     scFish(410,250,"🐢",72,false)+scFish(180,286,"🦀",48,false)+
+     scFish(620,300,"🐙",56,false);
+  return s+scNightVeil(night);
+}
+function scKelp(night){
+  var s=scOceanBase(night,false);
+  s+='<path d="M0 450 L0 404 Q260 376 520 402 Q700 382 800 404 L800 450 Z" fill="#14532d"/>';
+  for(var i=0;i<9;i++){
+    var x=52+i*88,h=250+(i%4)*42;
+    s+='<path d="M'+x+' 450 Q'+(x-30)+' '+(450-h*.55)+' '+x+' '+(450-h)+
+     '" stroke="#16a34a" stroke-width="15" fill="none" stroke-linecap="round"/>'+
+     '<path d="M'+x+' 450 Q'+(x+34)+' '+(450-h*.5)+' '+(x+8)+' '+(450-h*.82)+
+     '" stroke="#22c55e" stroke-width="10" fill="none" stroke-linecap="round"/>';
+  }
+  s+=scFish(150,150,"🐟",54,false)+scFish(360,110,"🐠",60,true)+
+     scFish(590,190,"🐡",50,false)+scFish(270,300,"🦦",58,false)+
+     scFish(660,320,"🐢",64,true);
+  return s+scNightVeil(night);
+}
+function scDeep(night){
+  var s=scOceanBase(true,true);
+  s+='<path d="M0 450 L0 410 Q240 384 480 408 Q680 388 800 410 L800 450 Z" fill="#0f172a"/>';
+  /* friendly submersible with lights */
+  s+='<path d="M470 300 L800 210 L800 390 Z" fill="#fde68a" opacity=".28"/>'+
+   '<ellipse cx="330" cy="272" rx="150" ry="78" fill="#ff922b"/>'+
+   '<ellipse cx="330" cy="272" rx="150" ry="78" fill="none" stroke="#c25e00" stroke-width="7"/>'+
+   '<circle cx="392" cy="262" r="40" fill="#bae6fd" stroke="#ffffff" stroke-width="8"/>'+
+   '<text x="372" y="280" font-size="38">🧒</text>'+
+   '<circle cx="292" cy="262" r="27" fill="#bae6fd" stroke="#ffffff" stroke-width="6"/>'+
+   '<rect x="196" y="184" width="104" height="34" rx="16" fill="#e8590c"/>'+
+   '<rect x="238" y="150" width="14" height="42" fill="#94a3b8"/>'+
+   '<circle cx="245" cy="144" r="11" fill="#ffd93c"/>'+
+   '<path d="M182 272 L118 226 L118 318 Z" fill="#e8590c"/>'+
+   '<circle cx="472" cy="292" r="17" fill="#fff7d6"/>';
+  s+=scFish(96,120,"🪼",58,false)+scFish(610,110,"🪼",48,false)+
+     scFish(690,330,"🐙",56,false)+scFish(120,386,"🦀",46,false);
+  s+='<g fill="#fef9c3"><circle cx="150" cy="210" r="4"/><circle cx="560" cy="170" r="3.4"/>'+
+   '<circle cx="700" cy="250" r="4"/><circle cx="90" cy="320" r="3"/></g>';
+  return s;
+}
+function scNile(night){
+  var s=scSky(night,"#7dd3fc","#fef9c3")+scSunMoon(night,110,72);
+  s+='<path d="M520 300 L640 150 L760 300 Z" fill="#f59e0b"/>'+
+   '<path d="M640 150 L760 300 L640 300 Z" fill="#d97706"/>'+
+   '<path d="M400 300 L480 206 L560 300 Z" fill="#fbbf24"/>';
+  s+='<rect y="300" width="800" height="150" fill="'+(night?"#075985":"#0284c7")+'"/>'+
+   '<g stroke="#bae6fd" stroke-width="4" opacity=".7"><path d="M30 348 Q90 334 150 348" fill="none"/>'+
+   '<path d="M560 392 Q640 376 720 392" fill="none"/><path d="M220 418 Q300 402 380 418" fill="none"/></g>';
+  /* felucca */
+  s+='<path d="M240 368 Q400 410 560 368 L520 404 Q400 430 280 404 Z" fill="#8a5a2b"/>'+
+   '<rect x="394" y="176" width="11" height="196" fill="#5b3a1a"/>'+
+   '<path d="M405 182 L540 356 L405 356 Z" fill="#ffffff"/>'+
+   '<path d="M394 200 L282 356 L394 356 Z" fill="#fef3c7"/>'+
+   '<text x="356" y="384" font-size="36">🧒</text><text x="440" y="384" font-size="34">👧</text>';
+  s+='<g font-size="54"><text x="36" y="330">🌴</text><text x="716" y="336">🌴</text></g>';
+  return s+scNightVeil(night);
+}
+function sceneSVG(id,night,weather){
+  var inner="";
+  if(id==="jp-classroom")inner=scClassroom(night,false);
+  else if(id==="eg-classroom")inner=scClassroom(night,true);
+  else if(id==="jp-gym")inner=scGym(night);
+  else if(id==="jp-lunch")inner=scLunch(night);
+  else if(id==="jp-library")inner=scLibrary(night);
+  else if(id==="jp-shotengai")inner=scShotengai(night);
+  else if(id==="jp-station")inner=scStation(night);
+  else if(id==="jp-crossing")inner=scCrossing(night);
+  else if(id==="jp-konbini")inner=scKonbini(night);
+  else if(id==="ocean-reef")inner=scReef(night);
+  else if(id==="ocean-kelp")inner=scKelp(night);
+  else if(id==="ocean-deep")inner=scDeep(night);
+  else if(id==="eg-nile")inner=scNile(night);
+  else inner=scClassroom(night,false);
+  var indoor=id.indexOf("jp-")===0&&id!=="jp-shotengai"&&id!=="jp-station"&&
+    id!=="jp-crossing"&&id!=="jp-konbini";
+  return '<svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" role="img" '+
+   'aria-label="'+esc(placeMeta(id)[profile.lang])+'">'+inner+
+   (weather&&weather!=="sun"&&id.indexOf("ocean")!==0?scWeather(weather,night):"")+
+   (weather==="sun"&&!night&&!indoor&&id.indexOf("ocean")!==0?
+     '<g font-size="40"><text x="726" y="52">☀️</text></g>':"")+'</svg>';
+}
+function heroBadgeHTML(placeId){
+  var p=placeMeta(placeId),img=charImg(profile.player.character,1);
+  var av=img?'<img src="'+img+'" alt="">':
+    '<span style="font-size:2rem">'+(charMeta(profile.player.character).face||"⭐")+'</span>';
+  return '<span class="heroBadge">'+av+'<span class="hbIc" aria-hidden="true">'+p.badge+'</span></span>';
+}
+function applySceneBG(){
+  var el=document.getElementById("sceneBG");
+  if(!el){
+    el=document.createElement("div");el.id="sceneBG";el.setAttribute("aria-hidden","true");
+    var appEl=document.getElementById("app");
+    document.body.insertBefore(el,appEl);
+  }
+  if(profile.sceneEnv&&placeMeta(profile.sceneEnv).id===profile.sceneEnv){
+    el.innerHTML=sceneSVG(profile.sceneEnv,!!profile.sceneNight,profile.sceneWeather||"sun");
+    el.style.display="block";
+  }else{
+    el.innerHTML="";el.style.display="none";
+  }
+}
+
+/* ----- toddler corner screens ----- */
+function toddlerHeroHTML(){
+  var D=td(),young=profile.player&&profile.player.age&&profile.player.age<=5;
+  return '<button class="toddlerHero'+(young?" suggested":"")+'" id="mToddler" aria-label="'+esc(D.title)+'">'+
+    '<img src="'+USAGI+'" alt="Usagi" class="bob">'+
+    '<span class="jumpHeroText"><span class="toddlerTitle">'+esc(D.title)+'</span>'+
+    '<span class="toddlerSub">'+esc(D.sub)+'</span>'+
+    '<span class="toddlerIcons" aria-hidden="true">🃏 🔢 🎨 🐠 🏮</span>'+
+    (young?'<span class="forYouBadge">'+esc(D.forYou)+'</span>':"")+
+    '</span></button>';
+}
+function stickerStripHTML(){
+  var D=td(),data=ensureToddlerData();
+  var items=data.stickers.slice(-18).map(function(s){
+    return '<span class="sticker" title="'+esc(s.game||"")+'">'+s.icon+'</span>';
+  }).join("");
+  if(!items)items='<span class="sticker empty">⭐</span><span class="sticker empty">🐰</span>'+
+    '<span class="sticker empty">🌸</span>';
+  return '<div class="stickerStrip"><div class="ssTitle">'+esc(D.stickers)+
+    ' · '+data.stickers.length+'</div><div class="stickerRow">'+items+'</div>'+
+    (data.stickers.length?"":'<div style="font-weight:700;opacity:.8">'+esc(D.stickerEmpty)+'</div>')+
+    '</div>';
+}
+function toddlerWin(game,icon,againFn){
+  var D=td(),data=ensureToddlerData();
+  data.stickers.push({icon:icon,game:game,at:Date.now()});
+  if(data.stickers.length>120)data.stickers=data.stickers.slice(-120);
+  data.plays[game]=(data.plays[game]||0)+1;
+  save();
+  var earned=awardCoins(BigInt(10),null);
+  confetti();sndFanfare();sndUsagiCelebration();
+  var line=D.win(fmtCoins(earned,profile.lang));
+  var ov=document.createElement("div");
+  ov.className="overlay";ov.id="tdWinOverlay";
+  ov.innerHTML='<div class="overlayCard resultCard">'+
+    '<img class="usagiJump celebrateImg" src="'+USAGI+'" alt="Usagi">'+
+    '<div style="font-size:4.4rem;line-height:1.1" aria-hidden="true">'+icon+'</div>'+
+    '<div class="speech">'+esc(line)+'</div>'+
+    hostBarHTML(charMeta("usagi"),line)+
+    '<div class="coinLine">🪙 +'+esc(fmtCoins(earned,profile.lang))+
+    '<small>'+esc(D.stickers)+' · '+data.stickers.length+'</small></div>'+
+    '<div class="resultBtns">'+
+    '<button class="btn wide tdBigBtn" id="tdAgain">'+esc(D.again)+'</button>'+
+    '<button class="btn teal tdBigBtn" id="tdCorner">'+esc(D.title)+'</button>'+
+    '<button class="btn ghost tdBigBtn" id="tdHome">'+esc(D.home)+'</button>'+
+    '</div></div>';
+  document.body.appendChild(ov);
+  speak(line,"usagi");
+  document.getElementById("tdAgain").onclick=function(){ov.remove();sndClick();againFn();};
+  document.getElementById("tdCorner").onclick=function(){ov.remove();sndClick();showToddler();};
+  document.getElementById("tdHome").onclick=function(){ov.remove();sndClick();showHome();};
+}
+function showToddler(){
+  currentScreen={name:"toddler"};
+  clearTimers();applyLang();setBG(chosenEnvSrc()||JAPAN);
+  var D=td(),L=t();
+  app.innerHTML='<div class="wrap">'+topBar('<button class="chip" id="tdHomeBtn">'+L.home+'</button>')+
+    '<h1 class="title">'+esc(D.title)+'</h1><p class="subtitle">'+esc(D.sub)+'</p>'+
+    hostBarHTML(charMeta("usagi"),D.sub,"tdHost")+
+    '<div class="tdScene">'+heroBadgeHTML("jp-classroom")+
+      sceneSVG("jp-classroom",!!profile.sceneNight,profile.sceneWeather||"sun")+
+      '<div class="sceneCap">'+esc(placeMeta("jp-classroom")[profile.lang])+' 🏫</div></div>'+
+    '<div class="tdGrid">'+
+    '<button class="tdCard match" id="tdMatch"><span class="tdIc" aria-hidden="true">🃏🐰</span>'+
+      '<span class="tdName">'+esc(D.match)+'</span><span class="tdSub">'+esc(D.matchSub)+'</span></button>'+
+    '<button class="tdCard count" id="tdCount"><span class="tdIc" aria-hidden="true">🐠🔢</span>'+
+      '<span class="tdName">'+esc(D.count)+'</span><span class="tdSub">'+esc(D.countSub)+'</span></button>'+
+    '<button class="tdCard color" id="tdColor"><span class="tdIc" aria-hidden="true">🎨🌈</span>'+
+      '<span class="tdName">'+esc(D.color)+'</span><span class="tdSub">'+esc(D.colorSub)+'</span></button>'+
+    '</div>'+stickerStripHTML()+
+    '<button class="btn violet tdBigBtn" id="tdPlaces">'+esc(D.places)+'</button>'+
+    coinPanelHTML()+'</div>';
+  wireTop();
+  document.getElementById("prizeRoomBtn").onclick=function(){sndCoin();showPrizes();};
+  document.getElementById("shopBtn").onclick=function(){sndCoin();showShop();};
+  document.getElementById("tdHomeBtn").onclick=function(){sndClick();showHome();};
+  document.getElementById("tdMatch").onclick=function(){sndJump();showToddlerMatch();};
+  document.getElementById("tdCount").onclick=function(){sndJump();showToddlerCount("fish");};
+  document.getElementById("tdColor").onclick=function(){sndJump();showToddlerColor(0);};
+  document.getElementById("tdPlaces").onclick=function(){sndJump();showPlaces("jp-classroom");};
+  speak(D.sub,"usagi");
+}
+function showToddlerMatch(){
+  currentScreen={name:"toddlerMatch"};
+  clearTimers();applyLang();
+  var D=td();
+  var pics=["🐰","🍎","🐠","⭐","🚗","🌸"];
+  var deck=shuffle(pics.concat(pics).map(function(p,i){return {pic:p,key:i};}));
+  var open=[],matched=0,lock=false,tapN=0;
+  app.innerHTML='<div class="wrap">'+topBar('<button class="chip" id="tdBackBtn">'+esc(D.back)+'</button>')+
+    '<h1 class="title" style="font-size:clamp(1.7rem,6vw,2.6rem)">'+esc(D.match)+'</h1>'+
+    hostBarHTML(charMeta("usagi"),D.matchHow,"tdMatchHost")+
+    '<div class="tdScene" style="max-width:760px">'+heroBadgeHTML("jp-classroom")+
+      sceneSVG("jp-classroom",false,"sun")+
+      '<div class="sceneCap">'+esc(placeMeta("jp-classroom")[profile.lang])+' 🏫</div></div>'+
+    '<div class="matchGrid" id="matchGrid">'+deck.map(function(c,i){
+      return '<button class="matchCard" data-i="'+i+'" aria-label="?">❓</button>';
+    }).join("")+'</div>'+
+    '<div class="feedback" id="matchMsg" style="color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.55)"></div>'+
+    stickerStripHTML()+'</div>';
+  wireTop();
+  document.getElementById("tdBackBtn").onclick=function(){sndClick();showToddler();};
+  var msg=document.getElementById("matchMsg");
+  function praise(){var line=D.praise[tapN%D.praise.length];tapN++;return line;}
+  app.querySelectorAll(".matchCard").forEach(function(btn){
+    btn.onclick=function(){
+      if(lock||btn.classList.contains("open")||btn.classList.contains("done"))return;
+      var card=deck[parseInt(btn.getAttribute("data-i"),10)];
+      btn.textContent=card.pic;btn.classList.add("open");btn.setAttribute("aria-label",card.pic);
+      sndFlip();burstAt(btn);
+      var tapLine=D.matchTap[tapN%D.matchTap.length];tapN++;
+      msg.textContent=tapLine;speak(tapLine,"usagi");
+      open.push({btn:btn,card:card});
+      if(open.length<2)return;
+      var a=open[0],b=open[1];open=[];
+      if(a.card.pic===b.card.pic){
+        a.btn.classList.remove("open");b.btn.classList.remove("open");
+        a.btn.classList.add("done");b.btn.classList.add("done");
+        matched++;sndMatch();confetti();
+        msg.textContent=D.matchYes+" "+praise();speak(D.matchYes,"usagi");
+        if(matched>=pics.length)
+          later(function(){toddlerWin("match","🃏",showToddlerMatch);},900);
+      }else{
+        lock=true;
+        a.btn.classList.add("wiggle");b.btn.classList.add("wiggle");
+        msg.textContent=D.matchNo;speak(D.matchNo,"usagi");
+        later(function(){
+          [a,b].forEach(function(o){
+            o.btn.textContent="❓";o.btn.classList.remove("open","wiggle");
+            o.btn.setAttribute("aria-label","?");
+          });
+          lock=false;
+        },950);
+      }
+    };
+  });
+  speak(D.matchHow,"usagi");
+}
+function showToddlerCount(set){
+  currentScreen={name:"toddlerCount",set:set};
+  clearTimers();applyLang();
+  var D=td(),isFish=set!=="lamp";
+  var icons=isFish?["🐠","🐟","🐡","🐠","🐟","🐡","🐠","🐟","🐡","🐠"]
+                  :["🏮","🏮","🍎","🏮","🏮","🍎","🏮","🏮","🍎","🏮"];
+  var scene=isFish?"ocean-reef":"jp-shotengai";
+  var counted=0;
+  app.innerHTML='<div class="wrap">'+topBar('<button class="chip" id="tdBackBtn">'+esc(D.back)+'</button>')+
+    '<h1 class="title" style="font-size:clamp(1.7rem,6vw,2.6rem)">'+esc(D.count)+'</h1>'+
+    hostBarHTML(charMeta("usagi"),isFish?D.countHowFish:D.countHowLamp,"tdCountHost")+
+    '<div class="placeToggles">'+
+    '<button class="chip'+(isFish?" sel":"")+'" id="setFish" style="min-height:64px;font-size:1.1rem">'+esc(D.fishSet)+'</button>'+
+    '<button class="chip'+(!isFish?" sel":"")+'" id="setLamp" style="min-height:64px;font-size:1.1rem">'+esc(D.lampSet)+'</button>'+
+    '</div>'+
+    '<div class="bigCountNum" id="bigNum" aria-live="polite">0</div>'+
+    '<div class="countStage"><div class="countBg">'+sceneSVG(scene,false,"sun")+'</div>'+
+    '<div class="countItems" id="countItems">'+icons.map(function(ic,i){
+      return '<button class="countItem" data-i="'+i+'" aria-label="'+ic+'">'+ic+
+        '<span class="cNum"></span></button>';
+    }).join("")+'</div></div>'+
+    '<div class="feedback" id="countMsg" style="color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.55)"></div>'+
+    stickerStripHTML()+'</div>';
+  wireTop();
+  document.getElementById("tdBackBtn").onclick=function(){sndClick();showToddler();};
+  document.getElementById("setFish").onclick=function(){sndClick();showToddlerCount("fish");};
+  document.getElementById("setLamp").onclick=function(){sndClick();showToddlerCount("lamp");};
+  var big=document.getElementById("bigNum"),msg=document.getElementById("countMsg");
+  app.querySelectorAll(".countItem").forEach(function(btn){
+    btn.onclick=function(){
+      if(btn.classList.contains("counted")){
+        var again=D.praise[counted%D.praise.length];
+        msg.textContent=again;speak(again,"usagi");sndPop();burstAt(btn);return;
+      }
+      counted++;
+      btn.classList.add("counted");
+      btn.querySelector(".cNum").textContent=counted;
+      big.textContent=counted;
+      big.classList.remove("pop");void big.offsetWidth;big.classList.add("pop");
+      if(isFish)sndSplash();else sndChime();
+      burstAt(btn);
+      var word=D.nums[counted-1];
+      msg.textContent=counted+" — "+word+"! "+D.praise[(counted-1)%D.praise.length];
+      speak(word+"!","usagi");
+      if(counted>=10){
+        confetti();
+        later(function(){
+          speak(D.countDone,"usagi");
+          toddlerWin(isFish?"count-fish":"count-lamp",isFish?"🐠":"🏮",
+            function(){showToddlerCount(set);});
+        },1100);
+      }
+    };
+  });
+  speak(isFish?D.countHowFish:D.countHowLamp,"usagi");
+}
+/* coloring pages: tappable SVG regions */
+function colorPageSVG(page,fills){
+  function f(i){return fills[i]||"#ffffff";}
+  function r(i,shape){return shape.replace('fill="F"','fill="'+f(i)+'"')
+    .replace("<","<").replace('class="region"','class="region" data-region="'+i+'"');}
+  var s="";
+  if(page===0){ /* Usagi */
+    s='<ellipse class="region" data-region="0" cx="215" cy="120" rx="42" ry="105" fill="'+f(0)+'"/>'+
+     '<ellipse class="region" data-region="1" cx="385" cy="120" rx="42" ry="105" fill="'+f(1)+'"/>'+
+     '<ellipse class="region" data-region="2" cx="215" cy="128" rx="20" ry="72" fill="'+f(2)+'"/>'+
+     '<ellipse class="region" data-region="3" cx="385" cy="128" rx="20" ry="72" fill="'+f(3)+'"/>'+
+     '<circle class="region" data-region="4" cx="300" cy="300" r="118" fill="'+f(4)+'"/>'+
+     '<circle class="region" data-region="5" cx="252" cy="330" r="26" fill="'+f(5)+'"/>'+
+     '<circle class="region" data-region="6" cx="348" cy="330" r="26" fill="'+f(6)+'"/>'+
+     '<path class="region" data-region="7" d="M282 352 Q300 338 318 352 Q300 376 282 352 Z" fill="'+f(7)+'"/>'+
+     '<circle cx="258" cy="286" r="11" fill="#17324f"/><circle cx="342" cy="286" r="11" fill="#17324f"/>'+
+     '<path d="M268 372 Q300 396 332 372" fill="none" stroke="#17324f" stroke-width="6" stroke-linecap="round"/>';
+  }else if(page===1){ /* pyramids */
+    s='<rect class="region" data-region="0" x="20" y="20" width="560" height="250" fill="'+f(0)+'"/>'+
+     '<circle class="region" data-region="1" cx="492" cy="92" r="46" fill="'+f(1)+'"/>'+
+     '<path class="region" data-region="2" d="M70 360 L250 130 L430 360 Z" fill="'+f(2)+'"/>'+
+     '<path class="region" data-region="3" d="M250 130 L430 360 L250 360 Z" fill="'+f(3)+'"/>'+
+     '<path class="region" data-region="4" d="M330 360 L460 210 L580 360 Z" fill="'+f(4)+'"/>'+
+     '<rect class="region" data-region="5" x="20" y="360" width="560" height="70" fill="'+f(5)+'"/>'+
+     '<path class="region" data-region="6" d="M96 360 Q84 300 60 286 M96 360 Q104 296 136 282 M96 360 Q96 292 96 276" fill="'+f(6)+'" stroke-width="13"/>'+
+     '<rect class="region" data-region="7" x="88" y="352" width="17" height="58" fill="'+f(7)+'"/>';
+  }else if(page===2){ /* Fuji */
+    s='<rect class="region" data-region="0" x="20" y="20" width="560" height="270" fill="'+f(0)+'"/>'+
+     '<circle class="region" data-region="1" cx="104" cy="92" r="44" fill="'+f(1)+'"/>'+
+     '<path class="region" data-region="2" d="M60 380 L300 120 L540 380 Z" fill="'+f(2)+'"/>'+
+     '<path class="region" data-region="3" d="M228 202 L300 120 L372 202 L332 182 L300 210 L266 182 Z" fill="'+f(3)+'"/>'+
+     '<rect class="region" data-region="4" x="20" y="380" width="560" height="52" fill="'+f(4)+'"/>'+
+     '<circle class="region" data-region="5" cx="116" cy="352" r="40" fill="'+f(5)+'"/>'+
+     '<circle class="region" data-region="6" cx="492" cy="352" r="40" fill="'+f(6)+'"/>'+
+     '<path class="region" data-region="7" d="M268 380 Q300 300 332 380 Z" fill="'+f(7)+'"/>';
+  }else if(page===3){ /* Japanese school */
+    s='<rect class="region" data-region="0" x="20" y="20" width="560" height="240" fill="'+f(0)+'"/>'+
+     '<path class="region" data-region="1" d="M90 190 L300 84 L510 190 Z" fill="'+f(1)+'"/>'+
+     '<rect class="region" data-region="2" x="120" y="190" width="360" height="190" fill="'+f(2)+'"/>'+
+     '<rect class="region" data-region="3" x="152" y="222" width="76" height="76" fill="'+f(3)+'"/>'+
+     '<rect class="region" data-region="4" x="372" y="222" width="76" height="76" fill="'+f(4)+'"/>'+
+     '<rect class="region" data-region="5" x="264" y="282" width="72" height="98" fill="'+f(5)+'"/>'+
+     '<circle class="region" data-region="6" cx="300" cy="150" r="30" fill="'+f(6)+'"/>'+
+     '<rect class="region" data-region="7" x="20" y="380" width="560" height="52" fill="'+f(7)+'"/>'+
+     '<circle cx="300" cy="150" r="7" fill="#17324f"/>';
+  }else{ /* ocean fish */
+    s='<rect class="region" data-region="0" x="20" y="20" width="560" height="412" fill="'+f(0)+'"/>'+
+     '<path class="region" data-region="1" d="M110 226 Q240 110 400 226 Q240 342 110 226 Z" fill="'+f(1)+'"/>'+
+     '<path class="region" data-region="2" d="M396 226 L520 138 L520 314 Z" fill="'+f(2)+'"/>'+
+     '<path class="region" data-region="3" d="M220 168 Q280 96 340 160 Q280 196 220 168 Z" fill="'+f(3)+'"/>'+
+     '<path class="region" data-region="4" d="M236 292 Q300 362 352 292 Q292 258 236 292 Z" fill="'+f(4)+'"/>'+
+     '<circle class="region" data-region="5" cx="176" cy="206" r="24" fill="'+f(5)+'"/>'+
+     '<path class="region" data-region="6" d="M60 432 Q80 340 56 300 M110 432 Q128 356 104 318" fill="'+f(6)+'" stroke-width="17"/>'+
+     '<path class="region" data-region="7" d="M470 432 Q492 352 466 312 M522 432 Q540 364 518 330" fill="'+f(7)+'" stroke-width="17"/>'+
+     '<circle cx="176" cy="206" r="9" fill="#17324f"/>';
+  }
+  return '<svg id="colorSvg" viewBox="0 0 600 452" role="img" aria-label="'+
+    esc(td().pages[page])+'">'+s+'</svg>';
+}
+function showToddlerColor(page){
+  currentScreen={name:"toddlerColor",page:page};
+  clearTimers();applyLang();
+  var D=td();
+  var palette=["#ff6b6b","#ff922b","#ffd93c","#2fbf71","#38b6e8","#7c5cd6",
+               "#ff8fab","#8a5a2b","#ffffff","#17324f"];
+  var fills={},history=[],color=palette[0],finished=false,tapN=0;
+  app.innerHTML='<div class="wrap">'+topBar('<button class="chip" id="tdBackBtn">'+esc(D.back)+'</button>')+
+    '<h1 class="title" style="font-size:clamp(1.7rem,6vw,2.6rem)">'+esc(D.color)+'</h1>'+
+    hostBarHTML(charMeta("usagi"),D.colorHow,"tdColorHost")+
+    '<div class="colorPages">'+D.pages.map(function(name,i){
+      var ic=name.split(" ").pop();
+      return '<button class="colorPageBtn'+(i===page?" sel":"")+'" data-page="'+i+'">'+
+        '<span class="cpIc" aria-hidden="true">'+ic+'</span>'+esc(name)+'</button>';
+    }).join("")+'</div>'+
+    '<div class="colorCanvas" id="colorCanvas">'+colorPageSVG(page,fills)+'</div>'+
+    '<div class="palette" id="palette">'+palette.map(function(c,i){
+      return '<button class="palBtn'+(i===0?" sel":"")+'" data-color="'+c+
+        '" style="background:'+c+'" aria-label="'+c+'"></button>';
+    }).join("")+'</div>'+
+    '<div class="feedback" id="colorMsg" style="color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.55)"></div>'+
+    '<div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">'+
+    '<button class="btn ghost tdBigBtn" id="colorUndo">'+esc(D.undo)+'</button>'+
+    '<button class="btn ghost tdBigBtn" id="colorClear">'+esc(D.clear)+'</button>'+
+    '<button class="btn teal tdBigBtn" id="colorSave">'+esc(D.savePic)+'</button>'+
+    '<button class="btn tdBigBtn" id="colorFinish">'+esc(D.finish)+'</button></div>'+
+    stickerStripHTML()+'</div>';
+  wireTop();
+  var msg=document.getElementById("colorMsg");
+  function redraw(){document.getElementById("colorCanvas").innerHTML=colorPageSVG(page,fills);wireRegions();}
+  function wireRegions(){
+    app.querySelectorAll("#colorSvg .region").forEach(function(el){
+      el.addEventListener("click",function(){
+        var i=el.getAttribute("data-region");
+        history.push({i:i,prev:fills[i]});
+        fills[i]=color;finished=false;
+        el.setAttribute("fill",color);
+        sndPop();burstAt(el);
+        var line=D.praise[tapN%D.praise.length];tapN++;
+        msg.textContent=line;speak(line,"usagi");
+      });
+    });
+  }
+  wireRegions();
+  document.getElementById("tdBackBtn").onclick=function(){sndClick();showToddler();};
+  app.querySelectorAll("[data-page]").forEach(function(b){
+    b.onclick=function(){sndClick();showToddlerColor(parseInt(b.getAttribute("data-page"),10));};
+  });
+  app.querySelectorAll(".palBtn").forEach(function(b){
+    b.onclick=function(){
+      color=b.getAttribute("data-color");sndClick();
+      app.querySelectorAll(".palBtn").forEach(function(x){
+        x.classList.toggle("sel",x===b);});
+      var line=D.praise[tapN%D.praise.length];tapN++;
+      msg.textContent=line;
+    };
+  });
+  document.getElementById("colorUndo").onclick=function(){
+    var last=history.pop();if(!last)return;
+    if(last.prev===undefined)delete fills[last.i];else fills[last.i]=last.prev;
+    sndClick();redraw();
+  };
+  document.getElementById("colorClear").onclick=function(){
+    fills={};history=[];finished=false;sndClick();redraw();
+  };
+  document.getElementById("colorSave").onclick=function(){
+    var svg=document.getElementById("colorSvg");
+    var xml=new XMLSerializer().serializeToString(svg);
+    var blob=new Blob([xml],{type:"image/svg+xml;charset=utf-8"});
+    var url=URL.createObjectURL(blob),img=new Image();
+    img.onload=function(){
+      var cv=document.createElement("canvas");cv.width=1200;cv.height=904;
+      var cx=cv.getContext("2d");
+      cx.fillStyle="#ffffff";cx.fillRect(0,0,cv.width,cv.height);
+      cx.drawImage(img,0,0,cv.width,cv.height);
+      URL.revokeObjectURL(url);
+      var a=document.createElement("a");
+      a.href=cv.toDataURL("image/png");
+      a.download="rahim-yazan-coloring.png";
+      document.body.appendChild(a);a.click();a.remove();
+      msg.textContent=D.savedPic;speak(D.savedPic,"usagi");sndGood();confetti();
+    };
+    img.onerror=function(){URL.revokeObjectURL(url);};
+    img.src=url;
+  };
+  document.getElementById("colorFinish").onclick=function(){
+    if(finished)return;finished=true;
+    toddlerWin("color","🎨",function(){showToddlerColor(page);});
+  };
+  speak(D.colorHow,"usagi");
+}
+/* ----- places gallery: school / streets / ocean / Egypt ----- */
+function placesGridHTML(selectedId){
+  var P=pl(),h="";
+  ["school","street","ocean","egypt"].forEach(function(g){
+    h+='<div class="sectionTitle">'+esc(P.groups[g])+'</div><div class="placeGrid">'+
+      PLACES.filter(function(p){return p.group===g;}).map(function(p){
+        return '<button class="placeCard'+(p.id===selectedId?" sel":"")+'" data-place="'+p.id+'">'+
+          '<span class="plCheck">✓</span>'+
+          sceneSVG(p.id,!!profile.sceneNight,profile.sceneWeather||"sun")+
+          '<div class="plName">'+p.icon+" "+esc(p[profile.lang])+'</div></button>';
+      }).join("")+'</div>';
+  });
+  return h;
+}
+function showPlaces(selectedId){
+  currentScreen={name:"places",place:selectedId||"jp-classroom"};
+  clearTimers();applyLang();
+  var P=pl(),D=td(),L=t(),sel=placeMeta(selectedId||"jp-classroom");
+  setBG(chosenEnvSrc()||JAPAN);
+  app.innerHTML='<div class="wrap">'+topBar('<button class="chip" id="plHomeBtn">'+L.home+'</button>')+
+    '<h1 class="title" style="font-size:clamp(1.7rem,6vw,2.6rem)">'+esc(P.title)+'</h1>'+
+    '<p class="subtitle">'+esc(P.sub)+'</p>'+
+    hostBarHTML(charMeta("usagi"),P.sub,"plHost")+
+    '<div class="tdScene" id="placePreview">'+heroBadgeHTML(sel.id)+
+      sceneSVG(sel.id,!!profile.sceneNight,profile.sceneWeather||"sun")+
+      '<div class="sceneCap">'+sel.icon+" "+esc(sel[profile.lang])+'</div></div>'+
+    '<div class="placeToggles">'+
+    '<button class="chip'+(!profile.sceneNight?" sel":"")+'" data-daynight="day">'+esc(P.day)+'</button>'+
+    '<button class="chip'+(profile.sceneNight?" sel":"")+'" data-daynight="night">'+esc(P.night)+'</button>'+
+    '<button class="chip'+((profile.sceneWeather||"sun")==="sun"?" sel":"")+'" data-weather="sun">'+esc(P.sun)+'</button>'+
+    '<button class="chip'+(profile.sceneWeather==="rain"?" sel":"")+'" data-weather="rain">'+esc(P.rain)+'</button>'+
+    '<button class="chip'+(profile.sceneWeather==="snow"?" sel":"")+'" data-weather="snow">'+esc(P.snow)+'</button>'+
+    '</div>'+
+    '<div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">'+
+    '<button class="btn tdBigBtn" id="plApply">'+esc(P.apply)+'</button>'+
+    '<button class="btn teal tdBigBtn" id="plJump">'+esc(P.playJump)+'</button>'+
+    '<button class="btn violet tdBigBtn" id="plToddler">'+esc(D.title)+'</button></div>'+
+    '<div class="feedback" id="plMsg" style="color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.55)"></div>'+
+    placesGridHTML(sel.id)+
+    '<button class="btn ghost tdBigBtn" id="plEnvs">'+esc(L.chooseEnv)+'</button></div>';
+  wireTop();
+  document.getElementById("plHomeBtn").onclick=function(){sndClick();showHome();};
+  document.getElementById("plEnvs").onclick=function(){sndClick();showEnvs();};
+  document.getElementById("plToddler").onclick=function(){sndJump();showToddler();};
+  document.getElementById("plJump").onclick=function(){sndJump();showJumpWorld(sel.jump);};
+  document.getElementById("plApply").onclick=function(){
+    profile.sceneEnv=sel.id;save();applySceneBG();sndGood();confetti();
+    document.getElementById("plMsg").textContent=P.applied;
+    speak(P.applied,"usagi");
+  };
+  app.querySelectorAll("[data-place]").forEach(function(b){
+    b.onclick=function(){sndClick();showPlaces(b.getAttribute("data-place"));};
+  });
+  app.querySelectorAll("[data-daynight]").forEach(function(b){
+    b.onclick=function(){
+      profile.sceneNight=b.getAttribute("data-daynight")==="night";
+      save();applySceneBG();sndChime();showPlaces(sel.id);
+    };
+  });
+  app.querySelectorAll("[data-weather]").forEach(function(b){
+    b.onclick=function(){
+      profile.sceneWeather=b.getAttribute("data-weather");
+      save();applySceneBG();
+      if(profile.sceneWeather==="rain")sndSplash();
+      else if(profile.sceneWeather==="snow")sndChime();
+      else sndPop();
+      showPlaces(sel.id);
+    };
+  });
+  speak(sel[profile.lang],"usagi");
+}
 
 /* ---------- init: restore a saved player, or create the first one ---------- */
 applyLang();
