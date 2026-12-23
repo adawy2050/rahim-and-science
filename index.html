@@ -1721,6 +1721,41 @@ body.reduced .trainBody.bobbing{animation:none!important}
 @media(prefers-reduced-motion:reduce){.r15Animal.eating,.wxUsagi.happy{animation:none!important}.r15Heart,.r15Breath{transition:none!important}}
 body.reduced .r15Animal.eating,body.reduced .wxUsagi.happy{animation:none!important}
 
+/* ===== round 16: organized home sections + «new tonight» card ===== */
+.homeSec{width:100%;display:flex;flex-direction:column;gap:12px;padding:14px;border-radius:30px;
+  background:rgba(255,255,255,.16);border:3px solid rgba(255,255,255,.45);
+  box-shadow:0 10px 28px rgba(6,28,52,.22);backdrop-filter:blur(3px)}
+.homeSecHead{display:flex;align-items:center;gap:10px;color:#fff;font-weight:900;
+  font-size:clamp(1.45rem,5.4vw,2rem);line-height:1.2;text-shadow:0 2px 10px rgba(0,0,0,.55);margin:2px 4px 0}
+.homeSecHead .hsIc{font-size:1.9rem;line-height:1;filter:drop-shadow(0 3px 6px rgba(0,0,0,.35))}
+.homeSec .chip,.homeSec .btn{min-height:52px}
+.topBar .chip{min-height:48px}
+.topBar .iconBtn{width:50px;height:50px}
+.newRow{width:100%;display:flex;justify-content:flex-end}
+.newBtn{min-height:52px;border-radius:999px;padding:10px 22px;font-weight:900;font-size:1.1rem;
+  color:#5b3400;background:linear-gradient(180deg,#ffe066,#ffb03a);border:4px solid #fff;
+  box-shadow:0 6px 0 #c25e00,var(--shadow);cursor:pointer}
+.newBtn:active{transform:translateY(4px);box-shadow:0 2px 0 #c25e00}
+.newCard{width:100%;border-radius:30px;padding:18px;color:#17324f;
+  background:linear-gradient(160deg,#fff8e1,#ffe3f1 60%,#d3f9d8);
+  border:5px solid #fff;box-shadow:var(--shadow)}
+.newCard[hidden]{display:none}
+.newCardTop{display:flex;gap:14px;align-items:center}
+.newCardTop img{width:96px;height:96px;object-fit:contain;flex:none;filter:drop-shadow(0 8px 14px rgba(0,0,0,.28))}
+.newTitle{font-size:clamp(1.7rem,6.4vw,2.5rem);font-weight:900;line-height:1.15;color:#c2255c}
+.newSub{font-weight:800;font-size:clamp(1rem,4vw,1.2rem);line-height:1.45}
+.newList{list-style:none;margin:14px 0 6px;padding:0;display:grid;gap:10px}
+.newList li{display:flex;gap:12px;align-items:flex-start;background:rgba(255,255,255,.82);
+  border-radius:20px;padding:12px 14px;font-weight:800;line-height:1.5;font-size:1.05rem}
+.newList .nlIc{font-size:1.9rem;line-height:1.1;flex:none}
+.newClose{width:100%;min-height:64px;margin-top:12px;border-radius:999px;border:4px solid #fff;
+  background:linear-gradient(180deg,#17c3b2,#0a9384);color:#fff;font-weight:900;font-size:1.25rem;
+  box-shadow:0 6px 0 #06685d,var(--shadow);cursor:pointer}
+.newClose:active{transform:translateY(4px);box-shadow:0 2px 0 #06685d}
+@media(max-width:480px){.homeSec{padding:10px;border-radius:24px}.newCardTop img{width:72px;height:72px}}
+@media(prefers-reduced-motion:reduce){.newBtn,.newClose{transition:none!important}}
+body.reduced .newBtn,body.reduced .newClose{transition:none!important}
+
 </style>
 </head>
 <body>
@@ -5811,7 +5846,7 @@ function blankProfile(lang){
     player:{name:"",age:7,character:"rahim"},player2:{name:"",age:7,character:"yazan"},
     customDraw:"",customDraw2:"",customPhoto:"",photoStyle:"cartoon",photoShirt:"#0ea5a4",voice:true,env:"auto",weak:{},bestStreak:0,arcade:blankArcade(),
     jumpWorlds:{water:{best:0,plays:0,wins:0},ice:{best:0,plays:0,wins:0},night:{best:0,plays:0,wins:0},school:{best:0,plays:0,wins:0},street:{best:0,plays:0,wins:0},ocean:{best:0,plays:0,wins:0}},
-    customLevels:[],toddler:{stickers:[],plays:{}},toddlerSettings:{voice:true,music:true,reminder:0,hidden:{}},sceneEnv:"",sceneNight:false,sceneWeather:"sun",
+    customLevels:[],newTonightSeen:false,toddler:{stickers:[],plays:{}},toddlerSettings:{voice:true,music:true,reminder:0,hidden:{}},sceneEnv:"",sceneNight:false,sceneWeather:"sun",
     stats:{correct:0,wrong:0,ops:{add:0,sub:0,mul:0,div:0},coinsSpent:"0",lastPlayed:""}};
 }
 function normalizeProfile(raw){
@@ -5885,6 +5920,7 @@ function normalizeProfile(raw){
     if(ts.hidden&&typeof ts.hidden==="object")
       for(var hk in ts.hidden)if(ts.hidden[hk])p.toddlerSettings.hidden[hk]=true;
   }
+  p.newTonightSeen=!!raw.newTonightSeen;
   p.sceneEnv=typeof raw.sceneEnv==="string"?raw.sceneEnv:"";
   p.sceneNight=!!raw.sceneNight;
   p.sceneWeather=["sun","rain","snow"].indexOf(raw.sceneWeather)>=0?raw.sceneWeather:"sun";
@@ -7534,15 +7570,12 @@ function showHome(){
       '</span>'+
       '<span class="jumpGround" aria-hidden="true"></span>'+
     '</button>'+
-    toddlerHeroHTML()+
-    dailyHeroHTML()+
-    arcadeHeroHTML()+
-    rocketHeroHTML()+
-    bossHeroHTML()+
-    placesHeroHTML()+
-    r10HeroHTML()+
-    r15HeroHTML()+
-    installButtonHTML(true)+
+    r16NewHTML()+
+    r16Section("toddler",toddlerHeroHTML())+
+    r16Section("real",placesHeroHTML()+r10HeroHTML()+r15HeroHTML())+
+    r16Section("mini",arcadeHeroHTML()+rocketHeroHTML()+bossHeroHTML())+
+    r16Section("daily",dailyHeroHTML()+coinPanelHTML())+
+    '<section class="homeSec" data-home-sec="heroes">'+r16SecHead("heroes")+
     '<div class="homeHero">'+
       '<div class="homeTrio">'+
         '<img class="tFace wave" data-persona="rahim" role="button" tabindex="0" src="'+RAHIM+'" alt="Rahim">'+
@@ -7568,7 +7601,6 @@ function showHome(){
       '</div>'+
       '<button class="btn bigContinue" id="continueBtn">'+(finished?L.map+" 🗺️":esc(L.continueBig(nextIdx+1)))+'</button>'+
     '</div>'+
-    coinPanelHTML()+
     hostBarHTML(hostForStage(nextIdx),L.hostHome(p.name),"homeHost")+
     '<div class="modeGrid">'+
       '<button class="bigCard" id="mSolo" style="background:linear-gradient(160deg,#0ea5a4,#12809e)"><span class="ic">🗺️</span><span class="n1">'+L.map+'</span><small>'+L.soloD+'</small></button>'+
@@ -7589,9 +7621,10 @@ function showHome(){
     '<button class="btn ghost" id="parentsBtn" style="min-height:56px">👨‍👩‍👧 '+esc(r12().parentsBtn)+'</button>'+
     '<button class="btn ghost" id="moveBtn" style="min-height:56px">'+esc(r13().title)+'</button>'+
     '</div>'+voicePanelHTML()+
+    installButtonHTML(true)+
     '<p class="footerNote">'+esc(L.envNow(envName))+' · '+L.savedNote+'</p>'+
     '<button class="btn ghost" id="resetBtn" style="font-size:.95rem;min-height:48px;padding:8px 20px">'+L.reset+'</button>'+
-    '</div>';
+    '</section></div>';
   wireTop();
   document.getElementById("continueBtn").onclick=function(){
     sndClick();if(finished)showMap();else startSolo(nextIdx);};
@@ -7613,6 +7646,7 @@ function showHome(){
   document.getElementById("mCooking").onclick=function(){sndJump();showCookingGame(null);};
   document.getElementById("mPost").onclick=function(){sndJump();showPostGame();};
   document.getElementById("mVet").onclick=function(){sndJump();showVetGame();};
+  r16WireNew();
   document.getElementById("photoBtn").onclick=function(){sndClick();showPhotoSetup("home");};
   document.getElementById("parentsBtn").onclick=function(){sndClick();showParentsPrivacy("home");};
   document.getElementById("moveBtn").onclick=function(){sndClick();askMoveProgress("home");};
@@ -7631,7 +7665,7 @@ function showHome(){
   var resetArm=false;
   document.getElementById("resetBtn").onclick=function(){
     if(!resetArm){resetArm=true;this.textContent=L.resetSure+" — "+L.yes+"؟";sndBad();return;}
-    profile.stars={};profile.friends=DEFAULT_FRIENDS.slice();profile.racesWon=0;profile.lastLevel=1;profile.weak={};profile.bestStreak=0;profile.coins="0";profile.coinsEarned="0";profile.levelsDone=0;profile.prizesSeen=[];profile.charLevels={};profile.arcade=blankArcade();profile.jumpWorlds={water:{best:0,plays:0,wins:0},ice:{best:0,plays:0,wins:0},night:{best:0,plays:0,wins:0},school:{best:0,plays:0,wins:0},street:{best:0,plays:0,wins:0},ocean:{best:0,plays:0,wins:0}};profile.customLevels=[];profile.toddler={stickers:[],plays:{}};profile.sceneEnv="";applySceneBG();profile.stats={correct:0,wrong:0,ops:{add:0,sub:0,mul:0,div:0},coinsSpent:"0",lastPlayed:""};save();showHome();
+    profile.stars={};profile.friends=DEFAULT_FRIENDS.slice();profile.racesWon=0;profile.lastLevel=1;profile.weak={};profile.bestStreak=0;profile.coins="0";profile.coinsEarned="0";profile.levelsDone=0;profile.prizesSeen=[];profile.charLevels={};profile.arcade=blankArcade();profile.jumpWorlds={water:{best:0,plays:0,wins:0},ice:{best:0,plays:0,wins:0},night:{best:0,plays:0,wins:0},school:{best:0,plays:0,wins:0},street:{best:0,plays:0,wins:0},ocean:{best:0,plays:0,wins:0}};profile.customLevels=[];profile.toddler={stickers:[],plays:{}};profile.sceneEnv="";profile.newTonightSeen=false;applySceneBG();profile.stats={correct:0,wrong:0,ops:{add:0,sub:0,mul:0,div:0},coinsSpent:"0",lastPlayed:""};save();showHome();
   };
 }
 
@@ -18712,6 +18746,80 @@ function showVetGame(){
     }
   }
   render();
+}
+
+
+/* ===== round 16 (final polish): organized home sections + the
+   «new tonight» celebration card. Dismissal is one additive per-profile
+   flag (newTonightSeen); progress, coins, stickers, prizes, profiles
+   and the photo character are untouched. ===== */
+var R16={
+ar:{secToddler:"ركن الصغار 🧸",secReal:"عوالم واقعية 🏫🏮🌊",secMini:"مدينة الألعاب 🎪",
+ secDaily:"تحدي اليوم والجوائز 🌞🏆",secHeroes:"الأبطال والشخصيات والمتجر 💛🛒",
+ newBtn:"جديد ✨",newTitle:"جديد الليلة! 🎉",
+ newSub:"أوساجي بيقولك: بص على الحاجات الحلوة اللي جت الليلة يا بطل! 🐰💛",
+ newItems:[
+  ["🧸","ركن الصغار: طابِق الصور، عُدّ معايا، لوّن وارسم، أشكال، موسيقى صغيرة، وأطعم الحيوانات!"],
+  ["🏫","عوالم جديدة تدخل جواها: مدرسة يابانية، شوارع يابانية، جوّه المحيط، مكتب البريد، والعيادة البيطرية!"],
+  ["🍱","ألعاب واقعية: غداء المدرسة، عبور الشارع، تذاكر القطر، الغوص في المحيط، السوق، الطبخ، سواق القطر، المكتبة، البريد، والدكتور البيطري!"],
+  ["📸","صورتك تبقى شخصية تلعب بيها… والصورة بتفضل على جهازك بس، ما بتسافرش لأي حتة!"]],
+ newClose:"يلا نلعب! 🎮"},
+en:{secToddler:"Toddler Corner 🧸",secReal:"Real-Life Worlds 🏫🏮🌊",secMini:"Arcade City 🎪",
+ secDaily:"Daily Challenge & Prizes 🌞🏆",secHeroes:"Heroes, Characters & Shop 💛🛒",
+ newBtn:"New ✨",newTitle:"New Tonight! 🎉",
+ newSub:"Usagi says: look at all the fun new things that arrived tonight, hero! 🐰💛",
+ newItems:[
+  ["🧸","Toddler Corner: match the pictures, count with me, color and draw, shapes, little musicians, and feed the animals!"],
+  ["🏫","New worlds to step inside: a Japanese school, Japanese streets, inside the ocean, the post office, and the vet clinic!"],
+  ["🍱","Real-life games: school lunch, crossing the street, train tickets, ocean diving, the market, cooking, train driver, the library, mail delivery, and the vet!"],
+  ["📸","Your photo can become your playable character… and the photo stays on your device only, it never travels anywhere!"]],
+ newClose:"Let's Play! 🎮"},
+ja:{secToddler:"ちいさいこの コーナー 🧸",secReal:"ほんものみたいな せかい 🏫🏮🌊",secMini:"ゲームの まち 🎪",
+ secDaily:"きょうの チャレンジと ごほうび 🌞🏆",secHeroes:"ヒーローと キャラクターと おみせ 💛🛒",
+ newBtn:"あたらしい ✨",newTitle:"こんやの あたらしいもの！ 🎉",
+ newSub:"うさぎが いうよ：こんや きた たのしいものを みてね、ヒーロー！ 🐰💛",
+ newItems:[
+  ["🧸","ちいさいこの コーナー：おなじ えあわせ、いっしょに かぞえる、ぬりえ、かたち、ちいさな おんがく、どうぶつに ごはん！"],
+  ["🏫","なかに はいれる あたらしい せかい：にほんの がっこう、にほんの まち、うみの なか、ゆうびんきょく、どうぶつびょういん！"],
+  ["🍱","ほんものみたいな ゲーム：きゅうしょく、おうだんほどう、でんしゃの きっぷ、うみの ダイビング、いちば、りょうり、でんしゃの うんてんしゅ、としょしつ、ゆうびん、どうぶつの せんせい！"],
+  ["📸","しゃしんが あそべる キャラクターに なるよ。しゃしんは この きかいの なかだけに あって、どこにも いかないよ！"]],
+ newClose:"あそぼう！ 🎮"}};
+function r16(){return R16[profile.lang]||R16.ar;}
+function r16SecHead(key){
+  var R=r16(),map={toddler:["🧸",R.secToddler],real:["🌄",R.secReal],
+    mini:["🎪",R.secMini],daily:["🌞",R.secDaily],heroes:["💛",R.secHeroes]};
+  var m=map[key]||map.mini;
+  return '<h2 class="homeSecHead"><span class="hsIc" aria-hidden="true">'+m[0]+'</span>'+esc(m[1])+'</h2>';
+}
+function r16Section(key,inner){
+  return '<section class="homeSec" data-home-sec="'+key+'">'+r16SecHead(key)+inner+'</section>';
+}
+function r16NewHTML(){
+  var R=r16(),seen=!!profile.newTonightSeen;
+  return '<div class="newRow"><button class="newBtn" id="newTonightBtn" aria-label="'+
+    esc(R.newTitle)+'">'+esc(R.newBtn)+'</button></div>'+
+   '<div class="newCard" id="newTonightCard"'+(seen?" hidden":"")+'>'+
+    '<div class="newCardTop"><img src="'+USAGI+'" alt="Usagi" loading="lazy" decoding="async">'+
+    '<div><div class="newTitle">'+esc(R.newTitle)+'</div>'+
+    '<div class="newSub">'+esc(R.newSub)+'</div></div></div>'+
+    '<ul class="newList">'+R.newItems.map(function(it){
+      return '<li><span class="nlIc" aria-hidden="true">'+it[0]+'</span><span>'+esc(it[1])+'</span></li>';
+    }).join("")+'</ul>'+
+    '<button class="newClose" id="newTonightClose">'+esc(R.newClose)+'</button></div>';
+}
+function r16WireNew(){
+  var card=document.getElementById("newTonightCard"),
+      btn=document.getElementById("newTonightBtn"),
+      close=document.getElementById("newTonightClose");
+  if(!card||!btn||!close)return;
+  btn.onclick=function(){
+    sndJump();card.hidden=false;
+    card.scrollIntoView({behavior:profile.reduced?"auto":"smooth",block:"center"});
+  };
+  close.onclick=function(){
+    profile.newTonightSeen=true;save();sndGood();card.hidden=true;
+    btn.scrollIntoView({behavior:profile.reduced?"auto":"smooth",block:"center"});
+  };
 }
 
 /* ---------- init: restore a saved player, or create the first one ---------- */
