@@ -1611,6 +1611,51 @@ body{overscroll-behavior-y:none}
 }
 body.reduced .bob,body.reduced .wave,body.reduced .wave2{animation:none!important}
 
+/* ===== round 14: little musicians, train driver, library helper ===== */
+.tdCard.music{background:linear-gradient(155deg,#db2777,#7c3aed)}
+.musicStage{width:100%;max-width:760px;border-radius:26px;overflow:hidden;box-shadow:var(--shadow);border:5px solid rgba(255,255,255,.85);background:linear-gradient(180deg,#312e81,#7c3aed 55%,#db2777);padding:16px;color:#fff}
+.xyloRow{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;justify-content:center;margin:14px 0 6px;direction:ltr}
+.xyloBar{flex:1 1 21%;min-width:64px;min-height:150px;border-radius:14px 14px 18px 18px;border:4px solid rgba(255,255,255,.85);color:#fff;font-weight:900;font-size:clamp(1.3rem,5vw,2rem);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:10px 2px;box-shadow:0 8px 0 rgba(0,0,0,.28);transition:transform .1s,filter .1s}
+.xyloBar small{font-size:.82rem;font-weight:800;line-height:1.15}
+.xyloBar.hit,.xyloBar.playing{transform:translateY(8px) scale(1.05);filter:brightness(1.45);outline:5px solid #fff}
+.instRow{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin:14px 0}
+.instBtn{min-width:150px;min-height:118px;flex:1;border-radius:24px;border:5px solid rgba(255,255,255,.85);background:rgba(255,255,255,.16);color:#fff;font-weight:900;font-size:1.2rem;padding:10px;box-shadow:var(--shadow)}
+.instBtn .instIc{display:block;font-size:3.4rem;line-height:1.15}
+.instBtn.hit{transform:scale(1.06);background:rgba(255,255,255,.38)}
+.pianoRow{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;direction:ltr;margin:8px 0}
+.pianoKey{flex:1 1 21%;min-width:64px;min-height:104px;border-radius:0 0 12px 12px;border:3px solid #94a3b8;background:linear-gradient(180deg,#fff,#e2e8f0);color:#17324f;font-weight:900;font-size:1.15rem;display:flex;align-items:flex-end;justify-content:center;padding-bottom:10px}
+.pianoKey.hit{background:linear-gradient(180deg,#fde68a,#f59e0b);transform:translateY(5px)}
+.copyDots{display:flex;gap:10px;justify-content:center;margin:10px 0;font-size:2rem;min-height:44px}
+.trainStage{width:100%;max-width:760px;border-radius:26px;overflow:hidden;box-shadow:var(--shadow);border:5px solid rgba(255,255,255,.85);background:linear-gradient(180deg,#7dd3fc,#e0f2fe 52%,#fef9c3);padding:14px}
+.trainView{position:relative;height:210px;border-radius:20px;overflow:hidden;background:linear-gradient(180deg,#38bdf8 0 55%,#86efac 55% 78%,#64748b 78%)}
+.trainScenery{position:absolute;bottom:52px;inset-inline-start:0;white-space:nowrap;font-size:3.2rem;letter-spacing:46px;direction:ltr;will-change:transform}
+.trainBody{position:absolute;bottom:26px;inset-inline-start:8%;font-size:4.6rem;line-height:1;filter:drop-shadow(0 8px 8px rgba(0,0,0,.3))}
+.trainBody.bobbing{animation:trainBob .32s ease-in-out infinite alternate}
+@keyframes trainBob{from{transform:translateY(0)}to{transform:translateY(-5px)}}
+.platformSign{position:absolute;top:10px;inset-inline-end:12px;background:#17324f;color:#fff;border:4px solid #fff;border-radius:16px;padding:8px 18px;font-weight:900;font-size:1.5rem}
+.stopZone{position:absolute;bottom:0;height:26px;background:repeating-linear-gradient(90deg,#2fbf71 0 22px,#facc15 22px 44px);border-top:4px solid #fff}
+.speedRow{display:flex;gap:8px;justify-content:center;align-items:center;margin:12px 0;font-weight:900;font-size:1.15rem;color:#17324f;flex-wrap:wrap}
+.speedPip{width:34px;height:22px;border-radius:8px;background:#cbd5e1;border:3px solid #fff}
+.speedPip.on{background:#ff922b}
+.trainBtns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.trainBtns .btn{min-height:72px;font-size:1.3rem;flex:1;min-width:150px}
+.routeRow{display:flex;gap:4px;align-items:center;justify-content:center;flex-wrap:wrap;margin:10px 0;font-weight:900;color:#17324f}
+.routeStop{background:#fff;border:3px solid #bae6fd;border-radius:999px;padding:6px 12px}
+.routeStop.done{background:#2fbf71;color:#fff}.routeStop.next{border-color:#ff922b;background:#fff7d6}
+.libStage{width:100%;max-width:760px;border-radius:26px;overflow:hidden;box-shadow:var(--shadow);border:5px solid rgba(255,255,255,.85);background:linear-gradient(180deg,#fef3c7,#fde68a 60%,#d9a05b);padding:16px}
+.bookRow{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:14px 0}
+.bookBtn{min-width:86px;min-height:118px;border-radius:8px 14px 14px 8px;border:4px solid rgba(255,255,255,.9);color:#fff;font-weight:900;font-size:1.5rem;padding:10px 6px;box-shadow:0 7px 0 rgba(0,0,0,.22)}
+.bookBtn .bkIc{display:block;font-size:2rem}
+.bookBtn.sel{outline:6px solid #17324f;transform:translateY(-8px) scale(1.06)}
+.bookBtn.done{opacity:.35;transform:scale(.92)}
+.shelfGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:12px 0}
+.libShelf{min-height:96px;border-radius:18px;border:5px solid #8a5a2b;background:linear-gradient(180deg,#fff7d6,#f5d0a9);color:#5b3a1a;font-weight:900;font-size:1.35rem;padding:10px;box-shadow:0 8px 0 #8a5a2b}
+.libShelf small{display:block;font-size:1.6rem}
+.libShelf.hit{filter:brightness(1.12);transform:scale(1.03)}
+@media(max-width:480px){.xyloBar{min-height:128px}.instBtn{min-width:128px;min-height:108px}.trainView{height:185px}.trainBody{font-size:3.8rem}}
+@media(prefers-reduced-motion:reduce){.trainBody.bobbing{animation:none!important}}
+body.reduced .trainBody.bobbing{animation:none!important}
+
 </style>
 </head>
 <body>
@@ -8463,6 +8508,7 @@ function blankArcade(){
     rocket:{best:0,plays:0,wins:0},lunch:{best:0,plays:0,wins:0},
     crossing:{best:0,plays:0,wins:0},dive:{best:0,plays:0,wins:0},
     market:{best:0,plays:0,wins:0},cooking:{best:0,plays:0,wins:0},bakery:{best:0,plays:0,wins:0},
+    train:{best:0,plays:0,wins:0},library:{best:0,plays:0,wins:0},
     boss:{plays:0,best:0,wins:{}},
     daily:{doneDate:"",streak:0,lastDate:"",bestStreak:0,totalDone:0,
       history:{},chestsClaimed:{},lastCorrect:0,lastScore:0},
@@ -8471,7 +8517,7 @@ function blankArcade(){
 function normalizeArcade(raw){
   var a=blankArcade();
   if(!raw||typeof raw!=="object")return a;
-  ["car","balloon","memory","balance","rocket","lunch","crossing","dive","market","cooking","bakery"].forEach(function(k){
+  ["car","balloon","memory","balance","rocket","lunch","crossing","dive","market","cooking","bakery","train","library"].forEach(function(k){
     if(raw[k]&&typeof raw[k]==="object"){
       a[k].best=raw[k].best||0;a[k].plays=raw[k].plays||0;a[k].wins=raw[k].wins||0;
     }
@@ -8509,7 +8555,7 @@ function normalizeArcade(raw){
 function arcadeStats(){
   if(!profile.arcade)profile.arcade=blankArcade();
   if(!profile.arcade.rocket)profile.arcade.rocket={best:0,plays:0,wins:0};
-  ["lunch","crossing","dive","market","cooking","bakery"].forEach(function(k){
+  ["lunch","crossing","dive","market","cooking","bakery","train","library"].forEach(function(k){
     if(!profile.arcade[k])profile.arcade[k]={best:0,plays:0,wins:0};});
   if(!profile.arcade.boss||typeof profile.arcade.boss!=="object")
     profile.arcade.boss={plays:0,best:0,wins:{}};
@@ -8647,7 +8693,9 @@ function arcBadges(){
     {icon:"🚦",on:!!(a.crossing&&a.crossing.wins>0)},
     {icon:"🤿",on:!!(a.dive&&a.dive.wins>0)},
     {icon:"🛒",on:!!(a.market&&a.market.wins>0)},
-    {icon:"👨‍🍳",on:!!(a.cooking&&a.cooking.wins>0)}
+    {icon:"👨‍🍳",on:!!(a.cooking&&a.cooking.wins>0)},
+    {icon:"🚃",on:!!(a.train&&a.train.wins>0)},
+    {icon:"📚",on:!!(a.library&&a.library.wins>0)}
   ];
 }
 function todayKey(d){
@@ -8695,6 +8743,8 @@ function showArcade(){
       card("market","🛒🏮",r10().market,r10().marketSub,"linear-gradient(160deg,#b45309,#e8590c)")+
       card("cooking","👨‍🍳🥞",r10().cooking,r10().cookingSub,"linear-gradient(160deg,#c2255c,#ffb03a)")+
       card("bakery","🥐🏮",r12().bakery,r12().bakerySub,"linear-gradient(160deg,#b45309,#ff8fab)")+
+      card("train","🚃🧢",r14().train,r14().trainSub,"linear-gradient(160deg,#0a9384,#38b6e8)")+
+      card("library","📚🏫",r14().library,r14().librarySub,"linear-gradient(160deg,#7c4a21,#db2777)")+
     '</div>'+
     '<div class="sectionTitle">'+A.badges+'</div>'+
     '<div class="badgeRow">'+badges.map(function(b,i){
@@ -8728,6 +8778,8 @@ function showArcade(){
       else if(id==="market")showMarketGame("jp");
       else if(id==="cooking")showCookingGame(null);
       else if(id==="bakery")showBakeryGame();
+      else if(id==="train")showTrainGame();
+      else if(id==="library")showLibraryGame();
     };
   });
 }
@@ -12773,6 +12825,8 @@ function sceneSVG(id,night,weather){
   else if(id==="jp-art")inner=scArtRoom(night);
   else if(id==="jp-bakery")inner=scBakeryStreet(night);
   else if(id==="ocean-mangrove")inner=scMangrove(night);
+  else if(id==="jp-traincab")inner=scTrainCab(night);
+  else if(id==="jp-stage")inner=scMusicStage(night);
   else inner=scClassroom(night,false);
   var indoor=id.indexOf("jp-")===0&&id!=="jp-shotengai"&&id!=="jp-station"&&
     id!=="jp-crossing"&&id!=="jp-konbini"&&id!=="jp-pool"&&id!=="jp-schoolyard"&&
@@ -12890,6 +12944,8 @@ function showToddler(){
       '<span class="tdName">'+esc(r10().bigsmall)+'</span><span class="tdSub">'+esc(r10().bigsmallSub)+'</span></button>'+
     '<button class="tdCard samediff" id="tdSameDiff"><span class="tdIc" aria-hidden="true">🍓🍓🍎</span>'+
       '<span class="tdName">'+esc(r10().samediff)+'</span><span class="tdSub">'+esc(r10().samediffSub)+'</span></button>'+
+    '<button class="tdCard music" id="tdMusic"><span class="tdIc" aria-hidden="true">🎵🥁🎹</span>'+
+      '<span class="tdName">'+esc(r14().music)+'</span><span class="tdSub">'+esc(r14().musicSub)+'</span></button>'+
     '</div>'+stickerStripHTML()+
     '<button class="btn violet tdBigBtn" id="tdPlaces">'+esc(D.places)+'</button>'+
     coinPanelHTML()+'</div>';
@@ -12907,6 +12963,7 @@ function showToddler(){
   document.getElementById("tdTrace").onclick=function(){sndJump();showToddlerTrace(1);};
   document.getElementById("tdBigSmall").onclick=function(){sndJump();showToddlerBigSmall();};
   document.getElementById("tdSameDiff").onclick=function(){sndJump();showToddlerSameDiff();};
+  document.getElementById("tdMusic").onclick=function(){sndJump();showLittleMusicians();};
   if(typeof r11ToddlerAugment==="function")r11ToddlerAugment();
   speak(D.sub,"usagi");
 }
@@ -13214,6 +13271,9 @@ function showPlaces(selectedId){
     (sel.id==="jp-bakery"?'<button class="btn tdBigBtn" id="plBakery">'+esc(r12().bakery)+'</button>':"")+
     (sel.id==="jp-art"?'<button class="btn tdBigBtn" id="plArt">'+esc(D.color)+'</button>':"")+
     (sel.id==="ocean-mangrove"?'<button class="btn tdBigBtn" id="plDive">'+esc(r9().dive)+'</button>':"")+
+    (sel.id==="jp-traincab"?'<button class="btn tdBigBtn" id="plTrain">'+esc(r14().train)+'</button>':"")+
+    (sel.id==="jp-library"?'<button class="btn tdBigBtn" id="plLibrary">'+esc(r14().library)+'</button>':"")+
+    ((sel.id==="jp-stage"||sel.id==="jp-music")?'<button class="btn tdBigBtn" id="plMusic">'+esc(r14().music)+'</button>':"")+
     '</div>'+
     '<div class="feedback" id="plMsg" style="color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.55)"></div>'+
     placesGridHTML(sel.id)+
@@ -13229,6 +13289,12 @@ function showPlaces(selectedId){
   if(plA)plA.onclick=function(){sndJump();showToddlerColor(0);};
   var plD=document.getElementById("plDive");
   if(plD)plD.onclick=function(){sndJump();showDiveGame();};
+  var plT=document.getElementById("plTrain");
+  if(plT)plT.onclick=function(){sndJump();showTrainGame();};
+  var plL=document.getElementById("plLibrary");
+  if(plL)plL.onclick=function(){sndJump();showLibraryGame();};
+  var plM=document.getElementById("plMusic");
+  if(plM)plM.onclick=function(){sndJump();showLittleMusicians();};
   document.getElementById("plApply").onclick=function(){
     profile.sceneEnv=sel.id;save();applySceneBG();sndGood();confetti();
     document.getElementById("plMsg").textContent=P.applied;
@@ -15318,7 +15384,8 @@ var TD_GAMES=[
  {id:"bigsmall",el:"tdBigSmall",name:function(){return r10().bigsmall;}},
  {id:"samediff",el:"tdSameDiff",name:function(){return r10().samediff;}},
  {id:"songs",el:"tdSongs",name:function(){return r11().songs;}},
- {id:"bedtime",el:"tdBedtime",name:function(){return r11().bedtime;}}];
+ {id:"bedtime",el:"tdBedtime",name:function(){return r11().bedtime;}},
+ {id:"music",el:"tdMusic",name:function(){return r14().music;}}];
 /* gentle session reminder: a friendly card, never a lockout */
 var tdSessionStart=0,tdBreakShownAt=0,tdBreakTimer=null;
 function tdSessionTouch(){
@@ -15425,7 +15492,7 @@ function outfitMeta(kind){
 function outfitForPlace(placeId){
   var p=placeMeta(placeId);
   if(placeId==="jp-lunch"||placeId==="jp-kitchen")return outfitMeta("chef");
-  if(placeId==="jp-station")return outfitMeta("station");
+  if(placeId==="jp-station"||placeId==="jp-traincab")return outfitMeta("station");
   if(placeId==="jp-konbini")return outfitMeta("konbini");
   if(placeId==="eg-market")return outfitMeta("market");
   if(p.group==="ocean")return outfitMeta("ocean");
@@ -17120,6 +17187,576 @@ document.addEventListener("visibilitychange",function(){
   if(document.visibilityState==="visible"&&typeof updateMusicForScreen==="function")
     updateMusicForScreen();
 });
+
+
+/* ===== round 14: little musicians (under-5) + train driver +
+   library helper + train cab / music stage places.
+   All save data additive (arcade.train / arcade.library, toddler
+   stickers); progress, coins, prizes, profiles untouched. ===== */
+var R14={
+ar:{music:"الموسيقيين الصغار 🎵",musicSub:"طبلة وإكسيليفون وبيانو وشخليلة — دوس واسمع والعب!",
+ musicHow:"دوس على أي آلة واسمع صوتها! مافيش خسارة، العب براحتك 🎶",
+ free:"لعب حر 🎈",copy:"قلّد الصوت 🐰",listen:"اسمع أوساجي الأول 👂",yourTurn:"دورك يا بطل! دوس نفس الألوان 🎵",
+ copyGood:"برافو! سمعت كويس ولعبت زي أوساجي بالظبط 🌟",copyTry:"قريب! اسمع تاني ودوس على مهلك 💛",
+ again:"اسمع تاني 🔊",drum:"طبلة",maracas:"شخليلة",piano:"بيانو",xylo:"إكسيليفون",
+ drumCheer:"عشرة! إنت طبّال شاطر أوي 🥁🎉",
+ colors:["أحمر","برتقالي","أصفر","أخضر","أزرق فاتح","أزرق","بنفسجي","وردي"],
+ nums:["واحد","اتنين","تلاتة","أربعة","خمسة","ستة","سبعة","تمانية","تسعة","عشرة"],
+ train:"سائق القطر 🚃",trainSub:"سوق القطر بين المحطات، فرمل في الوقت الصح، وعدّ الركاب!",
+ trainHow:"زوّد السرعة بـ⏩ وفرمل بـ🛑، واقف في المنطقة الخضرا والصفرا عند رصيف المحطة الصح!",
+ speedUp:"زوّد السرعة ⏩",brake:"فرمل 🛑",stopHere:"اقف هنا 🚉",backSlow:"ارجع على مهلك ↩️",
+ speed:"السرعة",nextStop:function(s){return "المحطة الجاية: "+s;},
+ platformQ:function(n){return "لازم نقف عند رصيف رقم "+n+" — دوس على اليافطة الصح!";},
+ platformGood:"صح! ده الرصيف بتاعنا 🎉",platformTry:"لأ، بص على الرقم تاني يا سائق 👀",
+ tooFast:"سريع أوي! فرمل الأول 🛑",notYet:"لسه بدري، كمّل شوية 🚃",overshoot:"عدّينا المحطة! ارجع على مهلك 🙈",
+ stopped:"وقفة مظبوطة يا سائق! 🎉",
+ passQ:function(on,off,onb){return "كان في القطر "+on+" راكب، نزل "+off+"، وركب "+onb+" جداد. بقى في القطر كام راكب؟";},
+ passGood:"حساب صح! الركاب مبسوطين 🧑‍🤝‍🧑🎉",passTry:"عدّ تاني على مهلك يا بطل 💛",
+ ticketQ:function(n){return "شيّك على التذاكر: مين معاه تذكرة رقم "+n+"؟";},
+ ticketGood:"تذكرة صح! أهلًا بيك في القطر 🎫🎉",ticketTry:"بص على الأرقام تاني 👀",
+ stations:["شارع المدرسة 🏫","شارع التسوق 🏮","الكونبيني 🏪","محطة المحيط 🌊","جبل فوجي 🗻"],
+ trainWin:"وصلنا جبل فوجي! إنت أحسن سائق قطر 🚃🗻🎉",
+ library:"مساعد المكتبة 📚",librarySub:"رجّع الكتب على الرف الصح حسب أرقامها!",
+ libraryHow:"دوس على كتاب، وبعدين دوس على الرف اللي رقمه جوه أرقام الرف 📖",
+ pickBook:"اختار كتاب الأول 📕",shelfGood:"الكتاب رجع مكانه! 📚🎉",
+ shelfTry:function(n){return "الكتاب رقم "+n+" مش مكانه هنا، بص على أرقام الرفوف 👀";},
+ booksLeft:function(n){return "فاضل "+n+" كتاب";},
+ libraryWin:"المكتبة بقت مرتبة وجميلة! شكرًا يا مساعدنا 📚🌟"},
+en:{music:"Little Musicians 🎵",musicSub:"Drum, xylophone, piano and maracas — tap, listen and play!",
+ musicHow:"Tap any instrument and hear its sound! No losing, just play 🎶",
+ free:"Free play 🎈",copy:"Copy the sound 🐰",listen:"Listen to Usagi first 👂",yourTurn:"Your turn! Tap the same colors 🎵",
+ copyGood:"Bravo! You listened and played just like Usagi 🌟",copyTry:"Close! Listen again and tap slowly 💛",
+ again:"Listen again 🔊",drum:"Drum",maracas:"Maracas",piano:"Piano",xylo:"Xylophone",
+ drumCheer:"Ten! You are a great drummer 🥁🎉",
+ colors:["red","orange","yellow","green","light blue","blue","purple","pink"],
+ nums:["one","two","three","four","five","six","seven","eight","nine","ten"],
+ train:"Train Driver 🚃",trainSub:"Drive the train between stations, brake in time, and count the passengers!",
+ trainHow:"Speed up with ⏩, brake with 🛑, and stop in the green-and-yellow zone at the right platform!",
+ speedUp:"Speed up ⏩",brake:"Brake 🛑",stopHere:"Stop here 🚉",backSlow:"Go back slowly ↩️",
+ speed:"Speed",nextStop:function(s){return "Next station: "+s;},
+ platformQ:function(n){return "We must stop at platform number "+n+" — tap the right sign!";},
+ platformGood:"Yes! That is our platform 🎉",platformTry:"Not that one, look at the number again, driver 👀",
+ tooFast:"Too fast! Brake first 🛑",notYet:"Not yet, keep going a little 🚃",overshoot:"We passed the station! Go back slowly 🙈",
+ stopped:"Perfect stop, driver! 🎉",
+ passQ:function(on,off,onb){return "The train had "+on+" passengers, "+off+" got off, and "+onb+" new ones got on. How many passengers now?";},
+ passGood:"Right counting! The passengers are happy 🧑‍🤝‍🧑🎉",passTry:"Count again slowly, hero 💛",
+ ticketQ:function(n){return "Check the tickets: who has ticket number "+n+"?";},
+ ticketGood:"Right ticket! Welcome aboard 🎫🎉",ticketTry:"Look at the numbers again 👀",
+ stations:["School Street 🏫","Shopping Street 🏮","Konbini 🏪","Ocean Station 🌊","Mount Fuji 🗻"],
+ trainWin:"We reached Mount Fuji! You are the best train driver 🚃🗻🎉",
+ library:"Library Helper 📚",librarySub:"Put the returned books back on the right shelf by their numbers!",
+ libraryHow:"Tap a book, then tap the shelf whose numbers include the book number 📖",
+ pickBook:"Pick a book first 📕",shelfGood:"The book is back home! 📚🎉",
+ shelfTry:function(n){return "Book number "+n+" does not live here, look at the shelf numbers 👀";},
+ booksLeft:function(n){return n+" books left";},
+ libraryWin:"The library is tidy and beautiful! Thank you, helper 📚🌟"},
+ja:{music:"ちいさな おんがくか 🎵",musicSub:"たいこ、もっきん、ピアノ、マラカス。おして きいて あそぼう！",
+ musicHow:"がっきを おすと おとが するよ！ まけは ないよ、じゆうに あそぼう 🎶",
+ free:"じゆうに あそぶ 🎈",copy:"おとを まねする 🐰",listen:"うさぎの おとを きいてね 👂",yourTurn:"きみの ばん！ おなじ いろを おしてね 🎵",
+ copyGood:"すごい！ うさぎと おなじに ひけたね 🌟",copyTry:"おしい！ もういちど きいて ゆっくり おしてね 💛",
+ again:"もういちど きく 🔊",drum:"たいこ",maracas:"マラカス",piano:"ピアノ",xylo:"もっきん",
+ drumCheer:"じゅう！ たいこが じょうずだね 🥁🎉",
+ colors:["あか","オレンジ","きいろ","みどり","みずいろ","あお","むらさき","ピンク"],
+ nums:["いち","に","さん","よん","ご","ろく","なな","はち","きゅう","じゅう"],
+ train:"でんしゃの うんてんしゅ 🚃",trainSub:"えきから えきへ うんてんして、ブレーキして、おきゃくさんを かぞえよう！",
+ trainHow:"⏩で はやく、🛑で ブレーキ。みどりと きいろの ところで、ただしい ホームに とまろう！",
+ speedUp:"はやくする ⏩",brake:"ブレーキ 🛑",stopHere:"ここで とまる 🚉",backSlow:"ゆっくり もどる ↩️",
+ speed:"はやさ",nextStop:function(s){return "つぎの えき："+s;},
+ platformQ:function(n){return n+"ばん ホームに とまるよ。ただしい かんばんを おしてね！";},
+ platformGood:"そう！ わたしたちの ホームだよ 🎉",platformTry:"ちがうよ、すうじを もういちど みてね 👀",
+ tooFast:"はやすぎるよ！ さきに ブレーキ 🛑",notYet:"まだだよ、もうすこし すすもう 🚃",overshoot:"えきを とおりすぎた！ ゆっくり もどろう 🙈",
+ stopped:"ぴったり とまったね、うんてんしゅ！ 🎉",
+ passQ:function(on,off,onb){return "でんしゃに "+on+"にん いて、"+off+"にん おりて、"+onb+"にん のったよ。いま なんにん？";},
+ passGood:"かぞえられたね！ おきゃくさんも にこにこ 🧑‍🤝‍🧑🎉",passTry:"ゆっくり もういちど かぞえてね 💛",
+ ticketQ:function(n){return "きっぷを みてね。"+n+"ばんの きっぷは だれの？";},
+ ticketGood:"ただしい きっぷ！ ようこそ 🎫🎉",ticketTry:"すうじを もういちど みてね 👀",
+ stations:["がっこうの まち 🏫","しょうてんがい 🏮","コンビニ 🏪","うみの えき 🌊","ふじさん 🗻"],
+ trainWin:"ふじさんに ついたよ！ さいこうの うんてんしゅだね 🚃🗻🎉",
+ library:"としょしつの おてつだい 📚",librarySub:"かえってきた ほんを、すうじの たなに もどそう！",
+ libraryHow:"ほんを おして、その すうじが はいる たなを おしてね 📖",
+ pickBook:"さきに ほんを えらんでね 📕",shelfGood:"ほんが おうちに かえったよ！ 📚🎉",
+ shelfTry:function(n){return n+"ばんの ほんは ここじゃないよ、たなの すうじを みてね 👀";},
+ booksLeft:function(n){return "あと "+n+"さつ";},
+ libraryWin:"としょしつが きれいに なったよ！ ありがとう 📚🌟"}};
+function r14(){return R14[profile.lang]||R14.ar;}
+AL.ar.badgeNames.push("سائق القطر الشاطر","مساعد المكتبة");
+AL.ar.badgeHints.push("وصّل القطر لجبل فوجي","رتّب كتب المكتبة كلها");
+AL.en.badgeNames.push("Great Train Driver","Library Helper");
+AL.en.badgeHints.push("Drive the train to Mount Fuji","Sort all the library books");
+AL.ja.badgeNames.push("でんしゃの うんてんしゅ","としょしつの おてつだい");
+AL.ja.badgeHints.push("ふじさんまで うんてんしよう","ほんを ぜんぶ ならべよう");
+
+/* ----- new places: train cab interior + music room stage ----- */
+PLACES.push(
+ {id:"jp-traincab",group:"street",icon:"🚃",badge:"🧢",jump:"street",ar:"كابينة سائق القطر",en:"Train Driver Cab",ja:"うんてんしつの なか"},
+ {id:"jp-stage",group:"school",icon:"🎤",badge:"🎒",jump:"school",ar:"مسرح أوضة المزيكا",en:"Music Room Stage",ja:"おんがくしつの ステージ"});
+function scTrainCab(night){
+  var s=scSky(night,"#7dd3fc","#fef9c3")+scSunMoon(night,120,64);
+  s+='<path d="M0 450 L330 300 L470 300 L800 450 Z" fill="#64748b"/>'+
+   '<path d="M330 450 L386 300 M470 450 L414 300" stroke="#e2e8f0" stroke-width="9"/>'+
+   '<g stroke="#475569" stroke-width="7"><line x1="250" y1="392" x2="550" y2="392"/>'+
+   '<line x1="300" y1="348" x2="500" y2="348"/><line x1="336" y1="322" x2="464" y2="322"/></g>';
+  s+='<g font-size="52"><text x="36" y="330">🏮</text><text x="700" y="330">🏪</text>'+
+   '<text x="150" y="290">🌸</text><text x="596" y="290">🌸</text></g>';
+  /* cab frame + dashboard */
+  s+='<path d="M0 0 L800 0 L800 450 L0 450 Z M70 60 L730 60 L730 330 L70 330 Z" fill="#17324f" fill-rule="evenodd"/>'+
+   '<rect x="0" y="330" width="800" height="120" fill="#1e3a5f"/>'+
+   '<rect x="70" y="52" width="660" height="14" rx="7" fill="#0ea5a4"/>';
+  s+='<circle cx="210" cy="392" r="42" fill="#ffffff" stroke="#0ea5a4" stroke-width="8"/>'+
+   '<line x1="210" y1="392" x2="238" y2="366" stroke="#e63946" stroke-width="7" stroke-linecap="round"/>'+
+   '<circle cx="210" cy="392" r="8" fill="#17324f"/>'+
+   '<text x="188" y="448" font-size="24" fill="#ffffff" font-weight="800">km/h</text>';
+  s+='<rect x="330" y="356" width="150" height="66" rx="12" fill="#0b1026"/>'+
+   '<text x="352" y="400" font-size="34" fill="#2fbf71" font-weight="800">🚃 3</text>'+
+   '<circle cx="560" cy="378" r="24" fill="#2fbf71" stroke="#ffffff" stroke-width="6"/>'+
+   '<circle cx="630" cy="378" r="24" fill="#e63946" stroke="#ffffff" stroke-width="6"/>'+
+   '<rect x="548" y="404" width="16" height="38" rx="8" fill="#94a3b8" transform="rotate(-18 556 423)"/>'+
+   '<circle cx="544" cy="402" r="15" fill="#ffd93c"/>';
+  s+='<g font-size="40"><text x="96" y="140">🧢</text><text x="660" y="140">🐰</text></g>';
+  return s+scNightVeil(night);
+}
+function scMusicStage(night){
+  var s=scSky(night,"#312e81","#7c3aed");
+  s+='<rect y="356" width="800" height="94" fill="#8a5a2b"/>'+
+   '<g stroke="#a66a2e" stroke-width="4"><line x1="0" y1="388" x2="800" y2="388"/>'+
+   '<line x1="0" y1="420" x2="800" y2="420"/></g>';
+  /* curtains */
+  s+='<path d="M0 0 L150 0 Q90 180 130 356 L0 356 Z" fill="#c2255c"/>'+
+   '<path d="M800 0 L650 0 Q710 180 670 356 L800 356 Z" fill="#c2255c"/>'+
+   '<rect width="800" height="44" fill="#a61e4d"/>';
+  for(var i=0;i<9;i++)
+    s+='<circle cx="'+(70+i*82)+'" cy="62" r="13" fill="'+(night?"#ffd93c":"#fef3c7")+'"/>';
+  /* piano + xylophone + drum on stage */
+  s+='<path d="M250 356 L250 286 L470 286 Q540 286 520 330 L470 356 Z" fill="#17324f"/>'+
+   '<rect x="262" y="300" width="180" height="26" fill="#ffffff"/>';
+  for(var k=0;k<9;k++)s+='<rect x="'+(278+k*19)+'" y="300" width="9" height="17" fill="#17324f"/>';
+  s+='<g><rect x="540" y="316" width="26" height="44" rx="6" fill="#e63946"/>'+
+   '<rect x="572" y="322" width="26" height="38" rx="6" fill="#ff922b"/>'+
+   '<rect x="604" y="328" width="26" height="32" rx="6" fill="#ffd93c"/>'+
+   '<rect x="636" y="334" width="26" height="26" rx="6" fill="#2fbf71"/></g>'+
+   '<ellipse cx="180" cy="326" rx="52" ry="20" fill="#ffffff" stroke="#e63946" stroke-width="8"/>'+
+   '<path d="M140 340 L128 392 M220 340 L232 392" stroke="#8a5a2b" stroke-width="8"/>';
+  s+='<g font-size="46"><text x="330" y="250">🧒</text><text x="430" y="250">🐰</text>'+
+   '<text x="560" y="270">🎵</text><text x="210" y="220">🎶</text></g>'+
+   '<rect x="300" y="96" width="200" height="62" rx="14" fill="#ffffff"/>'+
+   '<text x="330" y="140" font-size="36">🎹 🥁 🎤</text>';
+  return s+scNightVeil(night);
+}
+
+/* ----- little musicians: tap-and-play instruments, no losing ----- */
+var XYLO=[{c:"#e63946",f:523.25},{c:"#ff922b",f:587.33},{c:"#f5b301",f:659.25},
+ {c:"#2fbf71",f:698.46},{c:"#38b6e8",f:783.99},{c:"#3b6fe0",f:880},
+ {c:"#7c5cd6",f:987.77},{c:"#ff6b9d",f:1046.5}];
+function sndXylo(i){tone(XYLO[i].f,.55,"triangle",0,.16,{harmonic:.35});}
+function sndPiano(i){tone(XYLO[i].f/2,.8,"sine",0,.15,{harmonic:.22,hold:.18});}
+function sndDrum(){tone(120,.28,"sine",0,.22,{slideTo:55});
+  noiseBurst(.1,0,.05,900,"lowpass");}
+function sndMaracas(){noiseBurst(.16,0,.06,5200,"highpass");
+  noiseBurst(.14,.13,.05,6200,"highpass");noiseBurst(.12,.26,.04,5200,"highpass");}
+function showLittleMusicians(){
+  window.scrollTo(0,0);
+  currentScreen={name:"toddlerMusic"};
+  stopArcade();clearTimers();applyLang();tdSessionTouch();
+  setBG(chosenEnvSrc()||JAPAN);
+  var R=r14(),D=td(),mode="free",drumCount=0,seq=[],step=0,playing=false;
+  function barsHTML(){
+    return '<div class="xyloRow">'+XYLO.map(function(b,i){
+      return '<button class="xyloBar" data-xylo="'+i+'" style="background:'+b.c+
+        ';min-height:'+(178-i*7)+'px" aria-label="'+esc(R.xylo)+" "+(i+1)+" "+esc(R.colors[i])+'">'+
+        '<span>'+(i+1)+'</span><small>'+esc(R.colors[i])+'</small></button>';
+    }).join("")+'</div>';
+  }
+  function pianoHTML(){
+    var names=["C","D","E","F","G","A","B","C"];
+    return '<div class="pianoRow">'+names.map(function(n,i){
+      return '<button class="pianoKey" data-piano="'+i+'" aria-label="'+esc(R.piano)+" "+n+'">'+n+'</button>';
+    }).join("")+'</div>';
+  }
+  function render(msg){
+    app.innerHTML='<div class="wrap" style="max-width:760px">'+
+      topBar('<button class="chip" id="muBack">'+esc(D.back)+'</button>')+
+      '<h1 class="title" style="font-size:clamp(1.6rem,6vw,2.5rem)">'+esc(R.music)+'</h1>'+
+      '<p class="subtitle">'+esc(R.musicHow)+'</p>'+
+      hostBarHTML(charMeta("usagi"),msg||R.musicHow,"muHost")+
+      '<div class="tdScene">'+heroBadgeHTML("jp-stage")+
+        sceneSVG("jp-stage",!!profile.sceneNight,profile.sceneWeather||"sun")+
+        '<div class="sceneCap">'+esc(placeMeta("jp-stage")[profile.lang])+' 🎤</div></div>'+
+      '<div class="musicStage">'+
+      '<div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">'+
+      '<button class="btn'+(mode==="free"?"":" ghost")+' tdBigBtn" id="muFree">'+esc(R.free)+'</button>'+
+      '<button class="btn'+(mode==="copy"?"":" ghost")+' tdBigBtn" id="muCopy">'+esc(R.copy)+'</button>'+
+      (mode==="copy"?'<button class="btn teal tdBigBtn" id="muAgain">'+esc(R.again)+'</button>':"")+
+      '</div>'+
+      (mode==="copy"?'<div class="copyDots" aria-hidden="true">'+
+        seq.map(function(_,i){return '<span>'+(i<step?"⭐":"⚪")+'</span>';}).join("")+'</div>':"")+
+      '<div class="feedback" id="muMsg" style="color:#fff;text-align:center">'+esc(msg||"")+'</div>'+
+      barsHTML()+
+      '<div class="instRow">'+
+      '<button class="instBtn" id="muDrum"><span class="instIc">🥁</span>'+esc(R.drum)+
+        ' <span id="muDrumCount">'+(drumCount||"")+'</span></button>'+
+      '<button class="instBtn" id="muMaracas"><span class="instIc">🪇</span>'+esc(R.maracas)+'</button>'+
+      '</div>'+pianoHTML()+
+      '</div>'+
+      '<button class="btn ghost tdBigBtn" id="muHome">'+esc(D.home)+'</button></div>';
+    wireTop();
+    document.getElementById("muBack").onclick=function(){stopSpeak();sndClick();showToddler();};
+    document.getElementById("muHome").onclick=function(){stopSpeak();sndClick();showHome();};
+    document.getElementById("muFree").onclick=function(){
+      mode="free";seq=[];step=0;sndClick();render(R.musicHow);};
+    document.getElementById("muCopy").onclick=function(){startCopy();};
+    var ag=document.getElementById("muAgain");
+    if(ag)ag.onclick=function(){playSeq();};
+    app.querySelectorAll("[data-xylo]").forEach(function(b){
+      b.onclick=function(){tapBar(parseInt(b.getAttribute("data-xylo"),10),b);};
+    });
+    app.querySelectorAll("[data-piano]").forEach(function(b){
+      b.onclick=function(){
+        var i=parseInt(b.getAttribute("data-piano"),10);
+        sndPiano(i);b.classList.add("hit");
+        later(function(){b.classList.remove("hit");},260);
+        if(mode==="free")speak(R.piano,"usagi");
+      };
+    });
+    document.getElementById("muDrum").onclick=function(){
+      sndDrum();this.classList.add("hit");
+      var btn=this;later(function(){btn.classList.remove("hit");},240);
+      drumCount++;
+      var c=document.getElementById("muDrumCount");
+      if(c)c.textContent=drumCount;
+      if(drumCount>=10){
+        drumCount=0;confetti();sndFanfare();
+        var m=document.getElementById("muMsg");if(m)m.textContent=R.drumCheer;
+        speak(R.drumCheer,"usagi");
+        later(function(){var c2=document.getElementById("muDrumCount");
+          if(c2)c2.textContent="";},900);
+      }else speak(R.nums[drumCount-1],"usagi");
+    };
+    document.getElementById("muMaracas").onclick=function(){
+      sndMaracas();this.classList.add("hit");
+      var btn=this;later(function(){btn.classList.remove("hit");},380);
+      if(mode==="free")speak(R.maracas,"usagi");
+    };
+  }
+  function highlight(i,on){
+    var b=app.querySelector('[data-xylo="'+i+'"]');
+    if(b)b.classList.toggle("playing",!!on);
+  }
+  function playSeq(){
+    if(playing||!seq.length)return;
+    playing=true;step=0;render(R.listen);
+    speak(R.listen,"usagi");
+    seq.forEach(function(note,i){
+      later(function(){sndXylo(note);highlight(note,true);},700+i*780);
+      later(function(){highlight(note,false);},700+i*780+520);
+    });
+    later(function(){
+      playing=false;render(R.yourTurn);speak(R.yourTurn,"usagi");
+    },700+seq.length*780+250);
+  }
+  function startCopy(){
+    mode="copy";step=0;
+    var len=rnd(2,3);seq=[];
+    for(var i=0;i<len;i++){
+      var n=rnd(0,7);
+      if(i&&n===seq[i-1])n=(n+rnd(1,7))%8;
+      seq.push(n);
+    }
+    sndJump();playSeq();
+  }
+  function tapBar(i,btn){
+    sndXylo(i);btn.classList.add("hit");
+    later(function(){btn.classList.remove("hit");},280);
+    if(mode==="free"){
+      speak(R.nums[i]+"، "+R.colors[i],"usagi");
+      return;
+    }
+    if(playing)return;
+    if(i===seq[step]){
+      step++;
+      if(step>=seq.length){
+        render(R.copyGood);
+        later(function(){toddlerWin("music","🎵",function(){showLittleMusicians();});},900);
+      }else render(R.yourTurn);
+    }else{
+      sndBad();render(R.copyTry);speak(R.copyTry,"usagi");
+      later(function(){playSeq();},1500);
+    }
+  }
+  render(R.musicHow);
+  speak(R.musicHow,"usagi");
+}
+
+/* ----- train driver: speed, brake, right platform, passengers ----- */
+function showTrainGame(){
+  window.scrollTo(0,0);
+  currentScreen={name:"arcade-train"};
+  powerRunStart("train");
+  stopArcade();clearTimers();applyLang();
+  setBG(chosenEnvSrc()||JAPAN);
+  var R=r14(),L=t(),diff=profile.difficulty;
+  var leg=0,totalLegs=4,pos=0,speed=0,phase="drive",coinsWon=BigInt(0),score=0,
+      firstTry=true,platform=1,onboard=0,timer=null,msg="";
+  var scenery="🏫 🌸 🏮 🏪 🌳 🚦 🛍️ 🌸 🏠 🐰 🌊 ⛵ 🗻 🌸 🏮 🏪 🌳 🏫";
+  function stopTimer(){if(timer){clearInterval(timer);timer=null;}}
+  arcadeStop=stopTimer;
+  function paxRange(){return diff==="easy"?[3,9]:diff==="hard"?[8,20]:
+    diff==="impossible"?[15,40]:[25,80];}
+  function newLeg(){
+    pos=0;speed=0;phase="drive";firstTry=true;
+    platform=rnd(1,diff==="easy"?3:5);
+    var r=paxRange();onboard=rnd(r[0],r[1]);
+    msg=R.nextStop(R.stations[leg+1])+" · "+R.platformQ(platform);
+  }
+  function choices(ans,spread){
+    var set=[ans];
+    while(set.length<3){
+      var v=ans+rnd(-spread,spread);
+      if(v>=0&&set.indexOf(v)<0)set.push(v);
+    }
+    return shuffle(set);
+  }
+  function render(){
+    var heroImg=charImg(profile.player.character,1);
+    var signs="",passBtns="",ticketBtns="";
+    if(phase==="platform"){
+      signs='<div class="bookRow">'+choices(platform,2).map(function(n){
+        return '<button class="libShelf" data-platform="'+n+'" style="min-width:130px">'+
+          '<small>🚉</small>'+n+'</button>';}).join("")+'</div>';
+    }
+    if(phase==="passengers"){
+      passBtns='<div class="bookRow">'+passChoices.map(function(n){
+        return '<button class="libShelf" data-pass="'+n+'" style="min-width:120px">'+
+          '<small>🧑‍🤝‍🧑</small>'+n+'</button>';}).join("")+'</div>';
+    }
+    if(phase==="ticket"){
+      ticketBtns='<div class="bookRow">'+ticketChoices.map(function(n){
+        return '<button class="libShelf" data-ticket="'+n+'" style="min-width:130px">'+
+          '<small>🎫</small>'+n+'</button>';}).join("")+'</div>';
+    }
+    app.innerHTML='<div class="wrap" style="max-width:760px">'+
+      topBar('<button class="chip" id="trBack">'+esc(at().backCity)+'</button>')+
+      '<h1 class="title" style="font-size:clamp(1.6rem,6vw,2.5rem)">'+esc(R.train)+'</h1>'+
+      '<p class="subtitle">'+esc(R.trainHow)+'</p>'+
+      '<div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center">'+
+      '<span style="position:relative;display:inline-block;min-width:210px;min-height:66px">'+
+      outfitBadgeHTML("station")+'</span>'+
+      '<span class="chip">🪙 '+esc(fmtCoins(coinsWon,profile.lang))+'</span></div>'+
+      '<div class="routeRow">'+R.stations.map(function(s,i){
+        return '<span class="routeStop'+(i<=leg?" done":i===leg+1?" next":"")+'">'+esc(s)+'</span>'+
+          (i<R.stations.length-1?'<span>➜</span>':"");}).join("")+'</div>'+
+      '<div class="trainStage">'+
+      '<div class="trainView">'+
+      '<div class="trainScenery" id="trScenery">'+scenery+'</div>'+
+      '<div class="platformSign">🚉 '+platform+'</div>'+
+      '<div class="stopZone" style="inset-inline-start:80%;width:15%"></div>'+
+      '<div class="trainBody'+(speed>0?" bobbing":"")+'" id="trBody">🚃</div>'+
+      '</div>'+
+      '<div class="speedRow"><span>'+esc(R.speed)+'</span>'+
+      [1,2,3].map(function(i){
+        return '<span class="speedPip'+(speed>=i?" on":"")+'"></span>';}).join("")+
+      '<span>'+(speed===0?"🛑":speed===1?"🐢":speed===2?"🚃":"💨")+'</span></div>'+
+      '<div class="feedback" id="trMsg" style="text-align:center;color:#17324f">'+esc(msg)+'</div>'+
+      signs+passBtns+ticketBtns+
+      (phase==="drive"?
+        '<div class="trainBtns">'+
+        '<button class="btn" id="trSpeed">'+esc(R.speedUp)+'</button>'+
+        '<button class="btn violet" id="trBrake">'+esc(R.brake)+'</button>'+
+        '<button class="btn teal" id="trStop">'+esc(R.stopHere)+'</button></div>':"")+
+      (phase==="overshoot"?
+        '<div class="trainBtns"><button class="btn teal" id="trBackSlow">'+
+        esc(R.backSlow)+'</button></div>':"")+
+      '</div>'+
+      '<button class="btn ghost" id="trHome">'+esc(L.home)+'</button></div>';
+    wireTop();paintTrain();
+    document.getElementById("trBack").onclick=function(){
+      stopTimer();stopSpeak();sndClick();showArcade();};
+    document.getElementById("trHome").onclick=function(){
+      stopTimer();stopSpeak();sndClick();showHome();};
+    var sp=document.getElementById("trSpeed"),br=document.getElementById("trBrake"),
+        st=document.getElementById("trStop"),bk=document.getElementById("trBackSlow");
+    if(sp)sp.onclick=function(){
+      if(speed<3)speed++;sndNitro();startTimer();render();};
+    if(br)br.onclick=function(){
+      if(speed>0)speed--;sndTilt();render();};
+    if(st)st.onclick=tryStop;
+    if(bk)bk.onclick=function(){
+      pos=86;speed=0;phase="drive";msg=R.stopped;sndGood();render();};
+    app.querySelectorAll("[data-platform]").forEach(function(b){
+      b.onclick=function(){
+        var n=parseInt(b.getAttribute("data-platform"),10);
+        if(n===platform){
+          var got=arcAward(leg+1,firstTry,1,this);coinsWon+=got;
+          score+=100+(firstTry?50:0);arcNoteCorrect(leg+1,null);
+          sndFanfare();confetti();phase="passengers";firstTry=true;
+          makePassengerQ();msg=R.platformGood+" "+passQText;render();
+          speak(msg,"usagi");
+        }else{firstTry=false;sndBad();msg=R.platformTry;render();speak(msg,"usagi");}
+      };
+    });
+    app.querySelectorAll("[data-pass]").forEach(function(b){
+      b.onclick=function(){
+        var n=parseInt(b.getAttribute("data-pass"),10);
+        if(n===passAnswer){
+          var got=arcAward(leg+2,firstTry,1,this);coinsWon+=got;
+          score+=100+(firstTry?50:0);arcNoteCorrect(leg+2,null);
+          onboard=passAnswer;sndFanfare();confetti();
+          phase="ticket";firstTry=true;makeTicketQ();
+          msg=R.passGood+" "+R.ticketQ(ticketNo);render();speak(msg,"usagi");
+        }else{firstTry=false;sndBad();msg=R.passTry;render();speak(msg,"usagi");}
+      };
+    });
+    app.querySelectorAll("[data-ticket]").forEach(function(b){
+      b.onclick=function(){
+        var n=parseInt(b.getAttribute("data-ticket"),10);
+        if(n===ticketNo){
+          var got=arcAward(leg+3,firstTry,1,this);coinsWon+=got;
+          score+=100+(firstTry?50:0);arcNoteCorrect(leg+3,null);
+          sndFanfare();confetti();msg=R.ticketGood;render();speak(msg,"usagi");
+          later(function(){
+            leg++;
+            if(leg>=totalLegs){
+              stopTimer();
+              arcFinish("train",score,coinsWon,R.trainWin,
+                function(){showTrainGame();});
+            }else{newLeg();render();speak(msg,"usagi");}
+          },1500);
+        }else{firstTry=false;sndBad();msg=R.ticketTry;render();speak(msg,"usagi");}
+      };
+    });
+  }
+  var passChoices=[],passAnswer=0,passQText="",ticketChoices=[],ticketNo=0;
+  function makePassengerQ(){
+    var r=paxRange(),off=rnd(1,Math.max(1,onboard-1)),onb=rnd(1,r[1]);
+    passAnswer=onboard-off+onb;
+    passQText=R.passQ(onboard,off,onb);
+    passChoices=choices(passAnswer,Math.max(2,Math.round(r[1]/3)));
+  }
+  function makeTicketQ(){
+    var base=diff==="easy"?rnd(2,20):diff==="hard"?rnd(21,99):
+      diff==="impossible"?rnd(101,499):rnd(501,999);
+    ticketNo=base;
+    ticketChoices=choices(base,diff==="easy"?3:12);
+  }
+  function paintTrain(){
+    var body=document.getElementById("trBody"),sc=document.getElementById("trScenery");
+    if(body)body.style.insetInlineStart=(4+pos*.72)+"%";
+    if(sc)sc.style.transform="translateX("+(-pos*7)+"px)";
+  }
+  function startTimer(){
+    if(timer)return;
+    timer=setInterval(function(){
+      if(phase!=="drive"||speed===0)return;
+      pos+=speed*1.5;
+      if(pos>=100){
+        pos=100;speed=0;phase="overshoot";msg=R.overshoot;
+        sndBad();render();speak(msg,"usagi");return;
+      }
+      paintTrain();
+      var body=document.getElementById("trBody");
+      if(body&&!body.classList.contains("bobbing"))body.classList.add("bobbing");
+    },130);
+  }
+  function tryStop(){
+    if(speed>1){msg=R.tooFast;sndBad();render();speak(msg,"usagi");return;}
+    if(pos<80){msg=R.notYet;sndBad();render();speak(msg,"usagi");return;}
+    if(pos>95){pos=100;speed=0;phase="overshoot";msg=R.overshoot;
+      sndBad();render();speak(msg,"usagi");return;}
+    speed=0;phase="platform";firstTry=true;msg=R.stopped+" "+R.platformQ(platform);
+    sndFanfare();confetti();render();speak(msg,"usagi");
+  }
+  newLeg();render();speak(msg,"usagi");
+}
+
+/* ----- library helper: sort books onto number-range shelves ----- */
+function showLibraryGame(){
+  window.scrollTo(0,0);
+  currentScreen={name:"arcade-library"};
+  powerRunStart("library");
+  stopArcade();clearTimers();applyLang();
+  setBG(chosenEnvSrc()||JAPAN);
+  var R=r14(),L=t(),diff=profile.difficulty;
+  var span=diff==="easy"?10:diff==="hard"?20:diff==="impossible"?50:100;
+  var base=diff==="easy"?1:diff==="hard"?1:diff==="impossible"?101:501;
+  var shelves=[0,1,2].map(function(i){
+    return {lo:base+i*span,hi:base+(i+1)*span-1};});
+  var cols=["#e63946","#38b6e8","#2fbf71","#f5b301","#ff6b9d","#7c5cd6"];
+  var books=[],used={};
+  while(books.length<6){
+    var n=rnd(base,base+span*3-1);
+    if(used[n])continue;
+    used[n]=1;books.push({n:n,done:false,color:cols[books.length%6]});
+  }
+  books=shuffle(books);
+  var sel=-1,left=6,coinsWon=BigInt(0),score=0,firstTry=true,msg=R.libraryHow;
+  function shelfOf(n){
+    for(var i=0;i<shelves.length;i++)
+      if(n>=shelves[i].lo&&n<=shelves[i].hi)return i;
+    return -1;
+  }
+  function render(){
+    app.innerHTML='<div class="wrap" style="max-width:760px">'+
+      topBar('<button class="chip" id="lbBack">'+esc(at().backCity)+'</button>')+
+      '<h1 class="title" style="font-size:clamp(1.6rem,6vw,2.5rem)">'+esc(R.library)+'</h1>'+
+      '<p class="subtitle">'+esc(R.libraryHow)+'</p>'+
+      hostBarHTML(charMeta("usagi"),msg,"lbHost")+
+      '<div class="tdScene">'+heroBadgeHTML("jp-library")+
+        sceneSVG("jp-library",!!profile.sceneNight,profile.sceneWeather||"sun")+
+        '<div class="sceneCap">'+esc(placeMeta("jp-library")[profile.lang])+' 📚</div></div>'+
+      '<div class="libStage">'+
+      '<div style="text-align:center;font-weight:900;font-size:1.15rem;color:#5b3a1a">'+
+        esc(R.booksLeft(left))+' · 🪙 '+esc(fmtCoins(coinsWon,profile.lang))+'</div>'+
+      '<div class="bookRow">'+books.map(function(b,i){
+        return '<button class="bookBtn'+(i===sel?" sel":"")+(b.done?" done":"")+
+          '" data-book="'+i+'" style="background:'+b.color+'" '+(b.done?"disabled":"")+
+          ' aria-label="'+b.n+'"><span class="bkIc">📕</span>'+b.n+'</button>';
+      }).join("")+'</div>'+
+      '<div class="shelfGrid">'+shelves.map(function(s,i){
+        return '<button class="libShelf" data-shelf="'+i+'"><small>📚</small>'+
+          s.lo+" – "+s.hi+'</button>';
+      }).join("")+'</div>'+
+      '<div class="feedback" style="text-align:center;color:#5b3a1a">'+esc(msg)+'</div>'+
+      '</div>'+
+      '<button class="btn ghost" id="lbHome">'+esc(L.home)+'</button></div>';
+    wireTop();
+    document.getElementById("lbBack").onclick=function(){
+      stopSpeak();sndClick();showArcade();};
+    document.getElementById("lbHome").onclick=function(){
+      stopSpeak();sndClick();showHome();};
+    app.querySelectorAll("[data-book]").forEach(function(b){
+      b.onclick=function(){
+        sel=parseInt(b.getAttribute("data-book"),10);sndPop();render();};
+    });
+    app.querySelectorAll("[data-shelf]").forEach(function(b){
+      b.onclick=function(){
+        var si=parseInt(b.getAttribute("data-shelf"),10);
+        if(sel<0||books[sel].done){msg=R.pickBook;sndBad();render();
+          speak(msg,"usagi");return;}
+        var book=books[sel];
+        if(shelfOf(book.n)===si){
+          book.done=true;left--;sel=-1;
+          var got=arcAward(7-left,firstTry,1,this);coinsWon+=got;
+          score+=100+(firstTry?50:0);arcNoteCorrect(7-left,null);
+          firstTry=true;msg=R.shelfGood;sndMatch();confetti();render();
+          speak(msg,"usagi");
+          if(left<=0){
+            var data=ensureToddlerData();
+            data.stickers.push({icon:"📚",game:"library",at:Date.now()});
+            if(data.stickers.length>120)data.stickers=data.stickers.slice(-120);
+            save();
+            later(function(){
+              arcFinish("library",score,coinsWon,R.libraryWin,
+                function(){showLibraryGame();});
+            },1100);
+          }
+        }else{
+          firstTry=false;msg=R.shelfTry(book.n);sndBad();render();
+          speak(msg,"usagi");
+        }
+      };
+    });
+  }
+  render();speak(msg,"usagi");
+}
 
 /* ---------- init: restore a saved player, or create the first one ---------- */
 applyLang();
