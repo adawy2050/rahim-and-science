@@ -1243,6 +1243,279 @@ body.reduced .chestBtn.opening .chestIc{animation:none!important}
 @media(prefers-reduced-motion:reduce){.toddlerHero.suggested,.matchCard.done,.matchCard.wiggle,.countItem.counted .cNum,.bigCountNum.pop{animation:none!important}}
 body.reduced .toddlerHero.suggested,body.reduced .matchCard.done,body.reduced .matchCard.wiggle,body.reduced .countItem.counted .cNum,body.reduced .bigCountNum.pop{animation:none!important}
 
+
+/* ===== round 9: toddler expansion + realistic school/street/ocean games ===== */
+.tdCard.shapes{background:linear-gradient(155deg,#e8590c,#ffd93c)}
+.tdCard.peek{background:linear-gradient(155deg,#0a9384,#2fbf71)}
+.tdCard.animals{background:linear-gradient(155deg,#b45309,#ff8fab)}
+.sortStage{width:100%;max-width:760px;background:var(--paper);border-radius:26px;box-shadow:var(--shadow);padding:16px}
+.sortPieces{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;min-height:104px}
+.sortPiece{width:96px;height:96px;border-radius:24px;background:#fff;border:5px solid #e3edf5;
+  font-size:3.6rem;line-height:1;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 6px 0 #c3d6e6;transition:transform .15s,border-color .15s}
+.sortPiece.sel{border-color:var(--sun);transform:scale(1.14) rotate(-3deg);background:#fff8e1}
+.sortPiece.done{opacity:0;transform:scale(.2);pointer-events:none}
+.sortPiece.wiggle{animation:shake .4s}
+.sortBaskets{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:12px;margin-top:16px}
+.sortBasket{min-height:118px;border-radius:24px;background:#fff;border:5px dashed #94a3b8;
+  font-size:3rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  box-shadow:0 6px 14px rgba(10,40,70,.18);font-weight:800}
+.sortBasket small{font-size:1rem;color:var(--ink)}
+.sortBasket.hot{border-color:var(--green);background:#d8f7e3;transform:scale(1.04)}
+.peekGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;width:100%;max-width:620px}
+.peekSpot{min-height:128px;border-radius:26px;border:5px solid #fff;box-shadow:var(--shadow);
+  font-size:4rem;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;
+  background:linear-gradient(160deg,#f59e0b,#b45309);transition:transform .15s}
+.peekSpot.ocean{background:linear-gradient(160deg,#0369a1,#22d3ee)}
+.peekSpot:active{transform:scale(.95)}
+.peekSpot.open{background:#fff8e1}
+.peekSpot img{width:104px;height:104px;object-fit:contain;animation:goodPop .6s cubic-bezier(.2,1.9,.4,1)}
+.peekSpot .peekFace{font-size:3.4rem;animation:goodPop .5s cubic-bezier(.2,1.9,.4,1)}
+.animalGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;width:100%;max-width:760px}
+.animalCard{min-height:158px;border-radius:26px;background:#fff;border:5px solid #eef4fa;box-shadow:0 6px 16px rgba(10,40,70,.2);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:12px 6px;transition:transform .15s}
+.animalCard .aIc{font-size:4.2rem;line-height:1.15}
+.animalCard .aName{font-weight:800;font-size:1.25rem}
+.animalCard .aSound{font-weight:700;opacity:.75}
+.animalCard.bounce{animation:tapBounce .65s cubic-bezier(.2,1.8,.4,1)}
+.animalCard.good{border-color:var(--green);background:#d8f7e3}
+.animalCard.wiggle{animation:shake .4s}
+.r9Stage{position:relative;width:100%;max-width:760px;border-radius:26px;overflow:hidden;
+  box-shadow:var(--shadow);border:5px solid rgba(255,255,255,.85);background:#0b3b6e}
+.r9Stage>svg{width:100%;height:auto;display:block;direction:ltr}
+.r9Panel{width:100%;max-width:760px;background:var(--paper);border-radius:26px;box-shadow:var(--shadow);padding:16px;text-align:center}
+.orderRow{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;font-size:1.35rem;font-weight:800}
+.orderChip{background:#fff;border:4px solid #e3edf5;border-radius:18px;padding:8px 16px;direction:ltr}
+.trayBox{background:linear-gradient(160deg,#e8eef4,#cbd5e1);border:5px solid #94a3b8;border-radius:24px;
+  min-height:118px;padding:12px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;margin:12px 0}
+.trayBox .tItem{font-size:2.5rem;line-height:1.15;animation:shapePop .35s cubic-bezier(.2,1.8,.4,1) both}
+.trayEmpty{font-weight:800;opacity:.55;font-size:1.1rem}
+.serveBtns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.serveBtn{min-width:118px;min-height:96px;border-radius:24px;background:#fff;border:5px solid var(--sun);
+  font-size:2.8rem;box-shadow:0 6px 0 #d97706;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.serveBtn small{font-size:1rem;font-weight:800;color:var(--ink)}
+.serveBtn:active{transform:translateY(4px);box-shadow:0 2px 0 #d97706}
+.eqLine{font-size:clamp(1.6rem,6vw,2.4rem);font-weight:800;direction:ltr;margin:6px 0}
+.crossRoad{position:relative;height:300px;background:linear-gradient(180deg,#7dd3fc 0 34%,#94a3b8 34% 100%);overflow:hidden;direction:ltr}
+.crossRoad .zebra{position:absolute;left:50%;top:38%;transform:translateX(-50%);width:150px;height:58%;
+  background:repeating-linear-gradient(180deg,#fff 0 26px,transparent 26px 52px);opacity:.92}
+.crossRoad .sidewalk{position:absolute;left:0;right:0;height:13%;background:#cbd5e1;border-block:4px solid #facc15}
+.crossRoad .sidewalk.top{top:34%}.crossRoad .sidewalk.bot{bottom:0}
+.trafficLight{position:absolute;top:14px;right:16px;background:#17324f;border-radius:18px;padding:10px;
+  display:flex;flex-direction:column;gap:8px;box-shadow:var(--shadow);z-index:5}
+.trafficLight i{width:38px;height:38px;border-radius:50%;background:#334155;display:block}
+.trafficLight i.onR{background:#ef4444;box-shadow:0 0 18px #ef4444}
+.trafficLight i.onG{background:#22c55e;box-shadow:0 0 18px #22c55e}
+.crossHero{position:absolute;left:50%;bottom:4%;transform:translateX(-50%);z-index:6;text-align:center;
+  transition:bottom 2.6s ease-in-out}
+.crossHero img{width:74px;height:74px;object-fit:contain;border-radius:50%;background:#fff;border:4px solid var(--sun)}
+.crossHero .chFace{font-size:3.6rem;line-height:1}
+.crossHero.crossing{bottom:52%}
+.crossSign{position:absolute;z-index:4;background:#fff;border:4px solid var(--sun);border-radius:50%;
+  width:56px;height:56px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.4rem;direction:ltr}
+.crossSign.got{background:#d8f7e3;border-color:var(--green);transform:scale(1.15)}
+.coinBtns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:12px 0}
+.yenCoin{width:92px;height:92px;border-radius:50%;font-weight:800;font-size:1.35rem;direction:ltr;
+  background:radial-gradient(circle at 35% 30%,#fff7d6,#ffc93c 65%,#d97706);color:#5b3400;
+  border:5px solid #fff3bf;box-shadow:0 6px 0 #b45309,var(--shadow)}
+.yenCoin.silver{background:radial-gradient(circle at 35% 30%,#ffffff,#cbd5e1 65%,#64748b);color:#17324f;border-color:#e8eef4;box-shadow:0 6px 0 #475569,var(--shadow)}
+.yenCoin:active{transform:translateY(4px)}
+.ticketCard{background:linear-gradient(160deg,#fff8e1,#ffe9a8);border:4px dashed #b45309;border-radius:22px;
+  padding:14px;font-weight:800;font-size:1.3rem;line-height:1.5}
+.diveStage{position:relative;width:100%;max-width:760px;height:min(58dvh,520px);min-height:380px;
+  border-radius:26px;overflow:hidden;box-shadow:var(--shadow);border:5px solid rgba(255,255,255,.85);
+  touch-action:none;user-select:none;-webkit-user-select:none;background:#075985;direction:ltr}
+.diveStage .diveBg{position:absolute;inset:0}.diveStage .diveBg svg{width:100%;height:100%;display:block}
+.diveHero{position:absolute;width:84px;height:84px;transform:translate(-50%,-50%);z-index:8;pointer-events:none;
+  display:flex;align-items:center;justify-content:center}
+.diveHero img{width:78px;height:78px;object-fit:contain;border-radius:50%;background:rgba(255,255,255,.9);border:4px solid #7dd3fc}
+.diveHero .dhFace{font-size:3.8rem}
+.diveHero .dhBadge{position:absolute;bottom:-6px;right:-6px;font-size:1.7rem}
+.diveItem{position:absolute;transform:translate(-50%,-50%);font-size:3rem;z-index:5;pointer-events:none;
+  filter:drop-shadow(0 4px 6px rgba(0,0,0,.4));animation:bob 2s ease-in-out infinite}
+.diveItem.jelly{font-size:3.4rem}
+.divePad{display:grid;grid-template-columns:repeat(3,84px);grid-template-rows:repeat(2,84px);gap:8px;justify-content:center}
+.divePad button{border-radius:50%;background:rgba(255,255,255,.95);font-size:2rem;box-shadow:0 6px 0 rgba(20,60,90,.4)}
+.divePad button:active{transform:translateY(4px)}
+.r9Msg{font-weight:800;font-size:1.2rem;line-height:1.5;min-height:1.6em;margin-top:10px}
+@media(max-width:480px){
+  .sortPiece{width:78px;height:78px;font-size:3rem}
+  .peekSpot{min-height:104px;font-size:3.2rem}
+  .animalCard{min-height:138px}.animalCard .aIc{font-size:3.4rem}
+  .yenCoin{width:78px;height:78px}
+  .divePad{grid-template-columns:repeat(3,72px);grid-template-rows:repeat(2,72px)}
+}
+@media(prefers-reduced-motion:reduce){
+  .sortPiece.wiggle,.animalCard.bounce,.animalCard.wiggle,.diveItem,.trayBox .tItem{animation:none!important}
+  .crossHero{transition:none!important}}
+body.reduced .sortPiece.wiggle,body.reduced .animalCard.bounce,body.reduced .animalCard.wiggle,
+body.reduced .diveItem,body.reduced .trayBox .tItem{animation:none!important}
+body.reduced .crossHero{transition:none!important}
+
+
+/* ===== round 10: trace / big-small / same-different + market & cooking ===== */
+.tdCard.trace{background:linear-gradient(155deg,#e8590c,#ff922b)}
+.tdCard.bigsmall{background:linear-gradient(155deg,#0a9384,#38b6e8)}
+.tdCard.samediff{background:linear-gradient(155deg,#c2255c,#7c5cd6)}
+.r10HeroRow{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%}
+@media(max-width:560px){.r10HeroRow{grid-template-columns:1fr}}
+.r10Hero{position:relative;overflow:hidden;border-radius:28px;min-height:132px;padding:18px;color:#fff;
+  text-align:start;border:5px solid rgba(255,255,255,.85);box-shadow:var(--shadow);
+  display:flex;align-items:center;gap:12px;transition:transform .15s,filter .15s}
+.r10Hero:active{transform:scale(.98)}
+@media(hover:hover){.r10Hero:hover{transform:translateY(-3px);filter:brightness(1.06)}}
+.r10Hero.market{background:linear-gradient(140deg,#b45309,#f59e0b 55%,#e8590c)}
+.r10Hero.cooking{background:linear-gradient(140deg,#c2255c,#ff6b9d 55%,#ffb03a)}
+.r10Hero .r10Ic{font-size:3.4rem;line-height:1;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}
+.r10Hero .r10Name{font-size:clamp(1.35rem,5vw,1.8rem);font-weight:800;line-height:1.2;text-shadow:0 3px 0 rgba(0,0,0,.2)}
+.r10Hero .r10Sub{font-weight:700;line-height:1.45}
+.traceWrap{width:100%;max-width:560px;background:#fff;border-radius:28px;border:5px solid var(--sun);
+  box-shadow:var(--shadow);padding:10px;direction:ltr}
+#traceCanvas{width:100%;height:auto;display:block;border-radius:20px;background:linear-gradient(180deg,#fffdf4,#fff3d6);
+  touch-action:none;cursor:crosshair}
+.traceBar{width:100%;max-width:560px;height:26px;border-radius:999px;background:rgba(255,255,255,.85);
+  overflow:hidden;box-shadow:var(--shadow)}
+.traceFill{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,#2fbf71,#ffd93c);
+  transition:width .2s}
+.numDots{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;direction:ltr}
+.numDot{width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.92);font-weight:800;
+  font-size:1.3rem;box-shadow:0 4px 10px rgba(10,40,70,.25);border:4px solid transparent}
+.numDot.done{background:#d8f7e3;border-color:var(--green)}
+.numDot.now{border-color:var(--sun);transform:scale(1.15);background:#fff8e1}
+.choiceGrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%;max-width:700px}
+@media(max-width:480px){.choiceGrid{gap:10px}}
+.choiceCard{min-height:220px;border-radius:28px;background:#fff;border:6px solid #e3edf5;box-shadow:var(--shadow);
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;padding:16px;
+  transition:transform .15s,border-color .15s,background .15s;line-height:1.1}
+.choiceCard:active{transform:scale(.96)}
+.choiceCard.good{border-color:var(--green);background:#d8f7e3;animation:goodPop .55s cubic-bezier(.2,1.9,.4,1)}
+.choiceCard.wiggle{animation:shake .4s}
+.sdGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;width:100%;max-width:560px}
+.sdCard{min-height:170px;border-radius:28px;background:#fff;border:6px solid #e3edf5;box-shadow:var(--shadow);
+  font-size:5.2rem;line-height:1.1;display:flex;align-items:center;justify-content:center;
+  transition:transform .15s,border-color .15s,background .15s}
+.sdCard:active{transform:scale(.95)}
+.sdCard.good{border-color:var(--green);background:#d8f7e3;animation:goodPop .55s cubic-bezier(.2,1.9,.4,1)}
+.sdCard.wiggle{animation:shake .4s}
+.sdCard.picked{border-color:var(--sun);background:#fff8e1;transform:scale(1.05)}
+.shopScene{position:relative;width:100%;max-width:760px;border-radius:26px;overflow:hidden;
+  box-shadow:var(--shadow);border:5px solid rgba(255,255,255,.85)}
+.shopScene svg{width:100%;height:auto;display:block;direction:ltr}
+.propBadge{position:absolute;top:10px;inset-inline-start:10px;display:flex;align-items:center;gap:4px;
+  background:rgba(255,255,255,.95);border-radius:999px;padding:4px 14px 4px 4px;box-shadow:var(--shadow);z-index:3}
+[dir="rtl"] .propBadge{padding:4px 4px 4px 14px}
+.propBadge img{width:52px;height:52px;border-radius:50%;object-fit:cover;border:3px solid var(--sun)}
+.propBadge .propIc{font-size:2.1rem;line-height:1}
+.listBox{width:100%;max-width:760px;background:#fff8e1;border:4px dashed #b45309;border-radius:24px;
+  box-shadow:var(--shadow);padding:14px;text-align:center}
+.listRow{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:8px}
+.listChip{background:#fff;border:4px solid #e3edf5;border-radius:18px;padding:8px 16px;font-weight:800;
+  font-size:1.35rem;direction:ltr}
+.listChip.done{border-color:var(--green);background:#d8f7e3}
+.shelfGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:12px;width:100%;max-width:760px}
+.shelfBtn{min-height:132px;border-radius:24px;background:#fff;border:5px solid #e3edf5;box-shadow:var(--shadow);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:10px 6px;
+  transition:transform .15s,border-color .15s}
+.shelfBtn:active{transform:scale(.94)}
+.shelfBtn .sIc{font-size:3.4rem;line-height:1.1}
+.shelfBtn .sName{font-weight:800}
+.shelfBtn .sPrice{font-weight:800;color:#b45309;direction:ltr}
+.basketBox{width:100%;max-width:760px;background:linear-gradient(160deg,#fff7d6,#ffe9a8);
+  border:5px solid #b45309;border-radius:24px;box-shadow:var(--shadow);padding:14px;text-align:center}
+.basketItems{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;min-height:64px;align-items:center}
+.basketItem{width:64px;height:64px;border-radius:18px;background:#fff;border:4px solid #e3edf5;
+  font-size:2.4rem;box-shadow:0 4px 10px rgba(10,40,70,.2)}
+.payCoins{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.payCoin{width:96px;height:96px;border-radius:50%;font-weight:800;font-size:1.4rem;direction:ltr;
+  background:radial-gradient(circle at 35% 30%,#fff7d6,#ffc93c 65%,#d97706);color:#5b3400;
+  border:5px solid #fff3bf;box-shadow:0 6px 0 #b45309,var(--shadow)}
+.payCoin:active{transform:translateY(4px)}
+.changeRow{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.changeBtn{min-width:120px;min-height:84px;border-radius:22px;background:#fff;border:5px solid var(--teal);
+  font-weight:800;font-size:1.6rem;direction:ltr;box-shadow:0 6px 0 rgba(20,60,90,.35)}
+.changeBtn.good{border-color:var(--green);background:#d8f7e3}
+.changeBtn.wiggle{animation:shake .4s}
+.recipeGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;width:100%;max-width:760px}
+.recipeCard{border-radius:28px;padding:22px 16px;color:#fff;text-align:center;min-height:210px;
+  border:5px solid rgba(255,255,255,.85);box-shadow:var(--shadow);display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:6px;transition:transform .15s,filter .15s}
+.recipeCard:active{transform:scale(.97)}
+.recipeCard .rcIc{font-size:4.4rem;line-height:1.1;filter:drop-shadow(0 6px 10px rgba(0,0,0,.3))}
+.recipeCard .rcName{font-size:1.6rem;font-weight:800;text-shadow:0 3px 0 rgba(0,0,0,.2)}
+.bowlBox{width:100%;max-width:560px;background:#fff;border-radius:28px;border:5px solid #ff8fab;
+  box-shadow:var(--shadow);padding:18px;text-align:center}
+.bowlVisual{font-size:6rem;line-height:1.15;position:relative}
+.bowlFill{font-size:2.6rem;min-height:1.3em;letter-spacing:4px}
+.stepDots{display:flex;gap:8px;justify-content:center;direction:ltr}
+.stepDot{width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.8);box-shadow:var(--shadow)}
+.stepDot.done{background:var(--green)}.stepDot.now{background:var(--sun);transform:scale(1.3)}
+.ingBtn{min-width:150px;min-height:130px;border-radius:26px;background:#fff;border:5px solid var(--sun);
+  box-shadow:0 6px 0 #d97706;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.ingBtn:active{transform:translateY(4px)}
+.ingBtn .iIc{font-size:3.6rem;line-height:1.1}.ingBtn .iName{font-weight:800;font-size:1.15rem}
+.cakeWrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;direction:ltr}
+.cakePiece{width:128px;height:128px;border-radius:50%;background:linear-gradient(160deg,#ffd93c,#ff922b);
+  border:6px solid #fff;box-shadow:var(--shadow);font-size:3rem;font-weight:800;color:#5b3400;
+  display:flex;align-items:center;justify-content:center;transition:transform .15s,background .15s}
+.cakePiece:active{transform:scale(.94)}
+.cakePiece.shared{background:linear-gradient(160deg,#d8f7e3,#2fbf71);color:#fff}
+@media(max-width:480px){
+  .choiceCard{min-height:180px}.sdCard{min-height:140px;font-size:4.2rem}
+  .payCoin{width:82px;height:82px}.cakePiece{width:104px;height:104px}
+}
+@media(prefers-reduced-motion:reduce){
+  .choiceCard.good,.choiceCard.wiggle,.sdCard.good,.sdCard.wiggle,.changeBtn.wiggle{animation:none!important}}
+body.reduced .choiceCard.good,body.reduced .choiceCard.wiggle,body.reduced .sdCard.good,
+body.reduced .sdCard.wiggle,body.reduced .changeBtn.wiggle{animation:none!important}
+
+/* ===== round 11: counting songs, bedtime calm, parent settings, outfits ===== */
+.tdCard.songs{background:linear-gradient(155deg,#312e81,#7c5cd6 55%,#ff8fab)}
+.tdCard.bedtime{background:linear-gradient(155deg,#0b1026,#1e2a5a 60%,#7c5cd6)}
+.outfitLabel{font-weight:800;font-size:.86rem;color:#17324f;background:#fff3bf;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.placeOutfit{position:absolute;top:6px;inset-inline-start:6px;background:rgba(255,255,255,.95);border-radius:999px;padding:2px 9px;font-size:1.25rem;box-shadow:var(--shadow);z-index:2;line-height:1.5}
+.propBadge .outfitLabel{margin-inline-start:4px}
+.songStage{position:relative;width:100%;max-width:760px;min-height:clamp(380px,60vw,480px);border-radius:26px;overflow:hidden;box-shadow:var(--shadow);border:5px solid rgba(255,255,255,.85);background:#0b1026}
+.songStage .countBg{position:absolute;inset:0}.songStage .countBg svg{width:100%;height:100%;display:block;direction:ltr}
+.songItems{position:relative;z-index:2;min-height:inherit;display:grid;grid-template-columns:repeat(5,1fr);align-content:center;justify-items:center;gap:8px;padding:16px;direction:ltr}
+@media(max-width:480px){.songItems{grid-template-columns:repeat(3,1fr)}}
+.songItem{position:relative;width:clamp(84px,18vw,112px);height:clamp(84px,18vw,112px);border-radius:50%;background:rgba(255,255,255,.22);border:4px solid rgba(255,255,255,.55);font-size:clamp(2.6rem,10vw,3.8rem);line-height:1;display:flex;align-items:center;justify-content:center;opacity:.45;transition:transform .18s,background .18s,opacity .18s}
+.songItem.next{opacity:1;background:rgba(255,255,255,.95);border-color:var(--sun);animation:songPulse 1s ease-in-out infinite;box-shadow:0 0 0 8px rgba(255,201,60,.35),var(--shadow)}
+.songItem.sung{opacity:1;background:#fff3bf;border-color:var(--sun)}
+.songItem:active{transform:scale(.93)}
+.songItem.wiggle{animation:shake .4s}
+.songItem .cNum{position:absolute;top:-10px;inset-inline-end:-6px;width:42px;height:42px;border-radius:50%;background:linear-gradient(180deg,#ffb03a,#ff8a1e);color:#fff;font-size:1.4rem;font-weight:800;display:none;align-items:center;justify-content:center;border:3px solid #fff;box-shadow:0 4px 10px rgba(0,0,0,.3)}
+.songItem.sung .cNum{display:flex}
+@keyframes songPulse{0%,100%{box-shadow:0 0 0 5px rgba(255,201,60,.30),var(--shadow)}50%{box-shadow:0 0 0 13px rgba(255,201,60,.55),var(--shadow)}}
+.singerRow{display:flex;gap:14px;align-items:flex-end;justify-content:center;width:100%}
+.singerRow figure{margin:0;text-align:center}
+.singerRow img{height:86px;width:auto;object-fit:contain;filter:drop-shadow(0 8px 12px rgba(0,0,0,.35))}
+.singerRow figcaption{font-weight:800;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.55)}
+.singerRow .singBounce{animation:singBounce .62s ease-in-out infinite alternate}
+@keyframes singBounce{from{transform:translateY(0) rotate(-2deg)}to{transform:translateY(-14px) rotate(2deg)}}
+.bedStage{position:relative;width:100%;max-width:760px;border-radius:26px;overflow:hidden;box-shadow:var(--shadow);border:5px solid rgba(255,255,255,.5);background:#0b1026}
+.bedStage svg{width:100%;height:auto;display:block;direction:ltr}
+.breathWrap{display:flex;flex-direction:column;align-items:center;gap:6px;width:100%}
+.breathStar{font-size:clamp(5rem,20vw,8rem);line-height:1.1;filter:drop-shadow(0 0 26px rgba(255,217,60,.75));animation:breathStar 8s ease-in-out infinite}
+@keyframes breathStar{0%,100%{transform:scale(.72)}50%{transform:scale(1.18)}}
+.breathText{font-size:clamp(1.4rem,5.6vw,2rem);font-weight:800;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.6);min-height:1.4em;text-align:center}
+.sleepItems{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;width:100%;max-width:640px;direction:ltr}
+@media(max-width:480px){.sleepItems{grid-template-columns:repeat(3,1fr)}}
+.sleepItem{position:relative;min-height:92px;border-radius:24px;background:rgba(30,42,90,.85);border:4px solid rgba(255,255,255,.4);font-size:3rem;line-height:1;display:flex;align-items:center;justify-content:center;opacity:.75;transition:transform .2s,background .2s,opacity .2s}
+.sleepItem.counted{opacity:1;background:#fff3bf;border-color:var(--sun)}
+.sleepItem .cNum{position:absolute;top:-10px;inset-inline-end:-6px;width:40px;height:40px;border-radius:50%;background:linear-gradient(180deg,#7c5cd6,#5a3fb8);color:#fff;font-size:1.3rem;font-weight:800;display:none;align-items:center;justify-content:center;border:3px solid #fff}
+.sleepItem.counted .cNum{display:flex}
+.yawnRow{display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;width:100%}
+.yawnRow img{height:76px;width:auto;object-fit:contain}
+.pjBadge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.94);border-radius:999px;padding:5px 14px;font-weight:800;color:#17324f;box-shadow:var(--shadow)}
+.setPanel{width:100%;max-width:680px;background:var(--paper);border-radius:26px;box-shadow:var(--shadow);padding:18px;text-align:start}
+.setRow{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 0;border-bottom:2px dashed #e3edf5}
+.setRow:last-child{border-bottom:none}
+.setRow .setName{font-weight:800;font-size:1.12rem}
+.setRow .setSub{font-weight:700;opacity:.75}
+.setToggle{min-height:56px;min-width:128px;border-radius:999px;font-weight:800;font-size:1.05rem;padding:10px 20px;background:#e3edf5;color:#17324f;box-shadow:0 4px 0 #c3d6e6}
+.setToggle.on{background:linear-gradient(180deg,#ffd93c,#ffb03a);color:#5b3400;box-shadow:0 4px 0 #d97706}
+@media(prefers-reduced-motion:reduce){.songItem.next,.singerRow .singBounce,.breathStar{animation:none!important}}
+body.reduced .songItem.next,body.reduced .singerRow .singBounce,body.reduced .breathStar{animation:none!important}
 </style>
 </head>
 <body>
@@ -5300,7 +5573,7 @@ function blankProfile(lang){
     player:{name:"",age:7,character:"rahim"},player2:{name:"",age:7,character:"yazan"},
     customDraw:"",customDraw2:"",voice:true,env:"auto",weak:{},bestStreak:0,arcade:blankArcade(),
     jumpWorlds:{water:{best:0,plays:0,wins:0},ice:{best:0,plays:0,wins:0},night:{best:0,plays:0,wins:0},school:{best:0,plays:0,wins:0},street:{best:0,plays:0,wins:0},ocean:{best:0,plays:0,wins:0}},
-    customLevels:[],toddler:{stickers:[],plays:{}},sceneEnv:"",sceneNight:false,sceneWeather:"sun",
+    customLevels:[],toddler:{stickers:[],plays:{}},toddlerSettings:{voice:true,music:true,reminder:0,hidden:{}},sceneEnv:"",sceneNight:false,sceneWeather:"sun",
     stats:{correct:0,wrong:0,ops:{add:0,sub:0,mul:0,div:0},coinsSpent:"0",lastPlayed:""}};
 }
 function normalizeProfile(raw){
@@ -5360,6 +5633,15 @@ function normalizeProfile(raw){
     p.toddler={stickers:Array.isArray(raw.toddler.stickers)?
       raw.toddler.stickers.filter(function(x){return x&&x.icon;}).slice(-120):[],
       plays:(raw.toddler.plays&&typeof raw.toddler.plays==="object")?raw.toddler.plays:{}};
+  }
+  p.toddlerSettings={voice:true,music:true,reminder:0,hidden:{}};
+  if(raw.toddlerSettings&&typeof raw.toddlerSettings==="object"){
+    var ts=raw.toddlerSettings;
+    p.toddlerSettings.voice=ts.voice!==false;
+    p.toddlerSettings.music=ts.music!==false;
+    p.toddlerSettings.reminder=[0,10,15,20].indexOf(ts.reminder)>=0?ts.reminder:0;
+    if(ts.hidden&&typeof ts.hidden==="object")
+      for(var hk in ts.hidden)if(ts.hidden[hk])p.toddlerSettings.hidden[hk]=true;
   }
   p.sceneEnv=typeof raw.sceneEnv==="string"?raw.sceneEnv:"";
   p.sceneNight=!!raw.sceneNight;
@@ -5864,6 +6146,7 @@ function stopMusic(){
   }
 }
 function startMusic(area){
+  if(typeof tdMusicBlocked==="function"&&tdMusicBlocked()){stopMusic();return;}
   if(!audioUnlocked||profile.musicOn===false||profile.muted||
      document.visibilityState==="hidden")return;
   var ctx=resumeAudio();if(!ctx)return;
@@ -5898,6 +6181,7 @@ function startMusic(area){
   musicTimer=setInterval(scheduler,90);
 }
 function setMusicArea(area){
+  if(typeof tdMusicBlocked==="function"&&tdMusicBlocked()){stopMusic();return;}
   if(!MUSIC_TRACKS[area])area="journey";
   desiredMusicArea=area;
   if(profile.musicOn===false||profile.muted){stopMusic();return;}
@@ -6212,6 +6496,9 @@ function speak(text,persona,opts){
   var lang=opts.lang||profile.lang;
   if(!audioUnlocked||!("speechSynthesis" in window))return false;
   if(!opts.force&&(!profile.voice||profile.muted))return false;
+  if(!opts.force&&typeof currentScreen!=="undefined"&&currentScreen&&
+     String(currentScreen.name||"").indexOf("toddler")===0&&
+     typeof tdSettings==="function"&&tdSettings().voice===false)return false;
   var clean=spokenText(text,lang);
   if(!clean)return false;
   var token=speakToken=(speakToken||0)+1;
@@ -6535,6 +6822,14 @@ function rerenderCurrent(){
   else if(c.name==="toddlerMatch")showToddlerMatch();
   else if(c.name==="toddlerCount")showToddlerCount(c.set);
   else if(c.name==="toddlerColor")showToddlerColor(c.page||0);
+  else if(c.name==="toddlerShapes")showToddlerShapes(c.mode);
+  else if(c.name==="toddlerPeek")showToddlerPeek(c.variant,c.round);
+  else if(c.name==="toddlerAnimals")showToddlerAnimals(c.quiz);
+  else if(c.name==="toddlerTrace")showToddlerTrace(1);
+  else if(c.name==="toddlerBigSmall")showToddlerBigSmall();
+  else if(c.name==="toddlerSameDiff")showToddlerSameDiff();
+  else if(c.name==="arcadeMarket")showMarketGame("jp");
+  else if(c.name==="arcadeCooking")showCookingGame(null);
   else if(c.name==="places")showPlaces(c.place);
   else if(c.name==="jumpWorlds")showJumpWorlds();
   else if(c.name==="jumpWorld")showJumpWorld(c.world);
@@ -6956,6 +7251,8 @@ function showHome(){
     arcadeHeroHTML()+
     rocketHeroHTML()+
     bossHeroHTML()+
+    placesHeroHTML()+
+    r10HeroHTML()+
     installButtonHTML(true)+
     '<div class="homeHero">'+
       '<div class="homeTrio">'+
@@ -7019,6 +7316,9 @@ function showHome(){
   document.getElementById("mArcade").onclick=function(){sndJump();showArcade();};
   document.getElementById("mRocket").onclick=function(){sndJump();showRocketGame();};
   document.getElementById("mBoss").onclick=function(){sndJump();showBosses();};
+  document.getElementById("mPlaces").onclick=function(){sndJump();showPlaces(profile.sceneEnv||"jp-classroom");};
+  document.getElementById("mMarket").onclick=function(){sndJump();showMarketGame("jp");};
+  document.getElementById("mCooking").onclick=function(){sndJump();showCookingGame(null);};
   document.getElementById("envBtn").onclick=function(){sndClick();showEnvs();};
   document.getElementById("diffBtn").onclick=function(){sndClick();showDifficulty();};
   document.getElementById("editPlayerBtn").onclick=function(){sndClick();showSetup();};
@@ -7957,7 +8257,9 @@ AL.ja.rocketWin="つきに ついたよ、ヒーロー！ 🌕 うさぎが い�
 function blankArcade(){
   return {car:{best:0,plays:0,wins:0},balloon:{best:0,plays:0,wins:0},
     memory:{best:0,plays:0,wins:0},balance:{best:0,plays:0,wins:0},
-    rocket:{best:0,plays:0,wins:0},
+    rocket:{best:0,plays:0,wins:0},lunch:{best:0,plays:0,wins:0},
+    crossing:{best:0,plays:0,wins:0},dive:{best:0,plays:0,wins:0},
+    market:{best:0,plays:0,wins:0},cooking:{best:0,plays:0,wins:0},
     boss:{plays:0,best:0,wins:{}},
     daily:{doneDate:"",streak:0,lastDate:"",bestStreak:0,totalDone:0,
       history:{},chestsClaimed:{},lastCorrect:0,lastScore:0},
@@ -7966,7 +8268,7 @@ function blankArcade(){
 function normalizeArcade(raw){
   var a=blankArcade();
   if(!raw||typeof raw!=="object")return a;
-  ["car","balloon","memory","balance","rocket"].forEach(function(k){
+  ["car","balloon","memory","balance","rocket","lunch","crossing","dive","market","cooking"].forEach(function(k){
     if(raw[k]&&typeof raw[k]==="object"){
       a[k].best=raw[k].best||0;a[k].plays=raw[k].plays||0;a[k].wins=raw[k].wins||0;
     }
@@ -8004,6 +8306,8 @@ function normalizeArcade(raw){
 function arcadeStats(){
   if(!profile.arcade)profile.arcade=blankArcade();
   if(!profile.arcade.rocket)profile.arcade.rocket={best:0,plays:0,wins:0};
+  ["lunch","crossing","dive","market","cooking"].forEach(function(k){
+    if(!profile.arcade[k])profile.arcade[k]={best:0,plays:0,wins:0};});
   if(!profile.arcade.boss||typeof profile.arcade.boss!=="object")
     profile.arcade.boss={plays:0,best:0,wins:{}};
   if(!profile.arcade.boss.wins)profile.arcade.boss.wins={};
@@ -8135,7 +8439,12 @@ function arcBadges(){
     {icon:"🧠",on:a.memory.wins>0},{icon:"⚖️",on:a.balance.wins>0},
     {icon:"🔥",on:a.bestCombo>=5},{icon:"🌞",on:a.daily.streak>=3},
     {icon:"💯",on:a.totalCorrect>=100},{icon:"🚀",on:a.rocket.wins>0},
-    {icon:"⭐",on:played>=5},{icon:"🐲",on:bossWins>0}
+    {icon:"⭐",on:played>=5},{icon:"🐲",on:bossWins>0},
+    {icon:"🍱",on:!!(a.lunch&&a.lunch.wins>0)},
+    {icon:"🚦",on:!!(a.crossing&&a.crossing.wins>0)},
+    {icon:"🤿",on:!!(a.dive&&a.dive.wins>0)},
+    {icon:"🛒",on:!!(a.market&&a.market.wins>0)},
+    {icon:"👨‍🍳",on:!!(a.cooking&&a.cooking.wins>0)}
   ];
 }
 function todayKey(d){
@@ -8177,6 +8486,11 @@ function showArcade(){
       card("balloon","🎈🐠",A.balName,A.balSub,"linear-gradient(160deg,#0284c7,#38bdf8)")+
       card("memory","🃏",A.memName,A.memSub,"linear-gradient(160deg,#7c3aed,#db2777)")+
       card("balance","⚖️",A.bal2Name,A.bal2Sub,"linear-gradient(160deg,#b45309,#f59e0b)")+
+      card("lunch","🍱",r9().lunch,r9().lunchSub,"linear-gradient(160deg,#0a9384,#f59e0b)")+
+      card("crossing","🚦🚃",r9().cross,r9().crossSub,"linear-gradient(160deg,#15803d,#0ea5a4)")+
+      card("dive","🤿🌊",r9().dive,r9().diveSub,"linear-gradient(160deg,#075985,#0891b2)")+
+      card("market","🛒🏮",r10().market,r10().marketSub,"linear-gradient(160deg,#b45309,#e8590c)")+
+      card("cooking","👨‍🍳🥞",r10().cooking,r10().cookingSub,"linear-gradient(160deg,#c2255c,#ffb03a)")+
     '</div>'+
     '<div class="sectionTitle">'+A.badges+'</div>'+
     '<div class="badgeRow">'+badges.map(function(b,i){
@@ -8204,6 +8518,11 @@ function showArcade(){
       else if(id==="balloon")showBalloonGame("balloon");
       else if(id==="memory")showMemoryGame();
       else if(id==="balance")showBalanceGame();
+      else if(id==="lunch")showLunchGame();
+      else if(id==="crossing")showCrossingGame();
+      else if(id==="dive")showDiveGame();
+      else if(id==="market")showMarketGame("jp");
+      else if(id==="cooking")showCookingGame(null);
     };
   });
 }
@@ -10218,7 +10537,7 @@ function tapChest(btn){
   if(pending.length)later(function(){showPrizeCelebration(pending);},1600);
 }
 /* ----- parent summary behind a small grown-up math gate ----- */
-function showParentGate(){
+function showParentGate(dest){
   var D=dl(),L=t();
   var a=rnd(6,9),b=rnd(6,9),ans=a*b;
   var opts=shuffle([ans,ans+a,ans-b,ans+10].filter(function(v,i,arr){
@@ -10238,7 +10557,7 @@ function showParentGate(){
   ov.querySelectorAll("[data-gate]").forEach(function(btn){
     btn.onclick=function(){
       if(parseInt(btn.getAttribute("data-gate"),10)===ans){
-        ov.remove();sndGood();showParentSummary();
+        ov.remove();sndGood();if(dest==="toddler")showToddlerSettings();else showParentSummary();
       }else{
         btn.classList.add("bad");btn.disabled=true;sndBad();
         document.getElementById("gateFb").textContent=D.gateWrong;
@@ -11432,7 +11751,12 @@ function runJumpStage(cfg){
     }
     if(world==="school"||world==="street"){
       ctx.font="27px sans-serif";
-      ctx.fillText(world==="school"?"🎒":"🧢",x+40,y+8);
+      ctx.fillText("🧢",x+30,y+2);
+      ctx.fillText(world==="school"?"🎒":"🛍️",x+42,y+34);
+    }
+    if(swim){
+      ctx.font="22px sans-serif";
+      ctx.fillText("🩴",x+34,y+player.h+4);
     }
     if(world==="night"){
       var lx=x+27+player.dir*40,ly=y+44+Math.sin(time*5)*3;
@@ -12207,9 +12531,25 @@ function sceneSVG(id,night,weather){
   else if(id==="ocean-kelp")inner=scKelp(night);
   else if(id==="ocean-deep")inner=scDeep(night);
   else if(id==="eg-nile")inner=scNile(night);
+  else if(id==="jp-genkan")inner=scGenkan(night);
+  else if(id==="jp-pool")inner=scPool(night);
+  else if(id==="jp-schoolyard")inner=scSchoolyard(night);
+  else if(id==="jp-alley")inner=scAlley(night);
+  else if(id==="jp-canal")inner=scCanal(night);
+  else if(id==="ocean-turtle")inner=scTurtle(night);
+  else if(id==="ocean-whale")inner=scWhale(night);
+  else if(id==="jp-science")inner=scScience(night);
+  else if(id==="jp-music")inner=scMusic(night);
+  else if(id==="jp-matsuri")inner=scMatsuri(night);
+  else if(id==="jp-harbor")inner=scHarbor(night);
+  else if(id==="ocean-tidepool")inner=scTidepool(night);
+  else if(id==="ocean-aquarium")inner=scAquarium(night);
+  else if(id==="jp-kitchen")inner=scKitchen(night);
+  else if(id==="eg-market")inner=scEgMarket(night);
   else inner=scClassroom(night,false);
   var indoor=id.indexOf("jp-")===0&&id!=="jp-shotengai"&&id!=="jp-station"&&
-    id!=="jp-crossing"&&id!=="jp-konbini";
+    id!=="jp-crossing"&&id!=="jp-konbini"&&id!=="jp-pool"&&id!=="jp-schoolyard"&&
+    id!=="jp-alley"&&id!=="jp-canal"&&id!=="jp-matsuri"&&id!=="jp-harbor";
   return '<svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" role="img" '+
    'aria-label="'+esc(placeMeta(id)[profile.lang])+'">'+inner+
    (weather&&weather!=="sun"&&id.indexOf("ocean")!==0?scWeather(weather,night):"")+
@@ -12220,7 +12560,12 @@ function heroBadgeHTML(placeId){
   var p=placeMeta(placeId),img=charImg(profile.player.character,1);
   var av=img?'<img src="'+img+'" alt="">':
     '<span style="font-size:2rem">'+(charMeta(profile.player.character).face||"⭐")+'</span>';
-  return '<span class="heroBadge">'+av+'<span class="hbIc" aria-hidden="true">'+p.badge+'</span></span>';
+  var outfit=(typeof outfitForPlace==="function")?outfitForPlace(placeId):null;
+  var icons=outfit?outfit.icons:p.badge;
+  var label=outfit?outfit[profile.lang]:"";
+  return '<span class="heroBadge" title="'+esc(label)+'">'+av+
+    '<span class="hbIc" aria-hidden="true">'+icons+'</span>'+
+    (label?'<span class="outfitLabel">'+esc(label)+'</span>':"")+'</span>';
 }
 function applySceneBG(){
   var el=document.getElementById("sceneBG");
@@ -12306,6 +12651,18 @@ function showToddler(){
       '<span class="tdName">'+esc(D.count)+'</span><span class="tdSub">'+esc(D.countSub)+'</span></button>'+
     '<button class="tdCard color" id="tdColor"><span class="tdIc" aria-hidden="true">🎨🌈</span>'+
       '<span class="tdName">'+esc(D.color)+'</span><span class="tdSub">'+esc(D.colorSub)+'</span></button>'+
+    '<button class="tdCard shapes" id="tdShapes"><span class="tdIc" aria-hidden="true">🔷♥★</span>'+
+      '<span class="tdName">'+esc(r9().shapes)+'</span><span class="tdSub">'+esc(r9().shapesSub)+'</span></button>'+
+    '<button class="tdCard peek" id="tdPeek"><span class="tdIc" aria-hidden="true">🐰🚪</span>'+
+      '<span class="tdName">'+esc(r9().peek)+'</span><span class="tdSub">'+esc(r9().peekSub)+'</span></button>'+
+    '<button class="tdCard animals" id="tdAnimals"><span class="tdIc" aria-hidden="true">🦁🐋</span>'+
+      '<span class="tdName">'+esc(r9().animals)+'</span><span class="tdSub">'+esc(r9().animalsSub)+'</span></button>'+
+    '<button class="tdCard trace" id="tdTrace"><span class="tdIc" aria-hidden="true">✏️1️⃣2️⃣</span>'+
+      '<span class="tdName">'+esc(r10().trace)+'</span><span class="tdSub">'+esc(r10().traceSub)+'</span></button>'+
+    '<button class="tdCard bigsmall" id="tdBigSmall"><span class="tdIc" aria-hidden="true">🐘🐭</span>'+
+      '<span class="tdName">'+esc(r10().bigsmall)+'</span><span class="tdSub">'+esc(r10().bigsmallSub)+'</span></button>'+
+    '<button class="tdCard samediff" id="tdSameDiff"><span class="tdIc" aria-hidden="true">🍓🍓🍎</span>'+
+      '<span class="tdName">'+esc(r10().samediff)+'</span><span class="tdSub">'+esc(r10().samediffSub)+'</span></button>'+
     '</div>'+stickerStripHTML()+
     '<button class="btn violet tdBigBtn" id="tdPlaces">'+esc(D.places)+'</button>'+
     coinPanelHTML()+'</div>';
@@ -12317,6 +12674,13 @@ function showToddler(){
   document.getElementById("tdCount").onclick=function(){sndJump();showToddlerCount("fish");};
   document.getElementById("tdColor").onclick=function(){sndJump();showToddlerColor(0);};
   document.getElementById("tdPlaces").onclick=function(){sndJump();showPlaces("jp-classroom");};
+  document.getElementById("tdShapes").onclick=function(){sndJump();showToddlerShapes("shape");};
+  document.getElementById("tdPeek").onclick=function(){sndJump();showToddlerPeek("class",1);};
+  document.getElementById("tdAnimals").onclick=function(){sndJump();showToddlerAnimals(false);};
+  document.getElementById("tdTrace").onclick=function(){sndJump();showToddlerTrace(1);};
+  document.getElementById("tdBigSmall").onclick=function(){sndJump();showToddlerBigSmall();};
+  document.getElementById("tdSameDiff").onclick=function(){sndJump();showToddlerSameDiff();};
+  if(typeof r11ToddlerAugment==="function")r11ToddlerAugment();
   speak(D.sub,"usagi");
 }
 function showToddlerMatch(){
@@ -12584,11 +12948,13 @@ function showToddlerColor(page){
 /* ----- places gallery: school / streets / ocean / Egypt ----- */
 function placesGridHTML(selectedId){
   var P=pl(),h="";
-  ["school","street","ocean","egypt"].forEach(function(g){
+  ["school","street","ocean","home","egypt"].forEach(function(g){
     h+='<div class="sectionTitle">'+esc(P.groups[g])+'</div><div class="placeGrid">'+
       PLACES.filter(function(p){return p.group===g;}).map(function(p){
+        var of=(typeof outfitForPlace==="function")?outfitForPlace(p.id):null;
         return '<button class="placeCard'+(p.id===selectedId?" sel":"")+'" data-place="'+p.id+'">'+
           '<span class="plCheck">✓</span>'+
+          (of?'<span class="placeOutfit" title="'+esc(of[profile.lang])+'">'+of.icons+'</span>':"")+
           sceneSVG(p.id,!!profile.sceneNight,profile.sceneWeather||"sun")+
           '<div class="plName">'+p.icon+" "+esc(p[profile.lang])+'</div></button>';
       }).join("")+'</div>';
@@ -12651,6 +13017,2454 @@ function showPlaces(selectedId){
     };
   });
   speak(sel[profile.lang],"usagi");
+}
+
+
+/* ===== round 9: toddler expansion + realistic school/street/ocean games
+   + more places inside Japanese schools, Japanese streets and the ocean.
+   All save data additive; progress, coins, prizes, stickers untouched. */
+var R9={
+ar:{shapes:"فرز الأشكال والألوان 🔷",shapesSub:"حط كل شكل في السلة اللي شبهه، أو افرز بالألوان!",
+ shapesHow:"دوس على شكل، وبعدين دوس على السلة الصح يا بطل!",byShape:"بالشكل 🔷",byColor:"باللون 🎨",
+ shapeNames:{circle:"دايرة",square:"مربع",triangle:"مثلث",star:"نجمة",heart:"قلب"},
+ colorNames:{red:"أحمر",blue:"أزرق",yellow:"أصفر",green:"أخضر"},
+ sortHintShape:function(s){return "قربنا! دور على سلة الـ"+s+" 💛";},
+ sortHintColor:function(c){return "قربنا! دور على سلة اللون الـ"+c+" 💛";},
+ peek:"فين أوساجي؟ 🐰",peekSub:"أوساجي مستخبي! دوس على الأبواب والشجيرات عشان تلاقيه!",
+ peekHow:"دوس على مكان مكان… أوساجي مستخبي في حتة منهم!",peekClass:"الفصل 🏫",peekOcean:"المحيط 🌊",
+ peekCount:function(n,w){return n+" — "+w+"! لسه بندور… 👀";},
+ peekFound:"لقيت أوساجي! 🎉🐰",peekEmpty:["مش هنا! 🙈","فاضي! كمّل تدوير 💛","أوساجي بيضحك ومستخبي! 😄","قربنا قوي! 👀"],
+ round:function(n,t){return "جولة "+n+" من "+t;},
+ animals:"أصوات الحيوانات 🦁",animalsSub:"دوس على الحيوان واسمع صوته واعرف حكايته!",
+ animalsHow:"دوس على أي حيوان يا بطل!",quiz:"مين بيقول كده؟ 🎧",freePlay:"العب بحرية 🐾",
+ quizHow:"اسمع الصوت… ودوس على الحيوان الصح!",quizRight:"صح! ده هو! 🎉",quizWrong:"قربنا! اسمع تاني وجرّب 💛",
+ quizScore:function(n,t){return "جبت "+n+" من "+t+" 🎧";},hearAgain:"اسمع تاني 🔊",finishBtn:"خلصت! 🌟",
+ lunch:"تقديم أكل المدرسة 🍱",lunchSub:"جهّز صواني أكل المدرسة اليابانية: لبن ورز وبرتقال بالعدد الصح!",
+ lunchHow:"اقرا طلب الفصل، ودوس على الأكل عشان تحطه في الصينية، وبعدين قدّمها!",
+ milk:"لبن",rice:"رز",orange:"برتقال",trayEmpty:"الصينية فاضية… حط الأكل هنا 🍱",
+ serve:"قدّم الصينية 🍱",undoOne:"شيل واحد ↩️",clearTray:"فضّي الصينية 🧽",
+ order:function(c){return "طلب فصل "+c+" 📋";},
+ lunchGood:"الصينية مظبوطة! الفصل كله مبسوط وبيقول شكرًا! 🎉🍱",
+ lunchMore:function(item,n){return "قربنا! محتاجين "+item+" أكتر… ناقص "+n+" 💛";},
+ lunchLess:function(item,n){return "قربنا! الـ"+item+" زيادة "+n+"، شيل شوية 💛";},
+ lunchWin:"قدّمت كل الصواني صح! بطل أكل المدرسة! 🍱🏆 أوساجي بيحتفل بيك!",
+ classNames:["النجوم ⭐","الساكورا 🌸","الأرانب 🐰","البحر 🌊","الشمس ☀️","القطر 🚃"],
+ cross:"عبور الشارع والتذاكر 🚦",crossSub:"استنى الأخضر، بص شمال ويمين، اعبر بأمان، وبعدين اشتري تذكرة القطر!",
+ crossHow:"استنى الإشارة الخضرا، دوس بص شمال وبص يمين، وبعدين اعبر!",
+ lookL:"بص شمال 👈",lookR:"بص يمين 👉",crossBtn:"اعبر دلوقتي 🚶",
+ waitRed:"الإشارة حمرا! استنى يا بطل ✋",lookFirst:"بص شمال ويمين الأول 👀",
+ greenGo:"خضرا! وبصيت كويس… اعبر بأمان! 🚦",
+ crossed:function(s){return "عبرت بأمان وجمعت أرقام مجموعها "+s+"! 🎉";},
+ ticketHow:"دلوقتي في المحطة! اشتري التذكرة وادفع بالعملات، وخد الباقي الصح!",
+ ticketTo:function(d){return "تذكرة لـ"+d+" 🚃";},price:function(p){return "السعر: "+p+" عملة";},
+ paid:function(p){return "دفعت: "+p;},payExact:"دفعت بالظبط! مفيش باقي 🎉",
+ changeQ:function(paid,price){return "دفعت "+paid+" والسعر "+price+"… الباقي كام؟";},
+ changeGood:"باقي صح! التذكرة بتاعتك، رحلة سعيدة! 🚃🎉",
+ changeBad:"قربنا! احسب: اللي دفعته ناقص السعر 💛",
+ stations:["المدرسة 🏫","الحديقة 🌸","البحر 🌊","المكتبة 📚"],
+ crossWin:"عبرت بأمان واشتريت تذاكرك صح! بطل الشارع والمحطة! 🚦🏆 أوساجي بيحتفل بيك!",
+ dive:"غطس المحيط وجمع وعدّ 🤿",diveSub:"اغطس في غابة الكِلب والشعاب، واجمع العدد المطلوب وعدّ بصوت عالي!",
+ diveHow:"حرّك بطلك بالأسهم أو اسحبه، واجمع المطلوب. ابعد عن قنديل البحر!",
+ diveTarget:function(n,item){return "اجمع "+n+" "+item+"!";},
+ diveCount:function(n,item){return n+" "+item+"! كمّل يا بطل 🤿";},
+ diveJelly:"قنديل البحر زقّك بشويش! ابعد عنه وكمّل 💛",
+ diveDone:"جمعتهم كلهم! 🎉",diveWin:"خلّصت الغطسات كلها! بطل المحيط! 🌊🏆 أوساجي بيحتفل بيك!",
+ creatures:{shell:"صدفة",starfish:"نجمة بحر",fish:"سمكة",pearl:"لؤلؤة"},
+ placesHero:"أماكن حلوة جديدة 🌄",placesHeroSub:"جوه المدرسة اليابانية، جوه شوارع اليابان، وجوه المحيط — اختار مكانك والعب فيه!"},
+en:{shapes:"Shapes & Colors Sorting 🔷",shapesSub:"Put every shape in its matching basket, or sort by color!",
+ shapesHow:"Tap a shape, then tap the right basket, hero!",byShape:"By shape 🔷",byColor:"By color 🎨",
+ shapeNames:{circle:"circle",square:"square",triangle:"triangle",star:"star",heart:"heart"},
+ colorNames:{red:"red",blue:"blue",yellow:"yellow",green:"green"},
+ sortHintShape:function(s){return "Almost! Look for the "+s+" basket 💛";},
+ sortHintColor:function(c){return "Almost! Look for the "+c+" basket 💛";},
+ peek:"Find Usagi Peekaboo 🐰",peekSub:"Usagi is hiding! Tap the doors and bushes to find him!",
+ peekHow:"Tap one spot at a time… Usagi is hiding in one of them!",peekClass:"Classroom 🏫",peekOcean:"Ocean 🌊",
+ peekCount:function(n,w){return n+" — "+w+"! Still looking… 👀";},
+ peekFound:"You found Usagi! 🎉🐰",peekEmpty:["Not here! 🙈","Empty! Keep looking 💛","Usagi is giggling in his hiding spot! 😄","So close! 👀"],
+ round:function(n,t){return "Round "+n+" of "+t;},
+ animals:"Animal Sounds 🦁",animalsSub:"Tap an animal, hear its sound, and learn its story!",
+ animalsHow:"Tap any animal, hero!",quiz:"Who says that? 🎧",freePlay:"Free play 🐾",
+ quizHow:"Listen to the sound… then tap the right animal!",quizRight:"Yes! That's the one! 🎉",quizWrong:"Almost! Listen again and try 💛",
+ quizScore:function(n,t){return "You got "+n+" of "+t+" 🎧";},hearAgain:"Hear it again 🔊",finishBtn:"I finished! 🌟",
+ lunch:"School Lunch Serving 🍱",lunchSub:"Serve Japanese school lunch trays: milk, rice and oranges in the right counts!",
+ lunchHow:"Read the class order, tap food to put it on the tray, then serve it!",
+ milk:"milk",rice:"rice",orange:"orange",trayEmpty:"The tray is empty… put the food here 🍱",
+ serve:"Serve the tray 🍱",undoOne:"Take one back ↩️",clearTray:"Clear tray 🧽",
+ order:function(c){return "Order for the "+c+" class 📋";},
+ lunchGood:"Perfect tray! The whole class is happy and says thank you! 🎉🍱",
+ lunchMore:function(item,n){return "Almost! We need more "+item+"… "+n+" to go 💛";},
+ lunchLess:function(item,n){return "Almost! That's "+n+" too many "+item+", take some back 💛";},
+ lunchWin:"You served every tray perfectly! School lunch hero! 🍱🏆 Usagi is celebrating you!",
+ classNames:["Stars ⭐","Sakura 🌸","Rabbits 🐰","Ocean 🌊","Sun ☀️","Train 🚃"],
+ cross:"Street Crossing & Train Tickets 🚦",crossSub:"Wait for green, look left and right, cross safely, then buy your train ticket!",
+ crossHow:"Wait for the green light, tap look left and look right, then cross!",
+ lookL:"Look left 👈",lookR:"Look right 👉",crossBtn:"Cross now 🚶",
+ waitRed:"Red light! Wait, hero ✋",lookFirst:"Look left and right first 👀",
+ greenGo:"Green! And you looked both ways… cross safely! 🚦",
+ crossed:function(s){return "You crossed safely and collected numbers adding up to "+s+"! 🎉";},
+ ticketHow:"Now at the station! Buy the ticket, pay with coins, and take the right change!",
+ ticketTo:function(d){return "Ticket to "+d+" 🚃";},price:function(p){return "Price: "+p+" coins";},
+ paid:function(p){return "Paid: "+p;},payExact:"Exact payment! No change needed 🎉",
+ changeQ:function(paid,price){return "You paid "+paid+" and the price is "+price+"… how much change?";},
+ changeGood:"Right change! Here's your ticket — happy trip! 🚃🎉",
+ changeBad:"Almost! Work it out: what you paid minus the price 💛",
+ stations:["School 🏫","Park 🌸","Sea 🌊","Library 📚"],
+ crossWin:"You crossed safely and bought every ticket right! Street and station hero! 🚦🏆 Usagi is celebrating you!",
+ dive:"Ocean Dive Collect-and-Count 🤿",diveSub:"Dive through the kelp forest and reef, collect the target count, and count out loud!",
+ diveHow:"Move your hero with the arrows or drag, and collect the target. Dodge the jellyfish!",
+ diveTarget:function(n,item){return "Collect "+n+" "+item+"!";},
+ diveCount:function(n,item){return n+" "+item+"! Keep going, hero 🤿";},
+ diveJelly:"The jellyfish gently bounced you! Swim around it 💛",
+ diveDone:"You collected them all! 🎉",diveWin:"You finished every dive! Ocean hero! 🌊🏆 Usagi is celebrating you!",
+ creatures:{shell:"shells",starfish:"starfish",fish:"fish",pearl:"pearls"},
+ placesHero:"Wonderful New Places 🌄",placesHeroSub:"Inside a Japanese school, inside Japanese streets, and inside the ocean — pick your place and play there!"},
+ja:{shapes:"かたちと いろの おかたづけ 🔷",shapesSub:"かたちを おなじ かごに いれよう。いろでも わけられるよ！",
+ shapesHow:"かたちを タップして、正しい かごを タップしてね！",byShape:"かたちで 🔷",byColor:"いろで 🎨",
+ shapeNames:{circle:"まる",square:"しかく",triangle:"さんかく",star:"ほし",heart:"ハート"},
+ colorNames:{red:"あか",blue:"あお",yellow:"きいろ",green:"みどり"},
+ sortHintShape:function(s){return "おしい！ "+s+"の かごを さがしてね 💛";},
+ sortHintColor:function(c){return "おしい！ "+c+"の かごを さがしてね 💛";},
+ peek:"うさぎ かくれんぼ 🐰",peekSub:"うさぎが かくれてるよ！ ドアや くさを タップして みつけよう！",
+ peekHow:"ひとつずつ タップしてね。うさぎは どこかに かくれてるよ！",peekClass:"きょうしつ 🏫",peekOcean:"うみ 🌊",
+ peekCount:function(n,w){return n+" — "+w+"！ まだ さがしてるよ… 👀";},
+ peekFound:"うさぎを みつけた！ 🎉🐰",peekEmpty:["ここじゃ ないよ！ 🙈","からっぽ！ そのちょうし 💛","うさぎが わらいながら かくれてるよ！ 😄","もう すぐだよ！ 👀"],
+ round:function(n,t){return n+" / "+t+" かいめ";},
+ animals:"どうぶつの こえ 🦁",animalsSub:"どうぶつを タップして、こえを きいて、おはなしを しろう！",
+ animalsHow:"すきな どうぶつを タップしてね！",quiz:"だれの こえ？ 🎧",freePlay:"じゆうに あそぶ 🐾",
+ quizHow:"こえを きいて、正しい どうぶつを タップしてね！",quizRight:"そう！ その どうぶつだよ！ 🎉",quizWrong:"おしい！ もういちど きいて ためしてね 💛",
+ quizScore:function(n,t){return n+" / "+t+" せいかい 🎧";},hearAgain:"もういちど きく 🔊",finishBtn:"できた！ 🌟",
+ lunch:"きゅうしょくを くばろう 🍱",lunchSub:"にほんの きゅうしょくトレー：ぎゅうにゅう、ごはん、みかんを 正しい かずで！",
+ lunchHow:"クラスの ちゅうもんを よんで、たべものを タップして トレーに のせて、くばろう！",
+ milk:"ぎゅうにゅう",rice:"ごはん",orange:"みかん",trayEmpty:"トレーは からっぽ… たべものを ここに のせてね 🍱",
+ serve:"トレーを くばる 🍱",undoOne:"ひとつ もどす ↩️",clearTray:"トレーを からに 🧽",
+ order:function(c){return c+"クラスの ちゅうもん 📋";},
+ lunchGood:"かんぺきな トレー！ クラスみんな よろこんで ありがとう！ 🎉🍱",
+ lunchMore:function(item,n){return "おしい！ "+item+"が あと "+n+"こ ほしいな 💛";},
+ lunchLess:function(item,n){return "おしい！ "+item+"が "+n+"こ おおいよ、もどしてね 💛";},
+ lunchWin:"ぜんぶの トレーを かんぺきに くばったよ！ きゅうしょくの ヒーロー！ 🍱🏆 うさぎが おいわいしてるよ！",
+ classNames:["ほし ⭐","さくら 🌸","うさぎ 🐰","うみ 🌊","たいよう ☀️","でんしゃ 🚃"],
+ cross:"おうだんほどうと きっぷ 🚦",crossSub:"あおに なるまで まって、ひだりと みぎを みて、安全に わたって、でんしゃの きっぷを かおう！",
+ crossHow:"あおしんごうを まって、ひだりを みる・みぎを みるを タップして、わたろう！",
+ lookL:"ひだりを みる 👈",lookR:"みぎを みる 👉",crossBtn:"いま わたる 🚶",
+ waitRed:"あかしんごう！ まってね ✋",lookFirst:"まず ひだりと みぎを みてね 👀",
+ greenGo:"あおだよ！ りょうほう みたね… 安全に わたろう！ 🚦",
+ crossed:function(s){return "安全に わたって、かずを あわせて "+s+" あつめたよ！ 🎉";},
+ ticketHow:"つぎは えきだよ！ きっぷを かって、コインで はらって、正しい おつりを もらおう！",
+ ticketTo:function(d){return d+"までの きっぷ 🚃";},price:function(p){return "ねだん："+p+" コイン";},
+ paid:function(p){return "はらった："+p;},payExact:"ぴったり はらえた！ おつりは ないよ 🎉",
+ changeQ:function(paid,price){return paid+" はらって、ねだんは "+price+"… おつりは いくら？";},
+ changeGood:"正しい おつり！ きっぷを どうぞ、よい たびを！ 🚃🎉",
+ changeBad:"おしい！ はらった おかね ひく ねだんだよ 💛",
+ stations:["がっこう 🏫","こうえん 🌸","うみ 🌊","としょかん 📚"],
+ crossWin:"安全に わたって、きっぷも ぜんぶ 正しく かえたよ！ まちと えきの ヒーロー！ 🚦🏆 うさぎが おいわいしてるよ！",
+ dive:"うみに もぐって あつめて かぞえよう 🤿",diveSub:"こんぶの もりと サンゴしょうに もぐって、ほしい かずを あつめて、こえに だして かぞえよう！",
+ diveHow:"やじるしか ドラッグで ヒーローを うごかして、あつめよう。クラゲに きをつけて！",
+ diveTarget:function(n,item){return item+"を "+n+"こ あつめよう！";},
+ diveCount:function(n,item){return item+" "+n+"こ！ そのちょうし 🤿";},
+ diveJelly:"クラゲに そっと はじかれたよ！ よけて およごう 💛",
+ diveDone:"ぜんぶ あつめたよ！ 🎉",diveWin:"ぜんぶの ダイビング クリア！ うみの ヒーロー！ 🌊🏆 うさぎが おいわいしてるよ！",
+ creatures:{shell:"かいがら",starfish:"ヒトデ",fish:"さかな",pearl:"しんじゅ"},
+ placesHero:"すてきな あたらしい ばしょ 🌄",placesHeroSub:"にほんの がっこうの なか、にほんの まちの なか、うみの なか。すきな ばしょを えらんで あそぼう！"}};
+function r9(){return R9[profile.lang]||R9.ar;}
+AL.ar.badgeNames.push("بطل أكل المدرسة","بطل العبور والتذاكر","بطل الغطس");
+AL.ar.badgeHints.push("قدّم صواني أكل المدرسة","اعبر بأمان واشتري التذاكر","اخلص غطسات المحيط");
+AL.en.badgeNames.push("Lunch Hero","Crossing & Tickets Hero","Dive Hero");
+AL.en.badgeHints.push("Serve the school lunch trays","Cross safely and buy tickets","Finish the ocean dives");
+AL.ja.badgeNames.push("きゅうしょく ヒーロー","おうだんと きっぷ ヒーロー","ダイビング ヒーロー");
+AL.ja.badgeHints.push("きゅうしょくトレーを くばる","安全に わたって きっぷを かう","うみの ダイビングを クリア");
+
+/* ----- more places: inside school / streets / ocean ----- */
+PLACES.push(
+ {id:"jp-genkan",group:"school",icon:"👟",badge:"🎒",jump:"school",ar:"مدخل المدرسة ودواليب الجزم",en:"School Entrance & Shoe Lockers",ja:"げんかんと くつばこ"},
+ {id:"jp-pool",group:"school",icon:"🏊",badge:"🎒",jump:"school",ar:"حمام سباحة المدرسة",en:"School Pool",ja:"がっこうの プール"},
+ {id:"jp-schoolyard",group:"school",icon:"🌸",badge:"🎒",jump:"school",ar:"حوش المدرسة والساكورا",en:"Schoolyard & Sakura",ja:"こうていと さくら"},
+ {id:"jp-alley",group:"street",icon:"🥤",badge:"🧢",jump:"street",ar:"زقاق ياباني وماكينة مشروبات",en:"Japanese Alley & Drink Machine",ja:"ろじと じどうはんばいき"},
+ {id:"jp-canal",group:"street",icon:"🌉",badge:"🧢",jump:"street",ar:"كوبري القناة في الحي",en:"Neighborhood Canal Bridge",ja:"まちの かわと はし"},
+ {id:"ocean-turtle",group:"ocean",icon:"🐢",badge:"🤿",jump:"ocean",ar:"سلحفاة البحر ومرج الأعشاب",en:"Sea Turtle & Seagrass Meadow",ja:"ウミガメと アマモの くさはら"},
+ {id:"ocean-whale",group:"ocean",icon:"🐋",badge:"🤿",jump:"ocean",ar:"الحوت الأزرق والعوالق",en:"Blue Whale & Plankton",ja:"シロナガスクジラと プランクトン"});
+function scGenkan(night){
+  var s=scSky(night,"#fde68a","#fff7d6");
+  s+='<rect y="356" width="800" height="94" fill="#94a3b8"/><rect y="336" width="800" height="22" fill="#c98a4b"/>';
+  s+=scWindows(night,[640],40,110,140);
+  var cols=["#e63946","#17324f","#ff8fab","#0ea5a4","#f59e0b","#ffffff"];
+  for(var r=0;r<3;r++)for(var c=0;c<6;c++){
+    var x=60+c*92,y=70+r*88;
+    s+='<rect x="'+x+'" y="'+y+'" width="82" height="78" rx="8" fill="#e8eef4" stroke="#8a5a2b" stroke-width="5"/>'+
+     '<text x="'+(x+16)+'" y="'+(y+56)+'" font-size="42">👟</text>'+
+     '<rect x="'+(x+8)+'" y="'+(y+8)+'" width="30" height="14" rx="4" fill="'+cols[(r+c)%6]+'"/>';
+  }
+  s+='<rect x="250" y="16" width="300" height="44" rx="12" fill="#0a9384"/>'+
+   '<text x="330" y="48" font-size="30" font-weight="800" fill="#ffffff">げんかん</text>'+
+   '<g font-size="44"><text x="96" y="430">🎒</text><text x="620" y="430">☂️</text></g>';
+  return s+scNightVeil(night);
+}
+function scPool(night){
+  var s=scSky(night,"#7dd3fc","#e0f2fe")+scSunMoon(night,712,66);
+  s+='<rect x="30" y="70" width="300" height="120" fill="#fff7d6" stroke="#8a5a2b" stroke-width="6"/>';
+  s+=scWindows(night,[56,150,244],92,72,72);
+  s+='<rect y="210" width="800" height="240" fill="#e8eef4"/>'+
+   '<rect x="50" y="238" width="700" height="178" rx="18" fill="'+(night?"#075985":"#0284c7")+'"/>';
+  for(var i=0;i<4;i++){
+    var y=262+i*42;
+    s+='<line x1="60" y1="'+y+'" x2="740" y2="'+y+'" stroke="#bae6fd" stroke-width="5" stroke-dasharray="18 14"/>';
+  }
+  s+='<g font-size="46"><text x="150" y="330">🏊</text><text x="400" y="378">🤽</text><text x="610" y="322">🦆</text></g>'+
+   '<circle cx="540" cy="392" r="26" fill="#ffffff"/><path d="M518 380 A26 26 0 0 1 562 380 L540 392 Z" fill="#e63946"/>'+
+   '<rect x="660" y="150" width="16" height="80" fill="#94a3b8"/><rect x="600" y="146" width="130" height="14" rx="6" fill="#38b6e8"/>';
+  return s+scNightVeil(night);
+}
+function scSchoolyard(night){
+  var s=scSky(night,"#7dd3fc","#fef9c3")+scSunMoon(night,96,66);
+  s+='<rect x="250" y="92" width="330" height="180" fill="#fff7d6" stroke="#8a5a2b" stroke-width="6"/>'+
+   '<path d="M230 96 L415 34 L600 96 Z" fill="#c2255c"/>';
+  s+=scWindows(night,[286,386,486],128,72,84);
+  s+='<rect x="386" y="220" width="58" height="52" fill="#8a5a2b"/>'+
+   '<rect y="272" width="800" height="178" fill="#d9a05b"/>'+
+   '<ellipse cx="400" cy="372" rx="250" ry="56" fill="none" stroke="#ffffff" stroke-width="6"/>';
+  [120,668].forEach(function(x){
+    s+='<rect x="'+(x-8)+'" y="238" width="16" height="110" fill="#7c4a21"/>'+
+     '<circle cx="'+x+'" cy="196" r="72" fill="#ff8fab"/><circle cx="'+(x-52)+'" cy="228" r="44" fill="#ffc2d4"/>'+
+     '<circle cx="'+(x+52)+'" cy="228" r="44" fill="#ff6b9d"/>';
+  });
+  s+='<g font-size="40"><text x="300" y="420">⚽</text><text x="470" y="420">🏃</text><text x="560" y="408">🎒</text></g>'+
+   '<g fill="#ffc2d4"><circle cx="220" cy="300" r="7"/><circle cx="330" cy="330" r="6"/><circle cx="520" cy="306" r="7"/><circle cx="620" cy="344" r="6"/></g>';
+  return s+scNightVeil(night);
+}
+function scAlley(night){
+  var s=scSky(night,"#7dd3fc","#fef9c3")+scSunMoon(night,724,60);
+  s+='<path d="M0 450 L310 300 L490 300 L800 450 Z" fill="#94a3b8"/>';
+  s+='<rect x="20" y="90" width="230" height="300" fill="#fff7d6" stroke="#8a5a2b" stroke-width="6"/>'+
+   '<rect x="560" y="80" width="220" height="310" fill="#ffe3f1" stroke="#8a5a2b" stroke-width="6"/>';
+  s+=scWindows(night,[52,148],120,72,84)+scWindows(night,[592,688],112,72,84);
+  /* drink vending machine */
+  s+='<rect x="286" y="176" width="118" height="214" rx="14" fill="#e63946" stroke="#7f1d1d" stroke-width="6"/>'+
+   '<rect x="300" y="192" width="90" height="118" rx="8" fill="'+(night?"#fde68a":"#bae6fd")+'"/>';
+  var drinks=["🥤","🧃","🍵","🥛","🍊","🍇"];
+  drinks.forEach(function(d,i){
+    s+='<text x="'+(306+(i%3)*30)+'" y="'+(228+Math.floor(i/3)*52)+'" font-size="30">'+d+'</text>';
+  });
+  s+='<rect x="306" y="330" width="78" height="34" rx="8" fill="#17324f"/>';
+  s+='<g font-size="52"><text x="452" y="392">🚲</text><text x="120" y="424">🪴</text><text x="640" y="424">🐈</text></g>'+
+   '<path d="M250 120 Q400 170 560 112" stroke="#17324f" stroke-width="4" fill="none"/>'+
+   '<ellipse cx="330" cy="140" rx="16" ry="22" fill="'+(night?"#ffd93c":"#ff6b6b")+'"/>'+
+   '<ellipse cx="470" cy="136" rx="16" ry="22" fill="'+(night?"#ffd93c":"#38b6e8")+'"/>';
+  return s+scNightVeil(night);
+}
+function scCanal(night){
+  var s=scSky(night,"#7dd3fc","#fef9c3")+scSunMoon(night,104,64);
+  s+='<rect x="30" y="120" width="180" height="150" fill="#fff7d6" stroke="#8a5a2b" stroke-width="6"/>'+
+   '<rect x="600" y="104" width="170" height="166" fill="#e0f2fe" stroke="#8a5a2b" stroke-width="6"/>';
+  s+=scWindows(night,[58,132],146,56,66)+scWindows(night,[626,700],132,56,66);
+  s+='<rect y="300" width="800" height="150" fill="'+(night?"#075985":"#0284c7")+'"/>'+
+   '<g stroke="#bae6fd" stroke-width="4" opacity=".75"><path d="M40 356 Q110 342 180 356" fill="none"/>'+
+   '<path d="M560 402 Q640 386 720 402" fill="none"/><path d="M250 420 Q330 406 410 420" fill="none"/></g>';
+  /* arched bridge */
+  s+='<path d="M110 316 Q400 196 690 316 L690 344 Q400 232 110 344 Z" fill="#c2255c"/>'+
+   '<g stroke="#ffffff" stroke-width="6"><line x1="180" y1="282" x2="180" y2="316"/><line x1="290" y1="252" x2="290" y2="292"/>'+
+   '<line x1="400" y1="242" x2="400" y2="282"/><line x1="510" y1="252" x2="510" y2="292"/><line x1="620" y1="282" x2="620" y2="316"/></g>'+
+   '<g font-size="42"><text x="368" y="252">🚲</text><text x="452" y="258">🧒</text></g>'+
+   '<g font-size="46"><text x="120" y="392">🦆</text><text x="640" y="380">🐟</text></g>'+
+   '<circle cx="716" cy="238" r="52" fill="#ff8fab"/><rect x="708" y="272" width="15" height="60" fill="#7c4a21"/>';
+  return s+scNightVeil(night);
+}
+function scTurtle(night){
+  var s=scSky(night,"#0369a1","#082f49");
+  s+='<g fill="#bae6fd" opacity=".5"><path d="M120 0 L210 0 L150 300 L70 300 Z"/><path d="M470 0 L540 0 L520 280 L440 280 Z"/></g>';
+  s+='<rect y="386" width="800" height="64" fill="#e7d8a8"/>';
+  for(var i=0;i<14;i++){
+    var x=26+i*56;
+    s+='<path d="M'+x+' 450 Q'+(x+14)+' '+(330+(i%3)*22)+' '+(x-8)+' '+(292+(i%4)*20)+
+     '" stroke="#2fbf71" stroke-width="11" fill="none" stroke-linecap="round"/>';
+  }
+  s+='<ellipse cx="400" cy="216" rx="148" ry="88" fill="#2f9e44"/>'+
+   '<ellipse cx="400" cy="206" rx="118" ry="68" fill="#40c057"/>'+
+   '<g fill="#2b8a3e"><circle cx="350" cy="186" r="26"/><circle cx="430" cy="176" r="22"/><circle cx="398" cy="228" r="24"/></g>'+
+   '<circle cx="566" cy="206" r="40" fill="#69db7c"/><circle cx="580" cy="196" r="7" fill="#17324f"/>'+
+   '<path d="M566 222 Q584 232 600 220" stroke="#17324f" stroke-width="5" fill="none" stroke-linecap="round"/>'+
+   '<ellipse cx="300" cy="306" rx="62" ry="24" fill="#69db7c" transform="rotate(24 300 306)"/>'+
+   '<ellipse cx="496" cy="300" rx="62" ry="24" fill="#69db7c" transform="rotate(-22 496 300)"/>';
+  s+='<g font-size="42"><text x="96" y="170">🐠</text><text x="650" y="140">🐟</text><text x="150" y="392">⭐</text><text x="660" y="404">🐚</text></g>'+
+   '<g fill="#e0f2fe" opacity=".8"><circle cx="600" cy="140" r="9"/><circle cx="626" cy="106" r="7"/><circle cx="210" cy="120" r="8"/></g>';
+  return s;
+}
+function scWhale(night){
+  var s=scSky(night,"#0284c7","#082f49");
+  s+='<g fill="#fef9c3" opacity=".85">';
+  for(var i=0;i<36;i++)s+='<circle cx="'+((i*83)%800)+'" cy="'+((i*47)%420)+'" r="'+(2+(i%3))+'"/>';
+  s+='</g>';
+  s+='<path d="M96 252 Q240 128 520 142 Q668 150 716 108 L700 196 Q724 238 700 282 Q640 232 540 300 Q280 382 120 316 Q70 290 96 252 Z" fill="#3b82c4"/>'+
+   '<path d="M140 300 Q360 368 560 282 Q380 340 180 322 Z" fill="#dbeafe"/>'+
+   '<circle cx="216" cy="238" r="11" fill="#0b1026"/>'+
+   '<path d="M150 272 Q220 296 300 282" stroke="#17324f" stroke-width="6" fill="none" stroke-linecap="round"/>'+
+   '<ellipse cx="420" cy="330" rx="86" ry="26" fill="#2f6da3" transform="rotate(18 420 330)"/>'+
+   '<path d="M300 132 Q286 84 250 66 M330 128 Q330 76 300 52 M362 130 Q380 82 414 64" stroke="#bae6fd" stroke-width="9" fill="none" stroke-linecap="round"/>';
+  s+='<g font-size="40"><text x="96" y="120">🦐</text><text x="640" y="356">🐠</text><text x="150" y="404">🪼</text></g>'+
+   '<g fill="#e0f2fe" opacity=".8"><circle cx="120" cy="200" r="8"/><circle cx="700" cy="120" r="7"/><circle cx="520" cy="90" r="6"/></g>';
+  return s;
+}
+function placesHeroHTML(){
+  var R=r9();
+  return '<button class="arcadeHero" id="mPlaces" aria-label="'+esc(R.placesHero)+
+    '" style="background:linear-gradient(135deg,#0a5c7a 0%,#0ea5a4 48%,#2fbf71 100%)">'+
+    '<span class="arcadeHeroIcon" aria-hidden="true">🌄</span>'+
+    '<span class="jumpHeroText"><span class="arcadeHeroTitle">'+esc(R.placesHero)+'</span>'+
+    '<span class="arcadeHeroSub">'+esc(R.placesHeroSub)+'</span>'+
+    '<span class="dailyFlame">🏫 🏮 🌊</span></span></button>';
+}
+
+/* ----- toddler: shapes & colors sorting ----- */
+var SORT_SHAPES=[{id:"circle",glyph:"●"},{id:"square",glyph:"■"},{id:"triangle",glyph:"▲"},
+ {id:"star",glyph:"★"},{id:"heart",glyph:"♥"}];
+var SORT_COLORS=[{id:"red",hex:"#e63946"},{id:"blue",hex:"#2563eb"},
+ {id:"yellow",hex:"#f5a623"},{id:"green",hex:"#2fbf71"}];
+function showToddlerShapes(mode){
+  currentScreen={name:"toddlerShapes",mode:mode||"shape"};
+  clearTimers();applyLang();
+  var D=td(),R=r9(),byColor=mode==="color";
+  var shapes=shuffle(SORT_SHAPES).slice(0,4);
+  var pieces=[];
+  for(var i=0;i<8;i++){
+    pieces.push({shape:shapes[i%4],color:SORT_COLORS[rnd(0,3)],done:false});
+  }
+  pieces=shuffle(pieces);
+  var baskets=byColor?SORT_COLORS.map(function(c){return {key:c.id,label:R.colorNames[c.id],glyph:"●",hex:c.hex};})
+    :shapes.map(function(s){return {key:s.id,label:R.shapeNames[s.id],glyph:s.glyph,hex:"#17324f"};});
+  var selected=-1,placed=0;
+  app.innerHTML='<div class="wrap">'+topBar('<button class="chip" id="tdBackBtn">'+esc(D.back)+'</button>')+
+    '<h1 class="title" style="font-size:clamp(1.7rem,6vw,2.6rem)">'+esc(R.shapes)+'</h1>'+
+    hostBarHTML(charMeta("usagi"),R.shapesHow,"sortHost")+
+    '<div class="placeToggles">'+
+    '<button class="chip'+(!byColor?" sel":"")+'" id="sortByShape">'+esc(R.byShape)+'</button>'+
+    '<button class="chip'+(byColor?" sel":"")+'" id="sortByColor">'+esc(R.byColor)+'</button></div>'+
+    '<div class="sortStage"><div class="sortPieces" id="sortPieces">'+
+    pieces.map(function(p,i){
+      return '<button class="sortPiece" data-piece="'+i+'" draggable="true" style="color:'+p.color.hex+
+        '" aria-label="'+esc(R.colorNames[p.color.id]+" "+R.shapeNames[p.shape.id])+'">'+p.shape.glyph+'</button>';
+    }).join("")+'</div>'+
+    '<div class="sortBaskets" id="sortBaskets">'+
+    baskets.map(function(b){
+      return '<button class="sortBasket" data-basket="'+b.key+'" aria-label="'+esc(b.label)+
+        '"><span style="color:'+b.hex+'">'+b.glyph+'</span><small>'+esc(b.label)+'</small></button>';
+    }).join("")+'</div></div>'+
+    '<div class="feedback" id="sortMsg" style="color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.55)"></div>'+
+    stickerStripHTML()+'</div>';
+  wireTop();
+  document.getElementById("tdBackBtn").onclick=function(){sndClick();showToddler();};
+  document.getElementById("sortByShape").onclick=function(){sndClick();showToddlerShapes("shape");};
+  document.getElementById("sortByColor").onclick=function(){sndClick();showToddlerShapes("color");};
+  var msg=document.getElementById("sortMsg");
+  function nameOf(p){return R.colorNames[p.color.id]+" "+R.shapeNames[p.shape.id];}
+  function pick(i,btn){
+    if(pieces[i].done)return;
+    selected=i;
+    app.querySelectorAll(".sortPiece").forEach(function(b){b.classList.remove("sel");});
+    btn.classList.add("sel");sndPop();burstAt(btn);
+    var line=nameOf(pieces[i])+"!";
+    msg.textContent=line;speak(line,"usagi");
+  }
+  function drop(key,basketBtn){
+    if(selected<0){msg.textContent=R.shapesHow;speak(R.shapesHow,"usagi");return;}
+    var p=pieces[selected],want=byColor?p.color.id:p.shape.id;
+    var pieceBtn=app.querySelector('[data-piece="'+selected+'"]');
+    if(key===want){
+      p.done=true;placed++;selected=-1;
+      pieceBtn.classList.remove("sel");pieceBtn.classList.add("done");
+      basketBtn.classList.add("hot");
+      later(function(){basketBtn.classList.remove("hot");},650);
+      sndMatch();burstAt(basketBtn);
+      var line=nameOf(p)+"! "+D.praise[placed%D.praise.length];
+      msg.textContent=line;speak(line,"usagi");
+      if(placed>=pieces.length){
+        confetti();
+        later(function(){toddlerWin("shapes","🔷",function(){showToddlerShapes(mode);});},1000);
+      }
+    }else{
+      pieceBtn.classList.add("wiggle");sndBad();
+      later(function(){pieceBtn.classList.remove("wiggle");},450);
+      var hint=byColor?R.sortHintColor(R.colorNames[p.color.id])
+                      :R.sortHintShape(R.shapeNames[p.shape.id]);
+      msg.textContent=hint;speak(hint,"usagi");
+    }
+  }
+  app.querySelectorAll(".sortPiece").forEach(function(btn){
+    var i=parseInt(btn.getAttribute("data-piece"),10);
+    btn.onclick=function(){pick(i,btn);};
+    btn.addEventListener("dragstart",function(e){
+      pick(i,btn);
+      if(e.dataTransfer)e.dataTransfer.setData("text/plain",String(i));
+    });
+  });
+  app.querySelectorAll(".sortBasket").forEach(function(btn){
+    var key=btn.getAttribute("data-basket");
+    btn.onclick=function(){drop(key,btn);};
+    btn.addEventListener("dragover",function(e){e.preventDefault();btn.classList.add("hot");});
+    btn.addEventListener("dragleave",function(){btn.classList.remove("hot");});
+    btn.addEventListener("drop",function(e){e.preventDefault();btn.classList.remove("hot");drop(key,btn);});
+  });
+  speak(R.shapesHow,"usagi");
+}
+
+/* ----- toddler: find Usagi peekaboo ----- */
+function showToddlerPeek(variant,round){
+  variant=variant==="ocean"?"ocean":"class";
+  round=round||1;
+  currentScreen={name:"toddlerPeek",variant:variant,round:round};
+  clearTimers();applyLang();
+  var D=td(),R=r9(),spots=round===1?6:(round===2?8:9);
+  var hidden=rnd(0,spots-1),peeks=0,found=false;
+  var covers=variant==="ocean"?["🪸","🐚","🌿"]:["🚪","🌳","📦"];
+  var faces=["🧒","👧","🧑","👦","🙂","😄"];
+  var scene=variant==="ocean"?"ocean-reef":"jp-classroom";
+  app.innerHTML='<div class="wrap">'+topBar('<button class="chip" id="tdBackBtn">'+esc(D.back)+'</button>')+
+    '<h1 class="title" style="font-size:clamp(1.7rem,6vw,2.6rem)">'+esc(R.peek)+'</h1>'+
+    hostBarHTML(charMeta("usagi"),R.peekHow+" "+R.round(round,3),"peekHost")+
+    '<div class="placeToggles">'+
+    '<button class="chip'+(variant==="class"?" sel":"")+'" id="peekClass">'+esc(R.peekClass)+'</button>'+
+    '<button class="chip'+(variant==="ocean"?" sel":"")+'" id="peekOcean">'+esc(R.peekOcean)+'</button></div>'+
+    '<div class="tdScene" style="max-width:620px">'+heroBadgeHTML(scene)+
+      sceneSVG(scene,false,"sun")+
+      '<div class="sceneCap">'+esc(placeMeta(scene)[profile.lang])+'</div></div>'+
+    '<div class="peekGrid" id="peekGrid">'+
+    Array.apply(null,{length:spots}).map(function(_,i){
+      return '<button class="peekSpot'+(variant==="ocean"?" ocean":"")+'" data-spot="'+i+
+        '" aria-label="?">'+covers[i%3]+'</button>';
+    }).join("")+'</div>'+
+    '<div class="feedback" id="peekMsg" style="color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.55)"></div>'+
+    stickerStripHTML()+'</div>';
+  wireTop();
+  document.getElementById("tdBackBtn").onclick=function(){sndClick();showToddler();};
+  document.getElementById("peekClass").onclick=function(){sndClick();showToddlerPeek("class",1);};
+  document.getElementById("peekOcean").onclick=function(){sndClick();showToddlerPeek("ocean",1);};
+  var msg=document.getElementById("peekMsg");
+  app.querySelectorAll(".peekSpot").forEach(function(btn){
+    btn.onclick=function(){
+      if(found||btn.classList.contains("open"))return;
+      var i=parseInt(btn.getAttribute("data-spot"),10);
+      btn.classList.add("open");peeks++;
+      if(i===hidden){
+        found=true;
+        btn.innerHTML='<img src="'+USAGI+'" alt="Usagi">';btn.setAttribute("aria-label",R.peekFound);
+        sndFanfare();sndUsagiCelebration();confetti();burstAt(btn);
+        msg.textContent=R.peekFound;speak(R.peekFound,"usagi");
+        later(function(){
+          if(round<3)showToddlerPeek(variant,round+1);
+          else toddlerWin("peekaboo","🐰",function(){showToddlerPeek(variant,1);});
+        },1700);
+      }else{
+        btn.innerHTML='<span class="peekFace">'+faces[peeks%faces.length]+'</span>';
+        btn.setAttribute("aria-label",R.peekEmpty[0]);
+        sndPop();burstAt(btn);
+        var line=R.peekCount(peeks,D.nums[Math.min(peeks,10)-1])+" "+
+          R.peekEmpty[peeks%R.peekEmpty.length];
+        msg.textContent=line;speak(line,"usagi");
+      }
+    };
+  });
+  speak(R.peekHow,"usagi");
+}
+
+/* ----- toddler: animal sounds board + who-says quiz ----- */
+var ANIMALS=[
+ {id:"cat",icon:"🐱",ar:["قطة","مياو","القطة بتنام كتير وبتحب تلعب بالخيط"],
+  en:["Cat","meow","Cats sleep a lot and love playing with string"],
+  ja:["ねこ","にゃー","ねこは よく ねて、ひもで あそぶのが すき"]},
+ {id:"dog",icon:"🐶",ar:["كلب","هوهو","الكلب صديق وفي وبيحب يجري ويلعب"],
+  en:["Dog","woof","Dogs are loyal friends who love to run and play"],
+  ja:["いぬ","ワンワン","いぬは なかよしで、はしって あそぶのが すき"]},
+ {id:"cow",icon:"🐮",ar:["بقرة","مووو","البقرة بتدينا اللبن اللي بنشربه في المدرسة"],
+  en:["Cow","moo","Cows give us the milk we drink at school"],
+  ja:["うし","モー","うしは がっこうで のむ ぎゅうにゅうを くれるよ"]},
+ {id:"duck",icon:"🦆",ar:["بطة","كواك","البطة بتعوم في المية وريشها مش بيبتل"],
+  en:["Duck","quack","Ducks swim in water and their feathers stay dry"],
+  ja:["あひる","ガーガー","あひるは みずを およいで、はねは ぬれないよ"]},
+ {id:"lion",icon:"🦁",ar:["أسد","زئير","الأسد ملك الغابة وصوته بيتسمع من بعيد قوي"],
+  en:["Lion","roar","The lion is king of the savanna and its roar carries far"],
+  ja:["ライオン","ガオー","ライオンは サバンナの おうさま、こえが とおくまで きこえるよ"]},
+ {id:"elephant",icon:"🐘",ar:["فيل","بوق","الفيل أكبر حيوان على الأرض وبيشرب بخرطومه"],
+  en:["Elephant","trumpet","Elephants are the biggest land animals and drink with their trunks"],
+  ja:["ぞう","パオーン","ぞうは りくで いちばん おおきく、はなで みずを のむよ"]},
+ {id:"frog",icon:"🐸",ar:["ضفدع","نقيق","الضفدع بينط بعيد وبيعيش جنب المية"],
+  en:["Frog","ribbit","Frogs jump far and live near the water"],
+  ja:["かえる","ケロケロ","かえるは とおくへ ジャンプして、みずの そばに すむよ"]},
+ {id:"bird",icon:"🐦",ar:["عصفور","زقزقة","العصفور بيغني الصبح وبيطير بين الشجر"],
+  en:["Bird","tweet","Birds sing in the morning and fly between the trees"],
+  ja:["ことり","ピヨピヨ","ことりは あさ うたって、きの あいだを とぶよ"]},
+ {id:"whale",icon:"🐋",ar:["حوت","غناء الحوت","الحوت أكبر حيوان في المحيط وبيغني تحت المية"],
+  en:["Whale","whale song","Whales are the biggest ocean animals and sing underwater"],
+  ja:["くじら","くじらの うた","くじらは うみで いちばん おおきく、みずの なかで うたうよ"]}];
+function sndAnimal(id){
+  if(id==="cat"){tone(720,.34,"sine",0,.11,{slideTo:980});tone(980,.3,"sine",.3,.1,{slideTo:640});}
+  else if(id==="dog"){noiseBurst(.09,0,.09,900,"bandpass",{q:1});tone(220,.12,"square",0,.06,{slideTo:150});
+    noiseBurst(.09,.22,.09,900,"bandpass",{q:1});tone(220,.12,"square",.22,.06,{slideTo:150});}
+  else if(id==="cow"){tone(196,.7,"sawtooth",0,.055,{slideTo:165});tone(98,.7,"sine",0,.09,{slideTo:84});}
+  else if(id==="duck"){for(var i=0;i<3;i++){noiseBurst(.1,i*.2,.08,1400,"bandpass",{q:2});
+    tone(520,.1,"square",i*.2,.04,{slideTo:380});}}
+  else if(id==="lion"){noiseBurst(.8,0,.11,320,"lowpass");tone(110,.8,"sawtooth",0,.09,{slideTo:74});}
+  else if(id==="elephant"){tone(392,.55,"sawtooth",0,.06,{slideTo:784});tone(784,.4,"sawtooth",.5,.05,{slideTo:587});}
+  else if(id==="frog"){for(var j=0;j<3;j++)tone(180,.14,"square",j*.24,.07,{slideTo:120});}
+  else if(id==="bird"){for(var k=0;k<4;k++)tone(1900+k*260,.12,"sine",k*.16,.07,{slideTo:2600+k*200});}
+  else if(id==="whale"){tone(240,.9,"sine",0,.11,{slideTo:520});tone(520,.9,"sine",.85,.1,{slideTo:300});}
+}
+function showToddlerAnimals(quiz){
+  currentScreen={name:"toddlerAnimals",quiz:!!quiz};
+  clearTimers();applyLang();
+  var D=td(),R=r9(),target=null,score=0,asked=0,lock=false;
+  app.innerHTML='<div class="wrap">'+topBar('<button class="chip" id="tdBackBtn">'+esc(D.back)+'</button>')+
+    '<h1 class="title" style="font-size:clamp(1.7rem,6vw,2.6rem)">'+esc(R.animals)+'</h1>'+
+    hostBarHTML(charMeta("usagi"),quiz?R.quizHow:R.animalsHow,"animalHost")+
+    '<div class="placeToggles">'+
+    '<button class="chip'+(!quiz?" sel":"")+'" id="animalFree">'+esc(R.freePlay)+'</button>'+
+    '<button class="chip'+(quiz?" sel":"")+'" id="animalQuiz">'+esc(R.quiz)+'</button>'+
+    (quiz?'<button class="chip" id="animalHear">'+esc(R.hearAgain)+'</button>':"")+'</div>'+
+    '<div class="animalGrid">'+ANIMALS.map(function(a){
+      var m=a[profile.lang]||a.ar;
+      return '<button class="animalCard" data-animal="'+a.id+'" aria-label="'+esc(m[0])+'">'+
+        '<span class="aIc" aria-hidden="true">'+a.icon+'</span>'+
+        '<span class="aName">'+esc(m[0])+'</span><span class="aSound">🔊 '+esc(m[1])+'</span></button>';
+    }).join("")+'</div>'+
+    '<div class="feedback" id="animalMsg" style="color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.55)"></div>'+
+    (quiz?"":'<button class="btn tdBigBtn" id="animalFinish">'+esc(R.finishBtn)+'</button>')+
+    stickerStripHTML()+'</div>';
+  wireTop();
+  document.getElementById("tdBackBtn").onclick=function(){sndClick();showToddler();};
+  document.getElementById("animalFree").onclick=function(){sndClick();showToddlerAnimals(false);};
+  document.getElementById("animalQuiz").onclick=function(){sndClick();showToddlerAnimals(true);};
+  var msg=document.getElementById("animalMsg");
+  function ask(){
+    target=ANIMALS[rnd(0,ANIMALS.length-1)];lock=false;
+    msg.textContent=R.quizScore(score,5);
+    later(function(){if(target)sndAnimal(target.id);},450);
+  }
+  if(quiz){
+    document.getElementById("animalHear").onclick=function(){
+      if(target){sndAnimal(target.id);speak(R.quizHow,"usagi");}};
+    ask();
+  }else{
+    document.getElementById("animalFinish").onclick=function(){
+      toddlerWin("animals","🦁",function(){showToddlerAnimals(false);});};
+  }
+  app.querySelectorAll(".animalCard").forEach(function(btn){
+    btn.onclick=function(){
+      var id=btn.getAttribute("data-animal");
+      var a=ANIMALS.filter(function(x){return x.id===id;})[0];
+      var m=a[profile.lang]||a.ar;
+      btn.classList.remove("bounce");void btn.offsetWidth;btn.classList.add("bounce");
+      burstAt(btn);sndAnimal(id);
+      if(!quiz){
+        var line=m[0]+"! "+m[1]+"! "+m[2];
+        msg.textContent=line;
+        later(function(){speak(line,"usagi");},650);
+        return;
+      }
+      if(lock||!target)return;
+      if(id===target.id){
+        lock=true;score++;asked++;
+        btn.classList.add("good");sndMatch();confetti();
+        var good=R.quizRight+" "+m[0]+"! "+R.quizScore(score,5);
+        msg.textContent=good;speak(good,"usagi");
+        later(function(){
+          btn.classList.remove("good");
+          if(score>=5)toddlerWin("animal-quiz","🦁",function(){showToddlerAnimals(true);});
+          else ask();
+        },1500);
+      }else{
+        btn.classList.add("wiggle");sndBad();
+        later(function(){btn.classList.remove("wiggle");},450);
+        msg.textContent=R.quizWrong;speak(R.quizWrong,"usagi");
+        later(function(){if(target)sndAnimal(target.id);},1400);
+      }
+    };
+  });
+  speak(quiz?R.quizHow:R.animalsHow,"usagi");
+}
+
+/* ----- realistic: Japanese school lunch serving ----- */
+function showLunchGame(){
+  currentScreen={name:"arcadeLunch"};
+  stopArcade();clearTimers();applyLang();setBG(chosenEnvSrc()||JAPAN);
+  powerRunStart("platform");
+  var R=r9(),A=at(),diff=profile.difficulty;
+  var hi=diff==="easy"?4:(diff==="hard"?6:(diff==="impossible"?8:10));
+  var lo=diff==="easy"?1:2,round=0,totalRounds=6,score=0,coins=BigInt(0),combo=0;
+  var items=[{id:"milk",icon:"🥛"},{id:"rice",icon:"🍚"},{id:"orange",icon:"🍊"}];
+  var order=null,tray=[];
+  arcShell(R.lunch,
+    '<div class="r9Stage">'+heroBadgeHTML("jp-lunch")+sceneSVG("jp-lunch",false,"sun")+
+      '<div class="sceneCap" style="position:absolute;bottom:0;inset-inline:0;color:#fff;font-weight:800;'+
+      'padding:28px 16px 10px;text-align:center;background:linear-gradient(transparent,rgba(6,28,52,.78))">'+
+      esc(placeMeta("jp-lunch")[profile.lang])+' 🍱</div></div>'+
+    arcHudHTML([["lunchRound",""],["lunchScore",""],["lunchCombo",""]])+
+    '<div class="r9Panel" id="lunchPanel"></div>',
+    hostBarHTML(charMeta("usagi"),R.lunchHow,"lunchHost"));
+  function counts(list){
+    var c={milk:0,rice:0,orange:0};
+    list.forEach(function(id){c[id]++;});return c;
+  }
+  function newRound(){
+    round++;tray=[];
+    order={milk:rnd(lo,hi),rice:rnd(lo,hi),orange:rnd(lo,hi)};
+    render(R.lunchHow);
+    speak(R.order(R.classNames[(round-1)%R.classNames.length])+". "+
+      order.milk+" "+R.milk+", "+order.rice+" "+R.rice+", "+order.orange+" "+R.orange,"usagi");
+  }
+  function render(msg){
+    var c=counts(tray);
+    document.getElementById("lunchRound").textContent=R.round(round,totalRounds);
+    document.getElementById("lunchScore").textContent="⭐ "+A.score+": "+score;
+    document.getElementById("lunchCombo").textContent="🔥 "+A.combo+": "+combo;
+    var panel=document.getElementById("lunchPanel");
+    panel.innerHTML=
+      '<div style="font-weight:800;font-size:1.25rem">'+esc(R.order(R.classNames[(round-1)%R.classNames.length]))+'</div>'+
+      '<div class="orderRow">'+items.map(function(it){
+        return '<span class="orderChip">'+it.icon+" × "+order[it.id]+'</span>';}).join("")+'</div>'+
+      '<div class="eqLine">'+order.milk+" + "+order.rice+" + "+order.orange+" = "+
+        (order.milk+order.rice+order.orange)+'</div>'+
+      '<div class="trayBox" id="trayBox">'+
+        (tray.length?tray.map(function(id){
+          var it=items.filter(function(x){return x.id===id;})[0];
+          return '<span class="tItem">'+it.icon+'</span>';}).join("")
+          :'<span class="trayEmpty">'+esc(R.trayEmpty)+'</span>')+'</div>'+
+      '<div class="orderRow">'+items.map(function(it){
+        return '<span class="orderChip">'+it.icon+" "+c[it.id]+" / "+order[it.id]+'</span>';}).join("")+'</div>'+
+      '<div class="serveBtns" style="margin-top:12px">'+items.map(function(it){
+        return '<button class="serveBtn" data-add="'+it.id+'" aria-label="'+esc(R[it.id])+'">'+it.icon+
+          '<small>'+esc(R[it.id])+' +1</small></button>';}).join("")+'</div>'+
+      '<div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px">'+
+      '<button class="btn ghost" id="lunchUndo">'+esc(R.undoOne)+'</button>'+
+      '<button class="btn ghost" id="lunchClear">'+esc(R.clearTray)+'</button>'+
+      '<button class="btn" id="lunchServe" style="font-size:1.3rem;padding:14px 36px">'+esc(R.serve)+'</button></div>'+
+      '<div class="r9Msg" id="lunchMsg">'+esc(msg||"")+'</div>';
+    panel.querySelectorAll("[data-add]").forEach(function(b){
+      b.onclick=function(){
+        tray.push(b.getAttribute("data-add"));sndPop();burstAt(b);render("");
+      };
+    });
+    document.getElementById("lunchUndo").onclick=function(){
+      tray.pop();sndClick();render("");};
+    document.getElementById("lunchClear").onclick=function(){
+      tray=[];sndClick();render("");};
+    document.getElementById("lunchServe").onclick=function(){serve(this);};
+  }
+  function serve(btn){
+    var c=counts(tray),bad=null;
+    for(var i=0;i<items.length;i++){
+      var id=items[i].id;
+      if(c[id]<order[id]){bad=R.lunchMore(R[id],order[id]-c[id]);break;}
+      if(c[id]>order[id]){bad=R.lunchLess(R[id],c[id]-order[id]);break;}
+    }
+    if(bad){
+      combo=0;sndBad();
+      hostSay("lunchHost",charMeta("usagi"),bad);
+      render(bad);return;
+    }
+    combo++;score+=100+combo*10;
+    var got=arcAward(combo,true,1,btn);coins+=toBig(got);
+    arcNoteCorrect(combo,null);sndMatch();confetti();burstAt(btn);
+    hostSay("lunchHost",charMeta("usagi"),R.lunchGood);
+    render(R.lunchGood);
+    later(function(){
+      if(round>=totalRounds)arcFinish("lunch",score,coins,R.lunchWin,showLunchGame);
+      else newRound();
+    },1700);
+  }
+  newRound();
+}
+
+/* ----- realistic: street crossing safety + station ticket machine ----- */
+function showCrossingGame(){
+  currentScreen={name:"arcadeCrossing"};
+  stopArcade();clearTimers();applyLang();setBG(chosenEnvSrc()||JAPAN);
+  powerRunStart("platform");
+  var R=r9(),A=at(),diff=profile.difficulty;
+  var round=0,totalRounds=4,score=0,coins=BigInt(0),combo=0;
+  var light="red",lookedL=false,lookedR=false,crossed=false,signs=[];
+  var price=0,paid=0,dest="";
+  var lightTimer=null;
+  arcadeStop=function(){if(lightTimer)clearInterval(lightTimer);lightTimer=null;};
+  var hero=charMeta(profile.player.character),heroImg=charImg(profile.player.character,1);
+  arcShell(R.cross,
+    '<div class="r9Stage" id="crossStage"></div>'+
+    arcHudHTML([["crossRound",""],["crossScore",""],["crossCombo",""]])+
+    '<div class="r9Panel" id="crossPanel"></div>',
+    hostBarHTML(charMeta("usagi"),R.crossHow,"crossHost"));
+  function hud(){
+    document.getElementById("crossRound").textContent=R.round(round,totalRounds);
+    document.getElementById("crossScore").textContent="⭐ "+A.score+": "+score;
+    document.getElementById("crossCombo").textContent="🔥 "+A.combo+": "+combo;
+  }
+  function startRound(){
+    round++;light="red";lookedL=false;lookedR=false;crossed=false;paid=0;
+    var hi=diff==="easy"?9:(diff==="hard"?20:50);
+    signs=[rnd(2,hi),rnd(2,hi),rnd(2,hi)];
+    dest=R.stations[(round-1)%R.stations.length];
+    var base=diff==="easy"?[60,80,100,120,150]:[130,170,210,260,320,410,470];
+    price=base[rnd(0,base.length-1)];
+    renderCross(R.crossHow);
+    if(lightTimer)clearInterval(lightTimer);
+    var ticks=0;
+    lightTimer=setInterval(function(){
+      ticks++;
+      if(crossed)return;
+      if(ticks===5){light="green";sndChime();
+        var m=(lookedL&&lookedR)?R.greenGo:R.lookFirst;
+        hostSay("crossHost",charMeta("usagi"),m);renderCross(m);}
+      if(ticks===16){light="red";ticks=0;sndBad();
+        hostSay("crossHost",charMeta("usagi"),R.waitRed);renderCross(R.waitRed);}
+    },1000);
+    speak(R.crossHow,"usagi");
+  }
+  function renderCross(msg){
+    hud();
+    var stage=document.getElementById("crossStage");
+    stage.innerHTML='<div class="crossRoad">'+
+      '<div class="sidewalk top"></div><div class="sidewalk bot"></div><div class="zebra"></div>'+
+      '<div class="trafficLight" aria-label="'+light+'"><i class="'+(light==="red"?"onR":"")+'"></i>'+
+      '<i class="'+(light==="green"?"onG":"")+'"></i></div>'+
+      signs.map(function(n,i){
+        return '<span class="crossSign'+(crossed?" got":"")+'" style="left:'+(38+i*12)+
+          '%;bottom:'+(22+i*15)+'%">'+n+'</span>';}).join("")+
+      '<div class="crossHero'+(crossed?" crossing":"")+'" id="crossHero">'+
+      (heroImg?'<img src="'+heroImg+'" alt="">':'<span class="chFace">'+(hero.face||"⭐")+'</span>')+
+      '<div style="font-size:1.6rem">🎒</div></div></div>';
+    var panel=document.getElementById("crossPanel");
+    panel.innerHTML=
+      '<div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">'+
+      '<button class="btn '+(lookedL?"teal":"ghost")+'" id="lookL" style="min-height:72px;font-size:1.2rem">'+
+        esc(R.lookL)+(lookedL?" ✓":"")+'</button>'+
+      '<button class="btn '+(lookedR?"teal":"ghost")+'" id="lookR" style="min-height:72px;font-size:1.2rem">'+
+        esc(R.lookR)+(lookedR?" ✓":"")+'</button>'+
+      '<button class="btn" id="crossBtn" style="min-height:72px;font-size:1.3rem;padding:14px 34px">'+
+        esc(R.crossBtn)+'</button></div>'+
+      '<div class="r9Msg" id="crossMsg">'+esc(msg||"")+'</div>';
+    document.getElementById("lookL").onclick=function(){
+      lookedL=true;sndPop();burstAt(this);
+      var m=(light==="green"&&lookedR)?R.greenGo:R.lookFirst;
+      hostSay("crossHost",charMeta("usagi"),m);renderCross(m);};
+    document.getElementById("lookR").onclick=function(){
+      lookedR=true;sndPop();burstAt(this);
+      var m=(light==="green"&&lookedL)?R.greenGo:R.lookFirst;
+      hostSay("crossHost",charMeta("usagi"),m);renderCross(m);};
+    document.getElementById("crossBtn").onclick=function(){
+      if(light!=="green"){
+        combo=0;sndBad();hostSay("crossHost",charMeta("usagi"),R.waitRed);
+        renderCross(R.waitRed);return;
+      }
+      if(!lookedL||!lookedR){
+        sndBad();hostSay("crossHost",charMeta("usagi"),R.lookFirst);
+        renderCross(R.lookFirst);return;
+      }
+      crossed=true;combo++;
+      var sum=signs[0]+signs[1]+signs[2];
+      score+=100+combo*10;
+      var got=arcAward(combo,true,1,this);coins+=toBig(got);
+      arcNoteCorrect(combo,null);sndMatch();confetti();
+      var line=R.crossed(sum);
+      hostSay("crossHost",charMeta("usagi"),line);
+      renderCross(line);
+      later(renderTicket,2900);
+    };
+  }
+  function renderTicket(){
+    hud();
+    var stage=document.getElementById("crossStage");
+    stage.innerHTML=sceneSVG("jp-station",false,"sun");
+    var panel=document.getElementById("crossPanel");
+    panel.innerHTML=
+      '<div class="ticketCard">🎫 '+esc(R.ticketTo(dest))+'<br>'+esc(R.price(price))+'</div>'+
+      '<div class="eqLine" id="paidLine">'+esc(R.paid(paid))+" / "+price+'</div>'+
+      '<div class="coinBtns">'+[10,50,100,500].map(function(v){
+        return '<button class="yenCoin'+(v===100||v===500?" silver":"")+'" data-coin="'+v+
+          '" aria-label="'+v+'">'+v+'</button>';}).join("")+'</div>'+
+      '<div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">'+
+      '<button class="btn ghost" id="ticketClear">'+esc(R.clearTray)+'</button></div>'+
+      '<div id="changeBox"></div>'+
+      '<div class="r9Msg" id="ticketMsg">'+esc(R.ticketHow)+'</div>';
+    hostSay("crossHost",charMeta("usagi"),R.ticketHow);
+    panel.querySelectorAll("[data-coin]").forEach(function(b){
+      b.onclick=function(){
+        paid+=parseInt(b.getAttribute("data-coin"),10);
+        sndCoin();burstAt(b);
+        document.getElementById("paidLine").textContent=R.paid(paid)+" / "+price;
+        if(paid>=price)showChange(b);
+      };
+    });
+    document.getElementById("ticketClear").onclick=function(){
+      paid=0;sndClick();renderTicket();};
+  }
+  function showChange(fromBtn){
+    var change=paid-price,box=document.getElementById("changeBox");
+    if(change===0){
+      combo++;score+=100+combo*10;
+      var got=arcAward(combo,true,1,fromBtn);coins+=toBig(got);
+      arcNoteCorrect(combo,null);sndMatch();confetti();
+      hostSay("crossHost",charMeta("usagi"),R.payExact+" "+R.changeGood);
+      document.getElementById("ticketMsg").textContent=R.payExact+" "+R.changeGood;
+      later(nextOrFinish,1800);return;
+    }
+    var opts=shuffle([change,change+10,Math.max(0,change-10),change+50].filter(function(v,i,a){
+      return a.indexOf(v)===i;}).slice(0,3));
+    if(opts.indexOf(change)<0)opts[0]=change;
+    box.innerHTML='<div class="eqLine">'+esc(R.changeQ(paid,price))+'</div>'+
+      '<div class="choices" style="max-width:520px;margin:10px auto 0">'+
+      opts.map(function(v){
+        return '<button class="choice" data-change="'+v+'">'+v+'</button>';}).join("")+'</div>';
+    speak(R.changeQ(paid,price),"usagi");
+    box.querySelectorAll("[data-change]").forEach(function(b){
+      b.onclick=function(){
+        var v=parseInt(b.getAttribute("data-change"),10);
+        if(v===change){
+          b.classList.add("good");combo++;score+=100+combo*10;
+          var got2=arcAward(combo,true,1,b);coins+=toBig(got2);
+          arcNoteCorrect(combo,null);sndMatch();confetti();burstAt(b);
+          hostSay("crossHost",charMeta("usagi"),R.changeGood);
+          document.getElementById("ticketMsg").textContent=R.changeGood;
+          later(nextOrFinish,1800);
+        }else{
+          b.classList.add("bad");combo=0;sndBad();
+          hostSay("crossHost",charMeta("usagi"),R.changeBad);
+          document.getElementById("ticketMsg").textContent=R.changeBad;
+        }
+      };
+    });
+  }
+  function nextOrFinish(){
+    if(round>=totalRounds){
+      if(lightTimer)clearInterval(lightTimer);
+      arcFinish("crossing",score,coins,R.crossWin,showCrossingGame);
+    }else startRound();
+  }
+  startRound();
+}
+
+/* ----- realistic: ocean dive collect-and-count ----- */
+function showDiveGame(){
+  currentScreen={name:"arcadeDive"};
+  stopArcade();clearTimers();applyLang();setBG(chosenEnvSrc()||JAPAN);
+  powerRunStart("platform");
+  var R=r9(),A=at(),diff=profile.difficulty;
+  var dive=0,totalDives=3,score=0,coins=BigInt(0),combo=0;
+  var kinds=[{id:"shell",icon:"🐚"},{id:"starfish",icon:"⭐"},
+             {id:"fish",icon:"🐠"},{id:"pearl",icon:"🦪"}];
+  var hero=charMeta(profile.player.character),heroImg=charImg(profile.player.character,1);
+  var raf=null,keys={},drag=null,state=null,lastTs=0,jellyCool=0;
+  arcadeStop=function(){if(raf)cancelAnimationFrame(raf);raf=null;};
+  arcShell(R.dive,
+    '<div class="diveStage" id="diveStage"></div>'+
+    arcHudHTML([["diveRound",""],["diveTarget",""],["diveScore",""]])+
+    '<div class="divePad" aria-label="move">'+
+    '<span></span><button data-dir="up" aria-label="⬆">⬆</button><span></span>'+
+    '<button data-dir="left" aria-label="⬅">⬅</button>'+
+    '<button data-dir="down" aria-label="⬇">⬇</button>'+
+    '<button data-dir="right" aria-label="➡">➡</button></div>'+
+    '<div class="r9Msg" id="diveMsg" style="color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.55);text-align:center"></div>',
+    hostBarHTML(charMeta("usagi"),R.diveHow,"diveHost"));
+  var stage=document.getElementById("diveStage"),msg=document.getElementById("diveMsg");
+  function hud(){
+    document.getElementById("diveRound").textContent=R.round(dive,totalDives);
+    document.getElementById("diveScore").textContent="⭐ "+A.score+": "+score;
+    if(state)document.getElementById("diveTarget").textContent=
+      R.diveTarget(state.target,R.creatures[state.kind.id])+" ("+state.got+"/"+state.target+")";
+  }
+  function startDive(){
+    dive++;
+    var kind=kinds[(dive-1)%kinds.length];
+    var base=diff==="easy"?4:(diff==="hard"?6:(diff==="impossible"?8:10));
+    var target=base+dive-1;
+    var items=[],i;
+    for(i=0;i<target;i++)items.push({kind:kind,x:rnd(10,90),y:rnd(14,86),got:false});
+    for(i=0;i<4;i++){
+      var other=kinds[rnd(0,kinds.length-1)];
+      if(other.id!==kind.id)items.push({kind:other,x:rnd(10,90),y:rnd(14,86),got:false,decoy:true});
+    }
+    var jellies=[];
+    for(i=0;i<2+dive;i++)jellies.push({x:rnd(16,86),y:rnd(18,80),ph:Math.random()*6.28});
+    state={kind:kind,target:target,got:0,items:items,jellies:jellies,
+      hx:12,hy:50,vx:0,vy:0,done:false};
+    var scene=dive===1?"ocean-reef":(dive===2?"ocean-kelp":"ocean-turtle");
+    stage.innerHTML='<div class="diveBg">'+sceneSVG(scene,false,"sun")+'</div>'+
+      items.map(function(it,i){
+        return '<span class="diveItem" data-item="'+i+'" style="left:'+it.x+'%;top:'+it.y+'%">'+
+          it.kind.icon+'</span>';}).join("")+
+      jellies.map(function(j,i){
+        return '<span class="diveItem jelly" data-jelly="'+i+'" style="left:'+j.x+'%;top:'+j.y+'%">🪼</span>';
+      }).join("")+
+      '<div class="diveHero" id="diveHero" style="left:12%;top:50%">'+
+      (heroImg?'<img src="'+heroImg+'" alt="">':'<span class="dhFace">'+(hero.face||"⭐")+'</span>')+
+      '<span class="dhBadge">🤿</span></div>';
+    hud();
+    var line=R.diveTarget(target,R.creatures[kind.id]);
+    msg.textContent=line;hostSay("diveHost",charMeta("usagi"),line);
+    lastTs=0;
+    if(raf)cancelAnimationFrame(raf);
+    raf=requestAnimationFrame(tick);
+  }
+  function tick(ts){
+    if(!state||state.done)return;
+    var dt=lastTs?Math.min(.05,(ts-lastTs)/1000):.016;lastTs=ts;
+    var ax=0,ay=0;
+    if(keys.left)ax-=1;if(keys.right)ax+=1;if(keys.up)ay-=1;if(keys.down)ay+=1;
+    if(drag){
+      var dx=drag.x-state.hx,dy=drag.y-state.hy;
+      if(Math.abs(dx)>2)ax=dx>0?1:-1;
+      if(Math.abs(dy)>2)ay=dy>0?1:-1;
+    }
+    /* gentle water physics: thrust, drag, slow sinking */
+    state.vx+=(ax*46-state.vx*2.6)*dt;
+    state.vy+=(ay*46+4-state.vy*2.6)*dt;
+    state.hx=Math.max(5,Math.min(95,state.hx+state.vx*dt));
+    state.hy=Math.max(8,Math.min(92,state.hy+state.vy*dt));
+    var heroEl=document.getElementById("diveHero");
+    if(heroEl){heroEl.style.left=state.hx+"%";heroEl.style.top=state.hy+"%";}
+    var t=ts/1000;
+    state.jellies.forEach(function(j,i){
+      var jy=j.y+Math.sin(t*1.4+j.ph)*4;
+      var el=stage.querySelector('[data-jelly="'+i+'"]');
+      if(el)el.style.top=jy+"%";
+      var ddx=state.hx-j.x,ddy=state.hy-jy;
+      if(jellyCool<=0&&ddx*ddx+ddy*ddy<64){
+        jellyCool=1.2;combo=0;
+        state.vx=(ddx>=0?1:-1)*26;state.vy=(ddy>=0?1:-1)*20;
+        sndSplash();msg.textContent=R.diveJelly;speak(R.diveJelly,"usagi");
+      }
+    });
+    if(jellyCool>0)jellyCool-=dt;
+    state.items.forEach(function(it,i){
+      if(it.got)return;
+      var dx=state.hx-it.x,dy=state.hy-it.y;
+      if(dx*dx+dy*dy<52){
+        it.got=true;
+        var el=stage.querySelector('[data-item="'+i+'"]');
+        if(el)el.style.display="none";
+        if(it.kind.id===state.kind.id){
+          state.got++;combo++;score+=40+combo*5;
+          sndSplash();burstAt(heroEl);
+          var line=R.diveCount(state.got,R.creatures[state.kind.id]);
+          msg.textContent=line;speak(line,"usagi");hud();
+          if(state.got>=state.target){
+            state.done=true;
+            var got=arcAward(combo,true,1,heroEl);coins+=toBig(got);
+            arcNoteCorrect(combo,null);sndMatch();confetti();
+            hostSay("diveHost",charMeta("usagi"),R.diveDone);
+            msg.textContent=R.diveDone;
+            later(function(){
+              if(dive>=totalDives)arcFinish("dive",score,coins,R.diveWin,showDiveGame);
+              else startDive();
+            },1600);
+            return;
+          }
+        }else{
+          sndPop();
+          var name=R.creatures[it.kind.id];
+          msg.textContent=name+"!";speak(name+"!","usagi");
+        }
+      }
+    });
+    if(state&&!state.done)raf=requestAnimationFrame(tick);
+  }
+  app.querySelectorAll("[data-dir]").forEach(function(b){
+    var dir=b.getAttribute("data-dir");
+    function on(e){e.preventDefault();keys[dir]=true;
+      if(state&&!state.done){var imp=17;
+        if(dir==="left")state.vx-=imp;else if(dir==="right")state.vx+=imp;
+        else if(dir==="up")state.vy-=imp;else if(dir==="down")state.vy+=imp;}}
+    function off(){keys[dir]=false;}
+    b.addEventListener("pointerdown",on);
+    b.addEventListener("pointerup",off);
+    b.addEventListener("pointerleave",off);
+    b.addEventListener("pointercancel",off);
+  });
+  stage.addEventListener("pointerdown",function(e){
+    var r=stage.getBoundingClientRect();
+    drag={x:(e.clientX-r.left)/r.width*100,y:(e.clientY-r.top)/r.height*100};
+  });
+  stage.addEventListener("pointermove",function(e){
+    if(!drag)return;
+    var r=stage.getBoundingClientRect();
+    drag={x:(e.clientX-r.left)/r.width*100,y:(e.clientY-r.top)/r.height*100};
+  });
+  ["pointerup","pointercancel","pointerleave"].forEach(function(ev){
+    stage.addEventListener(ev,function(){drag=null;});});
+  startDive();
+}
+
+
+/* ===== round 10: toddler trace / big-small / same-different +
+   realistic market shopping & cooking together + more places inside
+   Japanese schools, Japanese streets, the ocean and home.
+   All save data additive; progress, coins, prizes, stickers untouched. */
+var R10={
+ar:{trace:"تتبّع الأرقام ✏️",traceSub:"مشي بصوبعك على الرقم المنقّط من النقطة الخضرا!",
+ traceHow:"ابدأ من النقطة الخضرا ومشي بصوبعك على الرقم يا بطل!",
+ traceNum:function(n,w){return "رقم "+n+" — "+w+"! تتبّعه بصوبعك ✏️";},
+ traceDone:function(n,w){return "برافو! كتبت رقم "+n+" — "+w+"! 🎉";},
+ traceClear:"امسح وابدأ تاني 🧽",traceHelp:"ساعدني شوية ✨",traceWin:"كتبت الأرقام من ١ لحد ١٠ كلها! بطل الكتابة! ✏️🏆",
+ numWords:["واحد","اتنين","تلاتة","أربعة","خمسة","ستة","سبعة","تمانية","تسعة","عشرة"],
+ bigsmall:"كبير وصغير، أكتر وأقل 🐘",bigsmallSub:"دوس على الكبير… ودوس على اللي فيه أكتر!",
+ bigQ:function(w){return "فين الـ"+w+" الكبير؟ دوس عليه! 🐘";},
+ smallQ:function(w){return "فين الـ"+w+" الصغير؟ دوس عليه! 🐭";},
+ moreQ:function(w){return "أنهي مجموعة فيها "+w+" أكتر؟ دوس عليها! 🍎";},
+ lessQ:function(w){return "أنهي مجموعة فيها "+w+" أقل؟ دوس عليها! 🐠";},
+ bsGood:function(w){return "صح! ده الـ"+w+"! 🎉";},
+ bsMore:function(n,w){return "صح! هنا "+n+" "+w+"، أكتر! 🎉";},
+ bsLess:function(n,w){return "صح! هنا "+n+" "+w+"، أقل! 🎉";},
+ bsRetry:"قربنا قوي! بص كويس وجرّب تاني 💛",
+ bsWin:"عرفت الكبير والصغير والأكتر والأقل! بطل المقارنة! 🐘🏆",
+ samediff:"نفس ولا مختلف؟ 🍓",samediffSub:"دوس على المختلف… أو لاقي الاتنين اللي زي بعض!",
+ diffQ:"دوس على اللي مختلف عن الباقيين! 👀",
+ sameQ:"لاقي الاتنين اللي زي بعض بالظبط! 👯",
+ sdGood:function(w){return "صح! ده الـ"+w+" المختلف! 🎉";},
+ sdPair:function(w){return "صح! الاتنين "+w+" زي بعض! 🎉";},
+ sdRetry:"قربنا! بص على كل واحد وجرّب تاني 💛",
+ sdWin:"عينك قوية! لقيت المختلف واللي زي بعض! 🍓🏆",
+ items:{elephant:"فيل",mouse:"فار",apple:"تفاحة",fish:"سمكة",banana:"موزة",cat:"قطة",
+  dog:"كلب",strawberry:"فراولة",orange:"برتقالة",rabbit:"أرنب",turtle:"سلحفاة",bird:"عصفورة",
+  lion:"أسد",car:"عربية",ball:"كورة",flower:"وردة"},
+ market:"تسوق في السوق 🛒",marketSub:"اشتري من شارع التسوق الياباني أو السوق المصري، وادفع وخد الباقي!",
+ marketJP:"شارع التسوق الياباني 🏮",marketEG:"السوق المصري 🇪🇬",
+ marketHow:"بص على قايمة التسوق، ودوس على الحاجات عشان تحطها في السلة!",
+ shopList:"قايمة التسوق 📋",basket:"سلتي 🧺",basketEmpty:"السلة فاضية… دوس على حاجة من الرف!",
+ doneShopping:"خلصت تسوق، هدفع! 💰",
+ needMore:function(w){return "لسه محتاجين "+w+" من القايمة 💛";},
+ tooMuch:function(w){return "عندنا "+w+" زيادة، دوس عليها في السلة عشان ترجعها 💛";},
+ added:function(n,w,p){return n+" "+w+" في السلة، تمنها "+p+" 🛒";},
+ removed:function(w){return "رجّعنا الـ"+w+" للرف ↩️";},
+ totalIs:function(t){return "الحساب كله: "+t+" عملة 🧾";},
+ payHow:"دوس على العملات عشان تدفع، وبعدين دوس ادفع!",
+ paidIs:function(p,t){return "دفعت "+p+" من "+t;},
+ payBtn:"ادفع دلوقتي 💰",payMore:function(n){return "لسه ناقص "+n+" عملة 💛";},
+ changeQ:function(p,t){return "دفعت "+p+" والحساب "+t+"… الباقي كام؟ عدّ معايا!";},
+ changeGood:function(c){return "صح! الباقي "+c+"! شكرًا يا بطل 🎉";},
+ changeRetry:"قربنا! عدّ من الحساب لحد اللي دفعته 💛",
+ exactPay:"دفعت بالظبط! مفيش باقي، شاطر قوي! 🎉",
+ tripDone:"خلصت رحلة تسوق! 🛒🎉",marketWin:"اشتريت ودفعت وخدت الباقي صح! بطل السوق! 🛒🏆 أوساجي بيحتفل بيك!",
+ shopkeeper:"أهلًا يا بطل! أنا صاحب المحل، اختار حاجاتك من الرفوف 🧢",
+ yen:"عملة",
+ shopItems:{onigiri:"أونيغيري",apple:"تفاح",milk:"لبن",bread:"عيش",orange:"برتقال",fish:"سمك",
+  egg:"بيض",banana:"موز",cheese:"جبنة",tomato:"طماطم",honey:"عسل",dates:"تمر"},
+ cooking:"نطبخ مع بعض 👨‍🍳",cookingSub:"اتبع الوصفة: نص كوباية، معلقتين، وقسّم الكيكة نصين وأرباع!",
+ cookingHow:"اختار وصفة ونطبخها مع بعض خطوة خطوة!",
+ chooseRecipe:"اختار هنطبخ إيه؟ 👨‍🍳",
+ recipes:{pancake:"بان كيك 🥞",onigiri:"أونيغيري 🍙",salad:"سلطة فواكه 🍓"},
+ recipeSubs:{pancake:"دقيق ولبن وبيض وعسل",onigiri:"رز وتونة ونوري",salad:"فراولة وموز وبرتقال"},
+ stepOf:function(n,t){return "خطوة "+n+" من "+t;},
+ addStep:function(n,unit,w){return "حط "+n+" "+unit+" "+w+" في الطبق! دوس على الـ"+w;},
+ halfCup:"نص كوباية",cup:"كوباية",spoon:"معلقة",piece:"حتة",whole:"واحدة",
+ ingNames:{flour:"دقيق",milk:"لبن",egg:"بيض",honey:"عسل",rice:"رز",tuna:"تونة",nori:"نوري",
+  strawberry:"فراولة",banana:"موز",orange:"برتقال",sugar:"سكر",salt:"ملح"},
+ addedIng:function(n,t,w){return n+" من "+t+" "+w+"! كمّل يا شيف 👨‍🍳";},
+ stepDone:"تمام يا شيف! الخطوة اللي بعدها 🎉",
+ cutHalf:"اقطع الكيكة نصين! دوس على كل نص عشان نشاركه 🎂",
+ cutQuarter:"دلوقتي أرباع! دوس على كل ربع عشان نشاركه مع أصحابنا 🍰",
+ halfLabel:"١/٢",quarterLabel:"١/٤",
+ shared:function(n,t){return "شاركت "+n+" من "+t+"! 💛";},
+ taste:"أوساجي داق الأكل… لذيذ قوي! 😋🐰",
+ cookingWin:"طبخت الوصفة كلها وقسمت الكيكة بالعدل! بطل المطبخ! 👨‍🍳🏆 أوساجي بيحتفل بيك!",
+ chefHello:"أهلًا يا شيف صغير! لبست طاقية الشيف؟ يلا نطبخ! 👨‍🍳"},
+en:{trace:"Trace the Numbers ✏️",traceSub:"Follow the dotted number with your finger from the green dot!",
+ traceHow:"Start at the green dot and trace the number with your finger, hero!",
+ traceNum:function(n,w){return "Number "+n+" — "+w+"! Trace it with your finger ✏️";},
+ traceDone:function(n,w){return "Hooray! You wrote number "+n+" — "+w+"! 🎉";},
+ traceClear:"Clear and start again 🧽",traceHelp:"Help me a little ✨",traceWin:"You wrote every number from 1 to 10! Writing hero! ✏️🏆",
+ numWords:["one","two","three","four","five","six","seven","eight","nine","ten"],
+ bigsmall:"Big & Small, More & Less 🐘",bigsmallSub:"Tap the big one… and tap the group with more!",
+ bigQ:function(w){return "Where is the BIG "+w+"? Tap it! 🐘";},
+ smallQ:function(w){return "Where is the small "+w+"? Tap it! 🐭";},
+ moreQ:function(w){return "Which group has MORE "+w+"? Tap it! 🍎";},
+ lessQ:function(w){return "Which group has FEWER "+w+"? Tap it! 🐠";},
+ bsGood:function(w){return "Yes! That's the "+w+"! 🎉";},
+ bsMore:function(n,w){return "Yes! "+n+" "+w+" here — more! 🎉";},
+ bsLess:function(n,w){return "Yes! "+n+" "+w+" here — fewer! 🎉";},
+ bsRetry:"So close! Look carefully and try again 💛",
+ bsWin:"You know big, small, more and fewer! Comparison hero! 🐘🏆",
+ samediff:"Same or Different? 🍓",samediffSub:"Tap the different one… or find the two that are the same!",
+ diffQ:"Tap the one that is different from the others! 👀",
+ sameQ:"Find the two that are exactly the same! 👯",
+ sdGood:function(w){return "Yes! The "+w+" is the different one! 🎉";},
+ sdPair:function(w){return "Yes! Two "+w+" — exactly the same! 🎉";},
+ sdRetry:"Almost! Look at each one and try again 💛",
+ sdWin:"Sharp eyes! You found the different one and the matching pair! 🍓🏆",
+ items:{elephant:"elephant",mouse:"mouse",apple:"apples",fish:"fish",banana:"banana",cat:"cat",
+  dog:"dog",strawberry:"strawberry",orange:"orange",rabbit:"rabbit",turtle:"turtle",bird:"bird",
+  lion:"lion",car:"car",ball:"ball",flower:"flower"},
+ market:"Market Shopping 🛒",marketSub:"Shop in a Japanese shopping street or an Egyptian market, pay, and get your change!",
+ marketJP:"Japanese Shopping Street 🏮",marketEG:"Egyptian Market 🇪🇬",
+ marketHow:"Look at the shopping list, then tap things to put them in your basket!",
+ shopList:"Shopping list 📋",basket:"My basket 🧺",basketEmpty:"The basket is empty… tap something on the shelf!",
+ doneShopping:"Done shopping — time to pay! 💰",
+ needMore:function(w){return "We still need "+w+" from the list 💛";},
+ tooMuch:function(w){return "We have extra "+w+" — tap it in the basket to put it back 💛";},
+ added:function(n,w,p){return n+" "+w+" in the basket, it costs "+p+" 🛒";},
+ removed:function(w){return "We put the "+w+" back on the shelf ↩️";},
+ totalIs:function(t){return "The total is: "+t+" coins 🧾";},
+ payHow:"Tap the coins to pay, then tap Pay!",
+ paidIs:function(p,t){return "Paid "+p+" of "+t;},
+ payBtn:"Pay now 💰",payMore:function(n){return "Still need "+n+" more coins 💛";},
+ changeQ:function(p,t){return "You paid "+p+" and the total is "+t+"… how much change? Count with me!";},
+ changeGood:function(c){return "Yes! The change is "+c+"! Thank you, hero 🎉";},
+ changeRetry:"Almost! Count up from the total to what you paid 💛",
+ exactPay:"Exact payment! No change — super smart! 🎉",
+ tripDone:"Shopping trip finished! 🛒🎉",marketWin:"You shopped, paid, and got the right change! Market hero! 🛒🏆 Usagi is celebrating you!",
+ shopkeeper:"Welcome, hero! I'm the shopkeeper — pick your things from the shelves 🧢",
+ yen:"coins",
+ shopItems:{onigiri:"onigiri",apple:"apples",milk:"milk",bread:"bread",orange:"oranges",fish:"fish",
+  egg:"eggs",banana:"bananas",cheese:"cheese",tomato:"tomatoes",honey:"honey",dates:"dates"},
+ cooking:"Cooking Together 👨‍🍳",cookingSub:"Follow the recipe: half a cup, two spoons, and cut the cake into halves and quarters!",
+ cookingHow:"Pick a recipe and let's cook it together, step by step!",
+ chooseRecipe:"What shall we cook? 👨‍🍳",
+ recipes:{pancake:"Pancakes 🥞",onigiri:"Onigiri 🍙",salad:"Fruit Salad 🍓"},
+ recipeSubs:{pancake:"flour, milk, egg and honey",onigiri:"rice, tuna and nori",salad:"strawberries, banana and orange"},
+ stepOf:function(n,t){return "Step "+n+" of "+t;},
+ addStep:function(n,unit,w){return "Put "+n+" "+unit+" of "+w+" in the bowl! Tap the "+w;},
+ halfCup:"half-cups",cup:"cups",spoon:"spoons",piece:"pieces",whole:"whole ones",
+ ingNames:{flour:"flour",milk:"milk",egg:"egg",honey:"honey",rice:"rice",tuna:"tuna",nori:"nori",
+  strawberry:"strawberries",banana:"banana",orange:"orange",sugar:"sugar",salt:"salt"},
+ addedIng:function(n,t,w){return n+" of "+t+" "+w+"! Keep going, chef 👨‍🍳";},
+ stepDone:"Perfect, chef! Next step 🎉",
+ cutHalf:"Cut the cake into halves! Tap each half to share it 🎂",
+ cutQuarter:"Now quarters! Tap each quarter to share with our friends 🍰",
+ halfLabel:"1/2",quarterLabel:"1/4",
+ shared:function(n,t){return "Shared "+n+" of "+t+"! 💛";},
+ taste:"Usagi tasted the food… so yummy! 😋🐰",
+ cookingWin:"You cooked the whole recipe and shared the cake fairly! Kitchen hero! 👨‍🍳🏆 Usagi is celebrating you!",
+ chefHello:"Hello, little chef! Got your chef hat on? Let's cook! 👨‍🍳"},
+ja:{trace:"かずを なぞろう ✏️",traceSub:"みどりの てんから、てんてんの かずを ゆびで なぞろう！",
+ traceHow:"みどりの てんから はじめて、ゆびで かずを なぞってね！",
+ traceNum:function(n,w){return n+" — "+w+"！ ゆびで なぞってね ✏️";},
+ traceDone:function(n,w){return "やった！ "+n+"（"+w+"）が かけたよ！ 🎉";},
+ traceClear:"けして もういちど 🧽",traceHelp:"すこし てつだって ✨",traceWin:"1から10まで ぜんぶ かけたよ！ かく ヒーロー！ ✏️🏆",
+ numWords:["いち","に","さん","よん","ご","ろく","なな","はち","きゅう","じゅう"],
+ bigsmall:"おおきい・ちいさい、おおい・すくない 🐘",bigsmallSub:"おおきいほうを タップ… おおい グループも タップ！",
+ bigQ:function(w){return "おおきい "+w+"は どこ？ タップしてね！ 🐘";},
+ smallQ:function(w){return "ちいさい "+w+"は どこ？ タップしてね！ 🐭";},
+ moreQ:function(w){return w+"が おおいのは どっち？ タップしてね！ 🍎";},
+ lessQ:function(w){return w+"が すくないのは どっち？ タップしてね！ 🐠";},
+ bsGood:function(w){return "そう！ その "+w+"だよ！ 🎉";},
+ bsMore:function(n,w){return "そう！ ここは "+w+"が "+n+"こ、おおいね！ 🎉";},
+ bsLess:function(n,w){return "そう！ ここは "+w+"が "+n+"こ、すくないね！ 🎉";},
+ bsRetry:"おしい！ よく みて もういちど 💛",
+ bsWin:"おおきい・ちいさい・おおい・すくないが わかったね！ くらべる ヒーロー！ 🐘🏆",
+ samediff:"おなじ？ ちがう？ 🍓",samediffSub:"ちがうのを タップ… または おなじ 2つを みつけよう！",
+ diffQ:"ほかのと ちがうのを タップしてね！ 👀",
+ sameQ:"まったく おなじ 2つを みつけてね！ 👯",
+ sdGood:function(w){return "そう！ "+w+"が ちがうのだよ！ 🎉";},
+ sdPair:function(w){return "そう！ "+w+"が 2つ、おなじだね！ 🎉";},
+ sdRetry:"おしい！ ひとつずつ みて もういちど 💛",
+ sdWin:"めが するどいね！ ちがうのと おなじペアを みつけたよ！ 🍓🏆",
+ items:{elephant:"ぞう",mouse:"ねずみ",apple:"りんご",fish:"さかな",banana:"バナナ",cat:"ねこ",
+  dog:"いぬ",strawberry:"いちご",orange:"みかん",rabbit:"うさぎ",turtle:"かめ",bird:"とり",
+  lion:"ライオン",car:"くるま",ball:"ボール",flower:"はな"},
+ market:"おかいもの 🛒",marketSub:"にほんの しょうてんがいか エジプトの いちばで かって、はらって、おつりを もらおう！",
+ marketJP:"にほんの しょうてんがい 🏮",marketEG:"エジプトの いちば 🇪🇬",
+ marketHow:"おかいものリストを みて、ものを タップして かごに いれよう！",
+ shopList:"おかいものリスト 📋",basket:"わたしの かご 🧺",basketEmpty:"かごは からっぽ… たなの ものを タップしてね！",
+ doneShopping:"おかいもの おわり、はらおう！ 💰",
+ needMore:function(w){return "リストの "+w+"が まだ ほしいな 💛";},
+ tooMuch:function(w){return w+"が おおいよ。かごの "+w+"を タップして もどしてね 💛";},
+ added:function(n,w,p){return w+"が "+n+"こ かごに、ねだんは "+p+" 🛒";},
+ removed:function(w){return w+"を たなに もどしたよ ↩️";},
+ totalIs:function(t){return "ぜんぶで "+t+" コイン 🧾";},
+ payHow:"コインを タップして はらって、「はらう」を タップ！",
+ paidIs:function(p,t){return t+"の うち "+p+" はらったよ";},
+ payBtn:"はらう 💰",payMore:function(n){return "あと "+n+" コイン ほしいな 💛";},
+ changeQ:function(p,t){return p+" はらって、ぜんぶで "+t+"… おつりは いくら？ いっしょに かぞえよう！";},
+ changeGood:function(c){return "そう！ おつりは "+c+"！ ありがとう 🎉";},
+ changeRetry:"おしい！ ぜんぶの ねだんから はらった おかねまで かぞえてね 💛",
+ exactPay:"ぴったり はらえた！ おつりなし、すごい！ 🎉",
+ tripDone:"おかいもの クリア！ 🛒🎉",marketWin:"かって、はらって、正しい おつりを もらえたよ！ いちばの ヒーロー！ 🛒🏆 うさぎが おいわいしてるよ！",
+ shopkeeper:"いらっしゃい、ヒーロー！ わたしは おみせの ひと。たなから えらんでね 🧢",
+ yen:"コイン",
+ shopItems:{onigiri:"おにぎり",apple:"りんご",milk:"ぎゅうにゅう",bread:"パン",orange:"みかん",fish:"さかな",
+  egg:"たまご",banana:"バナナ",cheese:"チーズ",tomato:"トマト",honey:"はちみつ",dates:"デーツ"},
+ cooking:"いっしょに りょうり 👨‍🍳",cookingSub:"レシピを みてね：はんカップ、スプーン2はい、ケーキを はんぶんと 4つに わけよう！",
+ cookingHow:"レシピを えらんで、いっしょに つくろう！",
+ chooseRecipe:"なにを つくろうか？ 👨‍🍳",
+ recipes:{pancake:"パンケーキ 🥞",onigiri:"おにぎり 🍙",salad:"フルーツサラダ 🍓"},
+ recipeSubs:{pancake:"こむぎこ、ぎゅうにゅう、たまご、はちみつ",onigiri:"ごはん、ツナ、のり",salad:"いちご、バナナ、みかん"},
+ stepOf:function(n,t){return "ステップ "+n+" / "+t;},
+ addStep:function(n,unit,w){return w+"を "+unit+" "+n+"つ ボウルに いれよう！ "+w+"を タップ";},
+ halfCup:"はんカップ",cup:"カップ",spoon:"スプーン",piece:"かけら",whole:"まるごと",
+ ingNames:{flour:"こむぎこ",milk:"ぎゅうにゅう",egg:"たまご",honey:"はちみつ",rice:"ごはん",tuna:"ツナ",nori:"のり",
+  strawberry:"いちご",banana:"バナナ",orange:"みかん",sugar:"さとう",salt:"しお"},
+ addedIng:function(n,t,w){return w+" "+n+" / "+t+"！ そのちょうし、シェフ 👨‍🍳";},
+ stepDone:"かんぺき、シェフ！ つぎの ステップ 🎉",
+ cutHalf:"ケーキを はんぶんに わけよう！ はんぶんずつ タップして わけよう 🎂",
+ cutQuarter:"つぎは 4つに わけよう！ ひとつずつ タップして ともだちに わけよう 🍰",
+ halfLabel:"1/2",quarterLabel:"1/4",
+ shared:function(n,t){return t+"の うち "+n+" わけたよ！ 💛";},
+ taste:"うさぎが たべたよ… とっても おいしい！ 😋🐰",
+ cookingWin:"レシピを ぜんぶ つくって、ケーキも こうへいに わけたよ！ キッチンの ヒーロー！ 👨‍🍳🏆 うさぎが おいわいしてるよ！",
+ chefHello:"こんにちは、ちいさな シェフ！ シェフの ぼうしは かぶった？ りょうりしよう！ 👨‍🍳"}};
+function r10(){return R10[profile.lang]||R10.ar;}
+AL.ar.badgeNames.push("بطل السوق","بطل المطبخ");
+AL.ar.badgeHints.push("اشتري وادفع وخد الباقي","اطبخ وصفة وقسّم الكيكة");
+AL.en.badgeNames.push("Market Hero","Kitchen Hero");
+AL.en.badgeHints.push("Shop, pay and get change","Cook a recipe and share the cake");
+AL.ja.badgeNames.push("いちばの ヒーロー","キッチンの ヒーロー");
+AL.ja.badgeHints.push("かって はらって おつりを もらう","レシピを つくって ケーキを わける");
+PL.ar.groups.home="جوه البيت 🏠";PL.en.groups.home="Inside Home 🏠";PL.ja.groups.home="おうちの なか 🏠";
+
+/* ----- more places: school / streets / ocean / home / Egypt ----- */
+PLACES.push(
+ {id:"jp-science",group:"school",icon:"🔬",badge:"🎒",jump:"school",ar:"أوضة العلوم في المدرسة",en:"School Science Room",ja:"りかしつ"},
+ {id:"jp-music",group:"school",icon:"🎹",badge:"🎒",jump:"school",ar:"أوضة المزيكا",en:"Music Room",ja:"おんがくしつ"},
+ {id:"jp-matsuri",group:"street",icon:"🎆",badge:"🧢",jump:"street",ar:"شارع المهرجان الياباني",en:"Japanese Festival Street",ja:"おまつりの まち"},
+ {id:"jp-harbor",group:"street",icon:"⚓",badge:"🧢",jump:"street",ar:"مينا المدينة والمراكب",en:"City Harbor & Boats",ja:"みなとと ふね"},
+ {id:"ocean-tidepool",group:"ocean",icon:"🦀",badge:"🤿",jump:"ocean",ar:"بركة المد والجزر",en:"Tide Pool",ja:"しおだまり"},
+ {id:"ocean-aquarium",group:"ocean",icon:"🐧",badge:"🤿",jump:"ocean",ar:"نفق الأكواريوم",en:"Aquarium Tunnel",ja:"すいぞくかんの トンネル"},
+ {id:"jp-kitchen",group:"home",icon:"👨‍🍳",badge:"👨‍🍳",jump:"school",ar:"مطبخ البيت",en:"Home Kitchen",ja:"おうちの キッチン"},
+ {id:"eg-market",group:"egypt",icon:"🧺",badge:"🧢",jump:"street",ar:"السوق المصري",en:"Egyptian Market",ja:"エジプトの いちば"});
+function scScience(night){
+  var s=scSky(night,"#e0f2fe","#fef9c3");
+  s+=scWindows(night,[620],44,120,150);
+  s+='<rect y="336" width="800" height="114" fill="#94a3b8"/>';
+  s+='<rect x="70" y="56" width="420" height="170" rx="10" fill="#14532d" stroke="#8a5a2b" stroke-width="12"/>'+
+   '<text x="104" y="122" font-size="42" font-weight="800" fill="#ffffff">H₂O 💧</text>'+
+   '<text x="104" y="184" font-size="38" fill="#fef9c3">🌱 ☀️ 🐠</text>'+
+   '<text x="330" y="122" font-size="36" fill="#bae6fd">りか</text>';
+  [90,320,550].forEach(function(x,i){
+    s+='<rect x="'+x+'" y="300" width="180" height="22" rx="8" fill="#d9a05b"/>'+
+     '<rect x="'+(x+14)+'" y="322" width="14" height="70" fill="#8a5a2b"/>'+
+     '<rect x="'+(x+152)+'" y="322" width="14" height="70" fill="#8a5a2b"/>'+
+     '<text x="'+(x+18)+'" y="296" font-size="52">'+["🔬","🧪","🌱"][i]+'</text>'+
+     '<text x="'+(x+104)+'" y="296" font-size="44">'+["⚗️","🔭","🐚"][i]+'</text>';
+  });
+  s+='<g font-size="40"><text x="660" y="300">🦴</text><text x="716" y="392">🧒</text></g>';
+  return s+scNightVeil(night);
+}
+function scMusic(night){
+  var s=scSky(night,"#ede9fe","#fef9c3");
+  s+=scWindows(night,[56,640],44,104,150);
+  s+='<rect y="340" width="800" height="110" fill="#c98a4b"/>';
+  s+='<rect x="230" y="60" width="340" height="120" rx="12" fill="#ffffff" stroke="#7c5cd6" stroke-width="7"/>'+
+   '<g stroke="#17324f" stroke-width="3"><line x1="258" y1="96" x2="542" y2="96"/><line x1="258" y1="116" x2="542" y2="116"/>'+
+   '<line x1="258" y1="136" x2="542" y2="136"/></g>'+
+   '<text x="286" y="140" font-size="52">🎵 🎶 🎵</text>';
+  /* piano */
+  s+='<rect x="120" y="262" width="360" height="96" rx="14" fill="#17324f"/>'+
+   '<rect x="140" y="306" width="320" height="36" fill="#ffffff"/>';
+  for(var i=0;i<10;i++)s+='<rect x="'+(168+i*32)+'" y="306" width="16" height="22" fill="#17324f"/>';
+  s+='<g font-size="56"><text x="540" y="330">🎻</text><text x="640" y="330">🥁</text></g>'+
+   '<g font-size="40"><text x="180" y="420">🧒</text><text x="560" y="420">👧</text><text x="676" y="420">🎺</text></g>';
+  return s+scNightVeil(night);
+}
+function scMatsuri(night){
+  var s=scSky(night||true,"#fda4af","#fef9c3");
+  if(!night)s+='<circle cx="712" cy="64" r="38" fill="#ffd93c"/>';
+  s+='<rect y="340" width="800" height="110" fill="#64748b"/>';
+  /* festival stalls */
+  [["#e63946","🍡",40],["#0ea5a4","🐙",300],["#f59e0b","🍧",560]].forEach(function(st){
+    var x=st[2];
+    s+='<rect x="'+x+'" y="220" width="200" height="130" fill="#fff7d6" stroke="#8a5a2b" stroke-width="5"/>'+
+     '<path d="M'+(x-14)+' 220 L'+(x+214)+' 220 L'+(x+170)+' 168 L'+(x+30)+' 168 Z" fill="'+st[0]+'"/>'+
+     '<rect x="'+(x+20)+'" y="252" width="160" height="60" fill="'+(night?"#fde68a":"#bae6fd")+'"/>'+
+     '<text x="'+(x+72)+'" y="300" font-size="46">'+st[1]+'</text>';
+  });
+  s+='<path d="M30 90 Q400 170 770 90" stroke="#17324f" stroke-width="4" fill="none"/>';
+  for(var i=0;i<9;i++){
+    var x=70+i*82,y=112+Math.sin(i/8*Math.PI)*34;
+    s+='<ellipse cx="'+x+'" cy="'+y+'" rx="19" ry="25" fill="'+(i%2?"#ffd93c":"#ff6b6b")+'"/>'+
+     '<rect x="'+(x-10)+'" y="'+(y-31)+'" width="20" height="8" fill="#17324f"/>';
+    if(night)s+='<circle cx="'+x+'" cy="'+y+'" r="38" fill="#ffd93c" opacity=".28"/>';
+  }
+  s+='<g font-size="42"><text x="150" y="430">🧒</text><text x="380" y="430">👘</text><text x="620" y="430">🥁</text></g>';
+  return s+scNightVeil(night);
+}
+function scHarbor(night){
+  var s=scSky(night,"#7dd3fc","#fef9c3")+scSunMoon(night,104,66);
+  s+='<rect y="288" width="800" height="162" fill="'+(night?"#075985":"#0284c7")+'"/>'+
+   '<g stroke="#bae6fd" stroke-width="4" opacity=".75"><path d="M30 340 Q100 326 170 340" fill="none"/>'+
+   '<path d="M520 396 Q610 380 700 396" fill="none"/><path d="M220 420 Q300 406 380 420" fill="none"/></g>';
+  s+='<rect y="262" width="800" height="30" fill="#94a3b8"/><rect y="262" width="800" height="8" fill="#facc15"/>';
+  /* lighthouse + crane + boats */
+  s+='<path d="M664 262 L688 110 L724 110 L748 262 Z" fill="#ffffff"/>'+
+   '<path d="M676 200 L736 200 L742 238 L670 238 Z" fill="#e63946"/>'+
+   '<rect x="684" y="82" width="44" height="30" rx="6" fill="#17324f"/>'+
+   '<circle cx="706" cy="97" r="11" fill="#ffd93c"/>';
+  if(night)s+='<path d="M706 97 L420 170 L440 230 Z" fill="#fde68a" opacity=".3"/>';
+  s+='<g stroke="#b45309" stroke-width="10"><line x1="120" y1="262" x2="120" y2="110"/>'+
+   '<line x1="120" y1="110" x2="330" y2="110"/><line x1="300" y1="110" x2="300" y2="180"/></g>'+
+   '<rect x="262" y="180" width="76" height="44" fill="#0ea5a4"/>';
+  s+='<g font-size="64"><text x="120" y="392">⛵</text><text x="430" y="372">🚢</text></g>'+
+   '<g font-size="36"><text x="330" y="256">🧒</text><text x="560" y="256">⚓</text></g>';
+  return s+scNightVeil(night);
+}
+function scTidepool(night){
+  var s=scSky(night,"#7dd3fc","#fef9c3")+scSunMoon(night,716,64);
+  s+='<rect y="300" width="800" height="150" fill="#fde68a"/>';
+  s+='<ellipse cx="400" cy="384" rx="300" ry="62" fill="'+(night?"#075985":"#38bdf8")+'"/>'+
+   '<ellipse cx="400" cy="376" rx="252" ry="46" fill="'+(night?"#0369a1":"#7dd3fc")+'"/>';
+  [[70,330,90],[650,320,110],[150,428,80],[600,432,90]].forEach(function(r){
+    s+='<ellipse cx="'+r[0]+'" cy="'+r[1]+'" rx="'+r[2]+'" ry="34" fill="#94a3b8"/>';
+  });
+  s+='<g font-size="52"><text x="250" y="400">⭐</text><text x="400" y="392">🦀</text>'+
+   '<text x="520" y="404">🐚</text><text x="330" y="350">🦐</text></g>'+
+   '<g font-size="40"><text x="96" y="300">🧒</text><text x="660" y="300">🪣</text></g>';
+  return s+scNightVeil(night);
+}
+function scAquarium(night){
+  var s=scOceanBase(true,false);
+  s+='<path d="M60 450 L60 210 Q400 30 740 210 L740 450 L640 450 L640 250 Q400 130 160 250 L160 450 Z" fill="#0f2f4a" opacity=".55"/>';
+  s+='<path d="M160 450 L160 250 Q400 130 640 250 L640 450 Z" fill="#e0f2fe" opacity=".18"/>';
+  s+='<rect y="404" width="800" height="46" fill="#17324f"/>';
+  s+=scFish(120,150,"🐠",60,false)+scFish(600,130,"🐟",54,true)+
+     scFish(660,270,"🐧",58,false)+scFish(90,290,"🪼",52,false)+
+     scFish(330,110,"🐢",70,false);
+  s+='<g font-size="46"><text x="300" y="402">🧒</text><text x="430" y="402">👧</text></g>'+
+   '<g fill="#fef9c3"><circle cx="220" cy="210" r="4"/><circle cx="560" cy="200" r="4"/></g>';
+  return s;
+}
+function scKitchen(night){
+  var s=scSky(night,"#fef3c7","#fff7d6");
+  s+=scWindows(night,[620],44,120,140);
+  s+='<rect y="340" width="800" height="110" fill="#c98a4b"/>';
+  s+='<rect x="50" y="70" width="420" height="110" rx="12" fill="#ffffff" stroke="#ff8fab" stroke-width="7"/>';
+  var cols=["#e63946","#ffc93c","#2fbf71","#38b6e8"];
+  for(var r=0;r<2;r++)for(var b=0;b<7;b++)
+    s+='<rect x="'+(74+b*56)+'" y="'+(92+r*48)+'" width="38" height="34" rx="6" fill="'+cols[(b+r)%4]+'"/>';
+  s+='<rect x="50" y="268" width="560" height="84" rx="12" fill="#e8eef4" stroke="#94a3b8" stroke-width="6"/>'+
+   '<rect x="90" y="286" width="150" height="48" rx="10" fill="#17324f"/>'+
+   '<circle cx="126" cy="310" r="17" fill="#334155"/><circle cx="196" cy="310" r="17" fill="#334155"/>'+
+   '<text x="118" y="282" font-size="44">🍳</text>'+
+   '<ellipse cx="380" cy="306" rx="74" ry="26" fill="#ffffff" stroke="#ff8fab" stroke-width="6"/>'+
+   '<text x="348" y="300" font-size="40">🥞</text>'+
+   '<rect x="640" y="180" width="110" height="172" rx="14" fill="#bae6fd" stroke="#94a3b8" stroke-width="6"/>'+
+   '<line x1="640" y1="248" x2="750" y2="248" stroke="#94a3b8" stroke-width="5"/>'+
+   '<g font-size="44"><text x="270" y="430">🧒</text><text x="470" y="430">👨‍🍳</text></g>';
+  return s+scNightVeil(night);
+}
+function scEgMarket(night){
+  var s=scSky(night,"#7dd3fc","#fef9c3")+scSunMoon(night,104,66);
+  s+='<path d="M560 290 L660 170 L760 290 Z" fill="#f59e0b" opacity=".9"/>';
+  s+='<rect y="330" width="800" height="120" fill="#d9a05b"/>';
+  [["#e63946","🍊🍎🍌",30],["#0a9384","🍅🥒🌽",290],["#7c5cd6","🍯🫒🧀",550]].forEach(function(st){
+    var x=st[2];
+    s+='<rect x="'+x+'" y="240" width="220" height="100" fill="#fff7d6" stroke="#8a5a2b" stroke-width="5"/>'+
+     '<path d="M'+(x-16)+' 240 L'+(x+236)+' 240 L'+(x+190)+' 182 L'+(x+30)+' 182 Z" fill="'+st[0]+'"/>'+
+     '<text x="'+(x+34)+'" y="306" font-size="44">'+st[1]+'</text>';
+  });
+  s+='<g font-size="44"><text x="150" y="430">🧺</text><text x="400" y="430">🧒</text><text x="640" y="430">🐴</text></g>';
+  return s+scNightVeil(night);
+}
+function propBadgeHTML(prop){
+  var img=charImg(profile.player.character,1);
+  var av=img?'<img src="'+img+'" alt="">':
+    '<span style="font-size:2.2rem">'+(charMeta(profile.player.character).face||"⭐")+'</span>';
+  return '<span class="propBadge">'+av+'<span class="propIc" aria-hidden="true">'+prop+'</span></span>';
+}
+function r10HeroHTML(){
+  var R=r10();
+  return '<div class="r10HeroRow">'+
+   '<button class="r10Hero market" id="mMarket" aria-label="'+esc(R.market)+'">'+
+    '<span class="r10Ic" aria-hidden="true">🛒🧢</span><span><span class="r10Name">'+esc(R.market)+'</span><br>'+
+    '<span class="r10Sub">'+esc(R.marketSub)+'</span></span></button>'+
+   '<button class="r10Hero cooking" id="mCooking" aria-label="'+esc(R.cooking)+'">'+
+    '<span class="r10Ic" aria-hidden="true">👨‍🍳🥞</span><span><span class="r10Name">'+esc(R.cooking)+'</span><br>'+
+    '<span class="r10Sub">'+esc(R.cookingSub)+'</span></span></button></div>';
+}
+
+/* ----- toddler: trace numbers 1-10 ----- */
+function showToddlerTrace(startNum){
+  window.scrollTo(0,0);
+  currentScreen={name:"toddlerTrace"};
+  clearTimers();applyLang();
+  var D=td(),R=r10(),num=startNum||1,doneNums=[];
+  app.innerHTML='<div class="wrap">'+topBar('<button class="chip" id="tdBackBtn">'+esc(D.back)+'</button>')+
+    '<h1 class="title" style="font-size:clamp(1.7rem,6vw,2.6rem)">'+esc(R.trace)+'</h1>'+
+    hostBarHTML(charMeta("usagi"),R.traceHow,"traceHost")+
+    '<div class="numDots" id="numDots"></div>'+
+    '<div class="traceWrap"><canvas id="traceCanvas" width="640" height="640" aria-label="'+esc(R.trace)+'"></canvas></div>'+
+    '<div class="traceBar"><div class="traceFill" id="traceFill"></div></div>'+
+    '<div class="feedback" id="traceMsg" style="color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.55)"></div>'+
+    '<div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">'+
+    '<button class="btn tdBigBtn" id="traceHelp">'+esc(R.traceHelp)+'</button>'+
+    '<button class="btn teal tdBigBtn" id="traceClear">'+esc(R.traceClear)+'</button></div>'+
+    stickerStripHTML()+'</div>';
+  wireTop();
+  document.getElementById("tdBackBtn").onclick=function(){sndClick();showToddler();};
+  var cv=document.getElementById("traceCanvas"),ctx=cv.getContext("2d");
+  var msg=document.getElementById("traceMsg"),fill=document.getElementById("traceFill");
+  var checkpoints=[],hitCount=0,drawing=false,finished=false,lastPt=null;
+  function drawDots(){
+    document.getElementById("numDots").innerHTML=[1,2,3,4,5,6,7,8,9,10].map(function(n){
+      return '<span class="numDot'+(doneNums.indexOf(n)>=0?" done":n===num?" now":"")+'">'+
+        (doneNums.indexOf(n)>=0?"⭐":n)+'</span>';}).join("");
+  }
+  function setupNumber(){
+    finished=false;hitCount=0;lastPt=null;fill.style.width="0%";drawDots();
+    /* sample the digit shape into generous checkpoints */
+    var off=document.createElement("canvas");off.width=640;off.height=640;
+    var o=off.getContext("2d");
+    o.font="800 "+(num===10?380:480)+"px 'Baloo Bhaijaan 2','Comic Sans MS',sans-serif";
+    o.textAlign="center";o.textBaseline="middle";
+    o.fillText(String(num),320,340);
+    var data=o.getImageData(0,0,640,640).data;
+    checkpoints=[];
+    for(var y=30;y<620;y+=26)for(var x=30;x<620;x+=26)
+      if(data[(y*640+x)*4+3]>120)checkpoints.push({x:x,y:y,hit:false});
+    paint();
+    var line=R.traceNum(num,R.numWords[num-1]);
+    msg.textContent=line;hostSay("traceHost",charMeta("usagi"),line);speak(line,"usagi");
+  }
+  function paint(){
+    ctx.clearRect(0,0,640,640);
+    /* dotted guide number */
+    ctx.save();
+    ctx.font="800 "+(num===10?380:480)+"px 'Baloo Bhaijaan 2','Comic Sans MS',sans-serif";
+    ctx.textAlign="center";ctx.textBaseline="middle";
+    ctx.strokeStyle="rgba(23,50,79,.28)";ctx.lineWidth=5;ctx.setLineDash([2,20]);
+    ctx.lineCap="round";ctx.strokeText(String(num),320,340);
+    ctx.fillStyle="rgba(56,182,232,.13)";ctx.fillText(String(num),320,340);
+    ctx.restore();
+    /* checkpoints as soft dots, green when traced */
+    checkpoints.forEach(function(p){
+      ctx.beginPath();ctx.arc(p.x,p.y,p.hit?13:9,0,7);
+      ctx.fillStyle=p.hit?"#2fbf71":"rgba(245,166,35,.55)";ctx.fill();
+    });
+    /* start dot + direction arrow at the topmost checkpoint */
+    if(checkpoints.length){
+      var start=checkpoints.slice().sort(function(a,b){return a.y-b.y||a.x-b.x;})[0];
+      ctx.beginPath();ctx.arc(start.x,start.y,24,0,7);
+      ctx.fillStyle="#2fbf71";ctx.fill();
+      ctx.lineWidth=6;ctx.strokeStyle="#ffffff";ctx.stroke();
+      ctx.font="44px sans-serif";ctx.textAlign="center";
+      ctx.fillText("⬇️",start.x+58,start.y+14);
+    }
+  }
+  function traceAt(clientX,clientY){
+    if(finished)return;
+    var r=cv.getBoundingClientRect();
+    var x=(clientX-r.left)/r.width*640,y=(clientY-r.top)/r.height*640;
+    /* sparkle trail */
+    ctx.font="30px sans-serif";ctx.textAlign="center";
+    ctx.fillText("✨",x,y);
+    if(lastPt){
+      ctx.strokeStyle="rgba(194,37,92,.75)";ctx.lineWidth=17;ctx.lineCap="round";
+      ctx.beginPath();ctx.moveTo(lastPt.x,lastPt.y);ctx.lineTo(x,y);ctx.stroke();
+    }
+    lastPt={x:x,y:y};
+    var changed=false;
+    checkpoints.forEach(function(p){
+      if(!p.hit&&(p.x-x)*(p.x-x)+(p.y-y)*(p.y-y)<62*62){p.hit=true;hitCount++;changed=true;}
+    });
+    if(changed){
+      fill.style.width=Math.min(100,Math.round(hitCount/checkpoints.length*100))+"%";
+      if(hitCount%9===0)sndPop();
+      maybeComplete();
+    }
+  }
+  function maybeComplete(){
+    if(finished||hitCount<checkpoints.length*0.72)return;
+    finished=true;doneNums.push(num);drawDots();
+    fill.style.width="100%";paint();
+    sndMatch();confetti();burstAt(cv);
+    var line=R.traceDone(num,R.numWords[num-1]);
+    msg.textContent=line;hostSay("traceHost",charMeta("usagi"),line);speak(line,"usagi");
+    later(function(){
+      if(num>=10)toddlerWin("trace","✏️",function(){showToddlerTrace(1);});
+      else{num++;setupNumber();}
+    },1500);
+  }
+  document.getElementById("traceHelp").onclick=function(){
+    if(finished)return;
+    var step=Math.max(4,Math.ceil(checkpoints.length/4)),done=0;
+    for(var i=0;i<checkpoints.length&&done<step;i++)
+      if(!checkpoints[i].hit){checkpoints[i].hit=true;hitCount++;done++;}
+    paint();
+    fill.style.width=Math.min(100,Math.round(hitCount/checkpoints.length*100))+"%";
+    sndPop();burstAt(cv);maybeComplete();
+  };
+  cv.addEventListener("pointerdown",function(e){
+    e.preventDefault();drawing=true;lastPt=null;
+    if(e.pointerId!=null)try{cv.setPointerCapture(e.pointerId);}catch(err){}
+    traceAt(e.clientX,e.clientY);
+  });
+  cv.addEventListener("pointermove",function(e){if(drawing)traceAt(e.clientX,e.clientY);});
+  ["pointerup","pointercancel","pointerleave"].forEach(function(ev){
+    cv.addEventListener(ev,function(){drawing=false;lastPt=null;});});
+  document.getElementById("traceClear").onclick=function(){
+    sndClick();setupNumber();};
+  setupNumber();
+}
+
+/* ----- toddler: big/small & more/less ----- */
+var BS_ITEMS=[{id:"elephant",icon:"🐘"},{id:"mouse",icon:"🐭"},{id:"apple",icon:"🍎"},
+ {id:"fish",icon:"🐠"},{id:"banana",icon:"🍌"},{id:"cat",icon:"🐱"},{id:"dog",icon:"🐶"},
+ {id:"strawberry",icon:"🍓"},{id:"orange",icon:"🍊"},{id:"rabbit",icon:"🐰"},
+ {id:"turtle",icon:"🐢"},{id:"bird",icon:"🐦"}];
+function showToddlerBigSmall(){
+  window.scrollTo(0,0);
+  currentScreen={name:"toddlerBigSmall"};
+  clearTimers();applyLang();
+  var D=td(),R=r10(),round=0,total=6,lock=false;
+  var kinds=shuffle(["big","more","small","less","big","more"]);
+  app.innerHTML='<div class="wrap">'+topBar('<button class="chip" id="tdBackBtn">'+esc(D.back)+'</button>')+
+    '<h1 class="title" style="font-size:clamp(1.7rem,6vw,2.6rem)">'+esc(R.bigsmall)+'</h1>'+
+    hostBarHTML(charMeta("usagi"),R.bigsmallSub,"bsHost")+
+    '<div class="feedback" id="bsQ" style="color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.55);font-size:1.5rem"></div>'+
+    '<div class="choiceGrid" id="bsGrid"></div>'+
+    '<div class="feedback" id="bsMsg" style="color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.55)"></div>'+
+    stickerStripHTML()+'</div>';
+  wireTop();
+  document.getElementById("tdBackBtn").onclick=function(){sndClick();showToddler();};
+  var qEl=document.getElementById("bsQ"),grid=document.getElementById("bsGrid"),
+      msg=document.getElementById("bsMsg");
+  function nextRound(){
+    lock=false;msg.textContent="";
+    var kind=kinds[round],item=BS_ITEMS[rnd(0,BS_ITEMS.length-1)],word=R.items[item.id];
+    var q=kind==="big"?R.bigQ(word):kind==="small"?R.smallQ(word):
+          kind==="more"?R.moreQ(word):R.lessQ(word);
+    qEl.textContent=q;hostSay("bsHost",charMeta("usagi"),q);speak(q,"usagi");
+    var sides;
+    if(kind==="big"||kind==="small"){
+      var bigSide=rnd(0,1);
+      sides=[0,1].map(function(i){
+        var isBig=i===bigSide;
+        return {html:'<span style="font-size:'+(isBig?"9rem":"3.2rem")+'">'+item.icon+'</span>',
+          correct:kind==="big"?isBig:!isBig,
+          line:R.bsGood(word)};
+      });
+    }else{
+      var a=rnd(2,4),b=a+rnd(2,4),moreSide=rnd(0,1);
+      sides=[0,1].map(function(i){
+        var n=i===moreSide?b:a;
+        var icons="";for(var k=0;k<n;k++)icons+='<span style="font-size:3.4rem">'+item.icon+'</span>';
+        return {html:icons,correct:kind==="more"?i===moreSide:i!==moreSide,
+          line:kind==="more"?R.bsMore(n,word):R.bsLess(n,word)};
+      });
+    }
+    grid.innerHTML=sides.map(function(s,i){
+      return '<button class="choiceCard" data-side="'+i+'" aria-label="'+esc(word)+'">'+s.html+'</button>';
+    }).join("");
+    grid.querySelectorAll(".choiceCard").forEach(function(btn){
+      btn.onclick=function(){
+        if(lock)return;
+        var s=sides[parseInt(btn.getAttribute("data-side"),10)];
+        if(s.correct){
+          lock=true;btn.classList.add("good");sndMatch();confetti();burstAt(btn);
+          msg.textContent=s.line;speak(s.line,"usagi");
+          round++;
+          later(function(){
+            if(round>=total)toddlerWin("bigsmall","🐘",showToddlerBigSmall);
+            else nextRound();
+          },1400);
+        }else{
+          btn.classList.add("wiggle");sndPop();
+          msg.textContent=R.bsRetry;speak(R.bsRetry,"usagi");
+          later(function(){btn.classList.remove("wiggle");},450);
+        }
+      };
+    });
+  }
+  nextRound();
+}
+
+/* ----- toddler: same / different ----- */
+var SD_ITEMS=[{id:"strawberry",icon:"🍓"},{id:"apple",icon:"🍎"},{id:"cat",icon:"🐱"},
+ {id:"dog",icon:"🐶"},{id:"fish",icon:"🐠"},{id:"rabbit",icon:"🐰"},{id:"lion",icon:"🦁"},
+ {id:"car",icon:"🚗"},{id:"ball",icon:"⚽"},{id:"flower",icon:"🌸"},{id:"banana",icon:"🍌"},
+ {id:"turtle",icon:"🐢"}];
+function showToddlerSameDiff(){
+  window.scrollTo(0,0);
+  currentScreen={name:"toddlerSameDiff"};
+  clearTimers();applyLang();
+  var D=td(),R=r10(),round=0,total=6,lock=false,picked=[];
+  var kinds=["diff","same","diff","same","diff","same"];
+  app.innerHTML='<div class="wrap">'+topBar('<button class="chip" id="tdBackBtn">'+esc(D.back)+'</button>')+
+    '<h1 class="title" style="font-size:clamp(1.7rem,6vw,2.6rem)">'+esc(R.samediff)+'</h1>'+
+    hostBarHTML(charMeta("usagi"),R.samediffSub,"sdHost")+
+    '<div class="feedback" id="sdQ" style="color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.55);font-size:1.5rem"></div>'+
+    '<div class="sdGrid" id="sdGrid"></div>'+
+    '<div class="feedback" id="sdMsg" style="color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.55)"></div>'+
+    stickerStripHTML()+'</div>';
+  wireTop();
+  document.getElementById("tdBackBtn").onclick=function(){sndClick();showToddler();};
+  var qEl=document.getElementById("sdQ"),grid=document.getElementById("sdGrid"),
+      msg=document.getElementById("sdMsg");
+  function nextRound(){
+    lock=false;picked=[];msg.textContent="";
+    var kind=kinds[round],pool=shuffle(SD_ITEMS),cards=[];
+    if(kind==="diff"){
+      var main=pool[0],odd=pool[1],n=round<2?3:4,oddAt=rnd(0,n-1);
+      for(var i=0;i<n;i++)cards.push(i===oddAt?{item:odd,correct:true}:{item:main,correct:false});
+      qEl.textContent=R.diffQ;speak(R.diffQ,"usagi");
+      hostSay("sdHost",charMeta("usagi"),R.diffQ);
+    }else{
+      var pair=pool[0];
+      cards=[{item:pair,pair:true},{item:pool[1]},{item:pool[2]},{item:pair,pair:true}];
+      cards=shuffle(cards);
+      qEl.textContent=R.sameQ;speak(R.sameQ,"usagi");
+      hostSay("sdHost",charMeta("usagi"),R.sameQ);
+    }
+    grid.innerHTML=cards.map(function(c,i){
+      return '<button class="sdCard" data-i="'+i+'" aria-label="'+esc(R.items[c.item.id])+'">'+
+        c.item.icon+'</button>';
+    }).join("");
+    grid.querySelectorAll(".sdCard").forEach(function(btn){
+      btn.onclick=function(){
+        if(lock||btn.classList.contains("good"))return;
+        var c=cards[parseInt(btn.getAttribute("data-i"),10)];
+        if(kind==="diff"){
+          if(c.correct){
+            lock=true;btn.classList.add("good");sndMatch();confetti();burstAt(btn);
+            var line=R.sdGood(R.items[c.item.id]);
+            msg.textContent=line;speak(line,"usagi");round++;
+            later(function(){
+              if(round>=total)toddlerWin("samediff","🍓",showToddlerSameDiff);
+              else nextRound();
+            },1400);
+          }else{
+            btn.classList.add("wiggle");sndPop();
+            msg.textContent=R.sdRetry;speak(R.sdRetry,"usagi");
+            later(function(){btn.classList.remove("wiggle");},450);
+          }
+        }else{
+          if(btn.classList.contains("picked"))return;
+          btn.classList.add("picked");sndPop();burstAt(btn);
+          speak(R.items[c.item.id],"usagi");
+          picked.push({btn:btn,card:c});
+          if(picked.length<2)return;
+          var a=picked[0],b=picked[1];picked=[];
+          if(a.card.item.id===b.card.item.id){
+            lock=true;
+            a.btn.classList.remove("picked");b.btn.classList.remove("picked");
+            a.btn.classList.add("good");b.btn.classList.add("good");
+            sndMatch();confetti();
+            var line2=R.sdPair(R.items[a.card.item.id]);
+            msg.textContent=line2;speak(line2,"usagi");round++;
+            later(function(){
+              if(round>=total)toddlerWin("samediff","🍓",showToddlerSameDiff);
+              else nextRound();
+            },1400);
+          }else{
+            a.btn.classList.add("wiggle");b.btn.classList.add("wiggle");
+            msg.textContent=R.sdRetry;speak(R.sdRetry,"usagi");
+            later(function(){
+              a.btn.classList.remove("picked","wiggle");
+              b.btn.classList.remove("picked","wiggle");
+            },600);
+          }
+        }
+      };
+    });
+  }
+  nextRound();
+}
+
+/* ----- realistic: market shopping (Japanese street / Egyptian market) ----- */
+var MARKET_ITEMS={
+ jp:[{id:"onigiri",icon:"🍙",price:60},{id:"apple",icon:"🍎",price:40},
+     {id:"milk",icon:"🥛",price:50},{id:"bread",icon:"🍞",price:70},
+     {id:"orange",icon:"🍊",price:30},{id:"fish",icon:"🐟",price:90},
+     {id:"egg",icon:"🥚",price:20},{id:"banana",icon:"🍌",price:40}],
+ eg:[{id:"bread",icon:"🫓",price:20},{id:"cheese",icon:"🧀",price:60},
+     {id:"tomato",icon:"🍅",price:30},{id:"orange",icon:"🍊",price:40},
+     {id:"honey",icon:"🍯",price:90},{id:"dates",icon:"🌴",price:50},
+     {id:"egg",icon:"🥚",price:20},{id:"banana",icon:"🍌",price:30}]};
+function showMarketGame(place){
+  window.scrollTo(0,0);
+  currentScreen={name:"arcadeMarket"};
+  stopArcade();clearTimers();applyLang();
+  var R=r10(),L=t(),where=place==="eg"?"eg":"jp";
+  var score=0,coins=BigInt(0),combo=0,trip=0,totalTrips=2;
+  var items=MARKET_ITEMS[where],list=[],basket=[],phase="shop",paid=0,total=0;
+  setBG(chosenEnvSrc()||JAPAN);
+  arcShell(R.market,
+    '<div class="shopScene">'+outfitBadgeHTML("market")+
+      sceneSVG(where==="eg"?"eg-market":"jp-shotengai",false,"sun")+'</div>'+
+    hostBarHTML(charMeta("usagi"),R.shopkeeper,"marketHost")+
+    '<div class="placeToggles">'+
+    '<button class="chip'+(where==="jp"?" sel":"")+'" id="mkJP" style="min-height:60px">'+esc(R.marketJP)+'</button>'+
+    '<button class="chip'+(where==="eg"?" sel":"")+'" id="mkEG" style="min-height:60px">'+esc(R.marketEG)+'</button></div>'+
+    arcHudHTML([["mkScore","⭐ 0"],["mkCoins","🪙 0"],["mkTrip","🛒 1/"+totalTrips]])+
+    '<div class="listBox"><div style="font-weight:800;font-size:1.25rem">'+esc(R.shopList)+'</div>'+
+    '<div class="listRow" id="mkList"></div></div>'+
+    '<div id="mkStage" style="width:100%;display:flex;flex-direction:column;align-items:center;gap:14px"></div>'+
+    '<div class="r9Msg" id="mkMsg" style="color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.55)"></div>');
+  var stage=document.getElementById("mkStage"),msg=document.getElementById("mkMsg");
+  document.getElementById("mkJP").onclick=function(){sndClick();showMarketGame("jp");};
+  document.getElementById("mkEG").onclick=function(){sndClick();showMarketGame("eg");};
+  function hud(){
+    document.getElementById("mkScore").textContent="⭐ "+score;
+    document.getElementById("mkCoins").textContent="🪙 "+fmtCoins(toBig(coins),profile.lang);
+    document.getElementById("mkTrip").textContent="🛒 "+Math.min(trip+1,totalTrips)+"/"+totalTrips;
+  }
+  function say(line){msg.textContent=line;hostSay("marketHost",charMeta("usagi"),line);speak(line,"usagi");}
+  function countIn(id){return basket.filter(function(b){return b.id===id;}).length;}
+  function drawList(){
+    document.getElementById("mkList").innerHTML=list.map(function(li){
+      var done=countIn(li.item.id)>=li.n;
+      return '<span class="listChip'+(done?" done":"")+'">'+li.item.icon+" × "+li.n+
+        " "+esc(R.shopItems[li.item.id])+(done?" ✓":"")+'</span>';
+    }).join("");
+  }
+  function startTrip(){
+    phase="shop";basket=[];paid=0;
+    var pool=shuffle(items);
+    list=pool.slice(0,3).map(function(it){return {item:it,n:rnd(1,2)};});
+    drawList();hud();drawShop();
+    say(R.marketHow);
+  }
+  function drawShop(){
+    stage.innerHTML=
+      '<div class="shelfGrid">'+items.map(function(it,i){
+        return '<button class="shelfBtn" data-item="'+i+'" aria-label="'+esc(R.shopItems[it.id])+" "+it.price+'">'+
+          '<span class="sIc" aria-hidden="true">'+it.icon+'</span>'+
+          '<span class="sName">'+esc(R.shopItems[it.id])+'</span>'+
+          '<span class="sPrice">'+it.price+" "+esc(R.yen)+'</span></button>';
+      }).join("")+'</div>'+
+      '<div class="basketBox"><div style="font-weight:800;font-size:1.25rem">'+esc(R.basket)+
+      ' · <span id="mkBasketCount">0</span></div>'+
+      '<div class="basketItems" id="mkBasket"></div></div>'+
+      '<button class="btn tdBigBtn" id="mkDone">'+esc(R.doneShopping)+'</button>';
+    drawBasket();
+    stage.querySelectorAll(".shelfBtn").forEach(function(btn){
+      btn.onclick=function(){
+        var it=items[parseInt(btn.getAttribute("data-item"),10)];
+        basket.push(it);sndPop();burstAt(btn);drawBasket();drawList();
+        say(R.added(countIn(it.id),R.shopItems[it.id],it.price));
+      };
+    });
+    document.getElementById("mkDone").onclick=function(){
+      for(var i=0;i<list.length;i++){
+        if(countIn(list[i].item.id)<list[i].n){
+          sndPop();say(R.needMore(R.shopItems[list[i].item.id]));return;
+        }
+      }
+      for(var j=0;j<basket.length;j++){
+        var li=list.filter(function(x){return x.item.id===basket[j].id;})[0];
+        if(!li||countIn(basket[j].id)>li.n){
+          sndPop();say(R.tooMuch(R.shopItems[basket[j].id]));return;
+        }
+      }
+      phase="pay";
+      total=basket.reduce(function(s,b){return s+b.price;},0);
+      score+=100;combo++;
+      var got=arcAward(combo,true,1,stage);coins+=toBig(got);
+      arcNoteCorrect(combo,null);hud();
+      drawPay();
+      say(R.totalIs(total)+" "+R.payHow);
+    };
+  }
+  function drawBasket(){
+    var box=document.getElementById("mkBasket");
+    if(!box)return;
+    document.getElementById("mkBasketCount").textContent=basket.length;
+    box.innerHTML=basket.length?basket.map(function(b,i){
+      return '<button class="basketItem" data-b="'+i+'" aria-label="'+esc(R.shopItems[b.id])+' 🧺">'+
+        b.icon+'</button>';
+    }).join(""):'<span class="trayEmpty">'+esc(R.basketEmpty)+'</span>';
+    box.querySelectorAll(".basketItem").forEach(function(btn){
+      btn.onclick=function(){
+        var removed=basket.splice(parseInt(btn.getAttribute("data-b"),10),1)[0];
+        sndClick();drawBasket();drawList();
+        say(R.removed(R.shopItems[removed.id]));
+      };
+    });
+  }
+  function drawPay(){
+    stage.innerHTML=
+      '<div class="ticketCard">'+esc(R.totalIs(total))+'<br><span id="mkPaid">'+
+      esc(R.paidIs(paid,total))+'</span></div>'+
+      '<div class="payCoins">'+[10,50,100].map(function(v){
+        return '<button class="payCoin" data-coin="'+v+'" aria-label="'+v+'">'+v+'</button>';
+      }).join("")+'</div>'+
+      '<button class="btn tdBigBtn" id="mkPay">'+esc(R.payBtn)+'</button>';
+    stage.querySelectorAll(".payCoin").forEach(function(btn){
+      btn.onclick=function(){
+        paid+=parseInt(btn.getAttribute("data-coin"),10);
+        sndCoin();burstAt(btn);
+        document.getElementById("mkPaid").textContent=R.paidIs(paid,total);
+        say(R.paidIs(paid,total));
+      };
+    });
+    document.getElementById("mkPay").onclick=function(){
+      if(paid<total){sndPop();say(R.payMore(total-paid));return;}
+      if(paid===total){
+        score+=100;combo++;
+        var got=arcAward(combo,true,2,stage);coins+=toBig(got);
+        arcNoteCorrect(combo,null);hud();
+        say(R.exactPay);sndMatch();confetti();
+        later(finishTrip,1600);
+      }else drawChange();
+    };
+  }
+  function drawChange(){
+    var change=paid-total;
+    var choices=shuffle([change,change+10,Math.max(10,change-10)].filter(function(v,i,a){
+      return a.indexOf(v)===i;}).concat(change===20?[40]:[]).slice(0,3));
+    if(choices.indexOf(change)<0)choices[0]=change;
+    stage.innerHTML=
+      '<div class="ticketCard">'+esc(R.changeQ(paid,total))+'</div>'+
+      '<div class="changeRow">'+choices.map(function(v){
+        return '<button class="changeBtn" data-change="'+v+'">'+v+" "+esc(R.yen)+'</button>';
+      }).join("")+'</div>';
+    say(R.changeQ(paid,total));
+    stage.querySelectorAll(".changeBtn").forEach(function(btn){
+      btn.onclick=function(){
+        var v=parseInt(btn.getAttribute("data-change"),10);
+        if(v===change){
+          btn.classList.add("good");score+=100;combo++;
+          var got=arcAward(combo,true,2,btn);coins+=toBig(got);
+          arcNoteCorrect(combo,null);hud();
+          sndMatch();confetti();say(R.changeGood(change));
+          later(finishTrip,1600);
+        }else{
+          btn.classList.add("wiggle");combo=0;sndPop();
+          say(R.changeRetry);
+          later(function(){btn.classList.remove("wiggle");},450);
+        }
+      };
+    });
+  }
+  function finishTrip(){
+    trip++;
+    if(trip>=totalTrips){
+      arcFinish("market",score,coins,R.marketWin,function(){showMarketGame(where);});
+    }else{
+      say(R.tripDone);later(startTrip,900);
+    }
+  }
+  startTrip();
+}
+
+/* ----- realistic: cooking together (fractions-lite) ----- */
+var RECIPES={
+ pancake:{icon:"🥞",grad:"linear-gradient(155deg,#e8590c,#ffb03a)",steps:[
+   {ing:"flour",icon:"🌾",n:2,unit:"halfCup"},{ing:"milk",icon:"🥛",n:1,unit:"cup"},
+   {ing:"egg",icon:"🥚",n:2,unit:"whole"},{ing:"honey",icon:"🍯",n:2,unit:"spoon"}]},
+ onigiri:{icon:"🍙",grad:"linear-gradient(155deg,#0a9384,#2fbf71)",steps:[
+   {ing:"rice",icon:"🍚",n:2,unit:"cup"},{ing:"tuna",icon:"🐟",n:2,unit:"spoon"},
+   {ing:"salt",icon:"🧂",n:1,unit:"spoon"},{ing:"nori",icon:"🌿",n:2,unit:"piece"}]},
+ salad:{icon:"🍓",grad:"linear-gradient(155deg,#c2255c,#ff8fab)",steps:[
+   {ing:"strawberry",icon:"🍓",n:4,unit:"whole"},{ing:"banana",icon:"🍌",n:2,unit:"whole"},
+   {ing:"orange",icon:"🍊",n:2,unit:"halfCup"},{ing:"sugar",icon:"🍬",n:1,unit:"spoon"}]}};
+function showCookingGame(recipeId){
+  window.scrollTo(0,0);
+  currentScreen={name:"arcadeCooking"};
+  stopArcade();clearTimers();applyLang();
+  var R=r10();
+  setBG(chosenEnvSrc()||JAPAN);
+  if(!recipeId||!RECIPES[recipeId]){
+    arcShell(R.cooking,
+      '<div class="shopScene">'+outfitBadgeHTML("chef")+sceneSVG("jp-kitchen",false,"sun")+'</div>'+
+      hostBarHTML(charMeta("usagi"),R.chefHello,"cookHost")+
+      '<div class="sectionTitle">'+esc(R.chooseRecipe)+'</div>'+
+      '<div class="recipeGrid">'+Object.keys(RECIPES).map(function(id){
+        var rc=RECIPES[id];
+        return '<button class="recipeCard" data-recipe="'+id+'" style="background:'+rc.grad+'">'+
+          '<span class="rcIc" aria-hidden="true">'+rc.icon+'</span>'+
+          '<span class="rcName">'+esc(R.recipes[id])+'</span>'+
+          '<span style="font-weight:700">'+esc(R.recipeSubs[id])+'</span></button>';
+      }).join("")+'</div>'+
+      '<div class="r9Msg" id="cookMsg" style="color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.55)">'+
+      esc(R.cookingHow)+'</div>');
+    app.querySelectorAll(".recipeCard").forEach(function(btn){
+      btn.onclick=function(){sndJump();showCookingGame(btn.getAttribute("data-recipe"));};
+    });
+    speak(R.chefHello,"usagi");
+    return;
+  }
+  var recipe=RECIPES[recipeId],steps=recipe.steps,step=0,added=0;
+  var score=0,coins=BigInt(0),combo=0,bowlIcons=[];
+  var totalSteps=steps.length+2; /* + halves + quarters */
+  arcShell(R.recipes[recipeId],
+    '<div class="shopScene">'+outfitBadgeHTML("chef")+sceneSVG("jp-kitchen",false,"sun")+'</div>'+
+    hostBarHTML(charMeta("usagi"),R.chefHello,"cookHost")+
+    arcHudHTML([["ckScore","⭐ 0"],["ckCoins","🪙 0"]])+
+    '<div class="stepDots" id="ckDots"></div>'+
+    '<div id="ckStage" style="width:100%;display:flex;flex-direction:column;align-items:center;gap:14px"></div>'+
+    '<div class="r9Msg" id="ckMsg" style="color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.55)"></div>');
+  var stage=document.getElementById("ckStage"),msg=document.getElementById("ckMsg");
+  function hud(){
+    document.getElementById("ckScore").textContent="⭐ "+score;
+    document.getElementById("ckCoins").textContent="🪙 "+fmtCoins(toBig(coins),profile.lang);
+    document.getElementById("ckDots").innerHTML=
+      Array.apply(null,{length:totalSteps}).map(function(_,i){
+        return '<span class="stepDot'+(i<step?" done":i===step?" now":"")+'"></span>';
+      }).join("");
+  }
+  function say(line){msg.textContent=line;hostSay("cookHost",charMeta("usagi"),line);speak(line,"usagi");}
+  function bowlHTML(){
+    return '<div class="bowlBox"><div class="bowlVisual" aria-hidden="true">🥣</div>'+
+      '<div class="bowlFill" aria-hidden="true">'+(bowlIcons.join("")||"✨")+'</div>'+
+      '<div style="font-weight:800">'+esc(R.stepOf(Math.min(step+1,totalSteps),totalSteps))+'</div></div>';
+  }
+  function drawStep(){
+    hud();
+    if(step<steps.length){
+      var st=steps[step];added=0;
+      var line=R.addStep(st.n,R[st.unit],R.ingNames[st.ing]);
+      stage.innerHTML=bowlHTML()+
+        '<button class="ingBtn" id="ckIng" aria-label="'+esc(R.ingNames[st.ing])+'">'+
+        '<span class="iIc" aria-hidden="true">'+st.icon+'</span>'+
+        '<span class="iName">'+esc(R.ingNames[st.ing])+'</span>'+
+        '<span style="font-weight:800;direction:ltr" id="ckCount">0 / '+st.n+'</span></button>';
+      say(line);
+      document.getElementById("ckIng").onclick=function(){
+        added++;bowlIcons.push(st.icon);sndPop();burstAt(this);
+        document.getElementById("ckCount").textContent=added+" / "+st.n;
+        var fillEl=stage.querySelector(".bowlFill");
+        if(fillEl)fillEl.textContent=bowlIcons.join("");
+        if(added>=st.n){
+          score+=60;combo++;
+          var got=arcAward(combo,true,1,this);coins+=toBig(got);
+          arcNoteCorrect(combo,null);sndMatch();
+          say(R.stepDone);step++;
+          later(drawStep,1200);
+        }else say(R.addedIng(added,st.n,R.ingNames[st.ing]));
+      };
+    }else if(step===steps.length){
+      drawCake(2,R.halfLabel,R.cutHalf);
+    }else if(step===steps.length+1){
+      drawCake(4,R.quarterLabel,R.cutQuarter);
+    }else{
+      score+=100;combo++;
+      var got2=arcAward(combo,true,2,stage);coins+=toBig(got2);
+      arcNoteCorrect(combo,null);hud();
+      say(R.taste);sndMatch();confetti();
+      later(function(){
+        arcFinish("cooking",score,coins,R.cookingWin,function(){showCookingGame(null);});
+      },1700);
+    }
+  }
+  function drawCake(pieces,label,line){
+    hud();
+    var shared=0;
+    stage.innerHTML=bowlHTML()+
+      '<div style="font-size:4rem;line-height:1.1" aria-hidden="true">🎂</div>'+
+      '<div class="cakeWrap">'+Array.apply(null,{length:pieces}).map(function(_,i){
+        return '<button class="cakePiece" data-piece="'+i+'" aria-label="'+esc(label)+'">'+
+          '🍰<span style="font-size:1.2rem">'+esc(label)+'</span></button>';
+      }).join("")+'</div>';
+    say(line);
+    stage.querySelectorAll(".cakePiece").forEach(function(btn){
+      btn.onclick=function(){
+        if(btn.classList.contains("shared"))return;
+        btn.classList.add("shared");shared++;sndPop();burstAt(btn);
+        say(R.shared(shared,pieces));
+        if(shared>=pieces){
+          score+=80;combo++;
+          var got=arcAward(combo,true,1,btn);coins+=toBig(got);
+          arcNoteCorrect(combo,null);sndMatch();confetti();
+          step++;later(drawStep,1300);
+        }
+      };
+    });
+  }
+  drawStep();
+}
+
+
+/* ===== round 11: counting songs + bedtime calm + parent settings +
+   place outfits (E3). All save data additive (toddlerSettings);
+   progress, coins, prizes, stickers and profiles untouched. ===== */
+var R11={
+ar:{songs:"أغاني العدّ 🎵",songsSub:"غنّي وعُدّ من ١ ل١٠: نجوم وسمك وفاكهة! دوس على اللي بينوّر!",
+ songStars:"أغنية النجوم ⭐",songStarsSub:"في سما الليل الهادية 🌙",
+ songFish:"أغنية السمك 🐠",songFishSub:"جوه المحيط الكبير 🌊",
+ songFruit:"أغنية الفاكهة 🍎",songFruitSub:"في شارع التسوق الياباني 🏮",
+ songHow:"دوس على اللي بينوّر وغنّي معانا العدد!",
+ songTap:function(w){return w+"! 🎵 برافو، كمّل الغنا!";},
+ songDone:"عشرة! خلّصت الأغنية كلها يا نجم! 🎉🎵",
+ replay:"غنّي تاني 🔁",chooseSong:"اختار أغنيتك 🎵",
+ bedtime:"وقت النوم الهادي 🌙",bedtimeSub:"نجمة بتتنفس بشويش، وعدّ نجوم نعسانة لحد ١٠… تصبح على خير!",
+ bedHow:"اتنفس مع النجمة بشويش، وبعدين دوس على النجوم النعسانة وعدّها لحد ١٠.",
+ bedOcean:"محيط الليل 🌊",bedRoom:"أوضة النوم 🛏️",
+ breatheIn:"خد نفس بشويش… 🌟",breatheOut:"طلّع النفس بشويش… 💤",
+ bedCount:function(w){return w+"… نجمة نعسانة 🌙";},
+ bedDone:"تصبح على خير يا بطل 🌙💤 أوساجي نعسان وبيقولك أحلام سعيدة!",
+ bedExit:"خروج للكبار 🏠",sleepy:"نعسان 🥱",
+ parentBtn:"إعدادات الكبار 🔑",
+ setTitle:"إعدادات ركن الصغار 🔑",
+ setSub:"للكبار بس: اختاروا اللي يناسب صغيركم. كل حاجة بتتحفظ على الجهاز ده.",
+ setVoice:"الإرشاد بالصوت 🗣️",setVoiceSub:"الأصوات بتشرح وتعدّ مع الصغير",
+ setMusic:"الموسيقى في ألعاب الصغار 🎵",setMusicSub:"الموسيقى الخلفية وألحان الأغاني",
+ setReminder:"تذكير لطيف بالراحة ⏰",setReminderSub:"كارت راحة ودود، من غير ما نقفل اللعب أبدًا",
+ setGames:"الألعاب اللي تظهر 🎲",setGamesSub:"شيل أي لعبة من ركن الصغار",
+ on:"شغال ✔",off:"مقفول",shown:"ظاهرة ✔",hidden:"مستخبية",
+ noReminder:"من غير تذكير",minutes:function(n){return "بعد "+n+" دقيقة";},
+ breakTitle:"وقت راحة صغيرة؟ 🌸",
+ breakText:"لعبنا كتير وحلو! خد راحة، اشرب مية، وبعدين كمّل لو حابب 💛",
+ breakContinue:"كمّل لعب ▶",breakBed:"وقت النوم الهادي 🌙",
+ outfitSchool:"كاب وشنطة راندوسيرو",outfitStreet:"كاب وشنطة تسوق",
+ outfitOcean:"ماسك غطس وزعانف",outfitChef:"طاقية شيف ومريلة",
+ outfitMarket:"مريلة السوق وسلة",outfitBed:"بيجامة وطاقية نوم",
+ outfitStation:"كاب سواق القطر",outfitKonbini:"شنطة الكونبيني"},
+en:{songs:"Counting Songs 🎵",songsSub:"Sing and count 1 to 10: stars, fish, and fruit! Tap the one that glows!",
+ songStars:"Star Song ⭐",songStarsSub:"In the quiet night sky 🌙",
+ songFish:"Fish Song 🐠",songFishSub:"Inside the big ocean 🌊",
+ songFruit:"Fruit Song 🍎",songFruitSub:"On the Japanese shopping street 🏮",
+ songHow:"Tap the glowing one and sing the number with us!",
+ songTap:function(w){return w+"! 🎵 Way to go, keep singing!";},
+ songDone:"Ten! You sang the whole song, superstar! 🎉🎵",
+ replay:"Sing again 🔁",chooseSong:"Choose your song 🎵",
+ bedtime:"Bedtime Calm 🌙",bedtimeSub:"A slowly breathing star and sleepy stars to count to 10… good night!",
+ bedHow:"Breathe slowly with the star, then tap the sleepy stars and count them to 10.",
+ bedOcean:"Night Ocean 🌊",bedRoom:"Bedroom 🛏️",
+ breatheIn:"Breathe in slowly… 🌟",breatheOut:"Breathe out slowly… 💤",
+ bedCount:function(w){return w+"… one sleepy star 🌙";},
+ bedDone:"Good night, hero 🌙💤 Sleepy Usagi wishes you sweet dreams!",
+ bedExit:"Grown-up exit 🏠",sleepy:"Sleepy 🥱",
+ parentBtn:"Grown-up Settings 🔑",
+ setTitle:"Toddler Corner Settings 🔑",
+ setSub:"For grown-ups: choose what fits your little one. Everything is saved on this device.",
+ setVoice:"Voice guidance 🗣️",setVoiceSub:"Voices explain and count along",
+ setMusic:"Music in toddler games 🎵",setMusicSub:"Background music and song melodies",
+ setReminder:"Gentle break reminder ⏰",setReminderSub:"A friendly break card, never a lockout",
+ setGames:"Games shown 🎲",setGamesSub:"Hide any game from Toddler Corner",
+ on:"On ✔",off:"Off",shown:"Shown ✔",hidden:"Hidden",
+ noReminder:"No reminder",minutes:function(n){return "After "+n+" min";},
+ breakTitle:"Time for a little break? 🌸",
+ breakText:"We played a lot and it was lovely! Rest a bit, drink some water, then keep playing if you like 💛",
+ breakContinue:"Keep playing ▶",breakBed:"Bedtime Calm 🌙",
+ outfitSchool:"Cap & randoseru bag",outfitStreet:"Cap & shopping bag",
+ outfitOcean:"Diving mask & fins",outfitChef:"Chef hat & apron",
+ outfitMarket:"Market apron & basket",outfitBed:"Pajamas & nightcap",
+ outfitStation:"Train conductor cap",outfitKonbini:"Konbini shopping bag"},
+ja:{songs:"かぞえうた 🎵",songsSub:"1から10まで うたって かぞえよう。ほし、さかな、くだもの！ ひかるのを タップ！",
+ songStars:"ほしの うた ⭐",songStarsSub:"しずかな よるの そらで 🌙",
+ songFish:"さかなの うた 🐠",songFishSub:"おおきな うみの なかで 🌊",
+ songFruit:"くだものの うた 🍎",songFruitSub:"にほんの しょうてんがいで 🏮",
+ songHow:"ひかっているのを タップして、いっしょに かずを うたおう！",
+ songTap:function(w){return w+"！ 🎵 やったね、つづけて うたおう！";},
+ songDone:"じゅう！ うたを ぜんぶ うたえたね！ 🎉🎵",
+ replay:"もういちど うたう 🔁",chooseSong:"うたを えらんでね 🎵",
+ bedtime:"おやすみの じかん 🌙",bedtimeSub:"ゆっくり いきをする ほしと、ねむい ほしを 10まで かぞえよう。おやすみなさい！",
+ bedHow:"ほしと ゆっくり いきをして、ねむい ほしを タップして 10まで かぞえてね。",
+ bedOcean:"よるの うみ 🌊",bedRoom:"ねる へや 🛏️",
+ breatheIn:"ゆっくり すって… 🌟",breatheOut:"ゆっくり はいて… 💤",
+ bedCount:function(w){return w+"… ねむい ほし 🌙";},
+ bedDone:"おやすみなさい、ヒーロー 🌙💤 ねむい うさぎが いい ゆめを ねがってるよ！",
+ bedExit:"おとなの 出口 🏠",sleepy:"ねむい 🥱",
+ parentBtn:"おとなの せってい 🔑",
+ setTitle:"ちいさいこコーナーの せってい 🔑",
+ setSub:"おとな向け：お子さんに 合うものを えらんでね。この きかいに ほぞんされるよ。",
+ setVoice:"こえの ガイド 🗣️",setVoiceSub:"こえで せつめいして いっしょに かぞえる",
+ setMusic:"ちいさいこゲームの おんがく 🎵",setMusicSub:"はいけいの おんがくと うたの メロディー",
+ setReminder:"やさしい きゅうけいの おしらせ ⏰",setReminderSub:"やさしい カードだけ。ロックは しないよ",
+ setGames:"みせる ゲーム 🎲",setGamesSub:"コーナーから ゲームを かくせるよ",
+ on:"オン ✔",off:"オフ",shown:"みせる ✔",hidden:"かくす",
+ noReminder:"おしらせ なし",minutes:function(n){return n+"ふんの あと";},
+ breakTitle:"すこし きゅうけい しようか？ 🌸",
+ breakText:"たくさん あそんだね！ すこし やすんで、おみずを のんで、また あそぼう 💛",
+ breakContinue:"つづけて あそぶ ▶",breakBed:"おやすみの じかん 🌙",
+ outfitSchool:"ぼうしと ランドセル",outfitStreet:"ぼうしと かいものバッグ",
+ outfitOcean:"ダイビングマスクと フィン",outfitChef:"コックぼうしと エプロン",
+ outfitMarket:"いちばの エプロンと かご",outfitBed:"パジャマと ナイトキャップ",
+ outfitStation:"でんしゃの しゃしょうぼうし",outfitKonbini:"コンビニの かいものバッグ"}};
+function r11(){return R11[profile.lang]||R11.ar;}
+
+/* ----- parent settings (additive, per profile) ----- */
+function tdSettings(){
+  if(!profile.toddlerSettings||typeof profile.toddlerSettings!=="object")
+    profile.toddlerSettings={voice:true,music:true,reminder:0,hidden:{}};
+  var s=profile.toddlerSettings;
+  if(typeof s.voice!=="boolean")s.voice=true;
+  if(typeof s.music!=="boolean")s.music=true;
+  if([0,10,15,20].indexOf(s.reminder)<0)s.reminder=0;
+  if(!s.hidden||typeof s.hidden!=="object")s.hidden={};
+  return s;
+}
+function tdMusicBlocked(){
+  return typeof currentScreen!=="undefined"&&currentScreen&&
+    String(currentScreen.name||"").indexOf("toddler")===0&&
+    typeof profile!=="undefined"&&profile&&tdSettings().music===false;
+}
+var TD_GAMES=[
+ {id:"match",el:"tdMatch",name:function(){return td().match;}},
+ {id:"count",el:"tdCount",name:function(){return td().count;}},
+ {id:"color",el:"tdColor",name:function(){return td().color;}},
+ {id:"shapes",el:"tdShapes",name:function(){return r9().shapes;}},
+ {id:"peek",el:"tdPeek",name:function(){return r9().peek;}},
+ {id:"animals",el:"tdAnimals",name:function(){return r9().animals;}},
+ {id:"trace",el:"tdTrace",name:function(){return r10().trace;}},
+ {id:"bigsmall",el:"tdBigSmall",name:function(){return r10().bigsmall;}},
+ {id:"samediff",el:"tdSameDiff",name:function(){return r10().samediff;}},
+ {id:"songs",el:"tdSongs",name:function(){return r11().songs;}},
+ {id:"bedtime",el:"tdBedtime",name:function(){return r11().bedtime;}}];
+/* gentle session reminder: a friendly card, never a lockout */
+var tdSessionStart=0,tdBreakShownAt=0,tdBreakTimer=null;
+function tdSessionTouch(){
+  if(!tdSessionStart)tdSessionStart=Date.now();
+  if(tdBreakTimer)return;
+  tdBreakTimer=setInterval(function(){
+    var s=tdSettings();
+    if(!s.reminder||!tdSessionStart)return;
+    if(String((currentScreen||{}).name||"").indexOf("toddler")!==0)return;
+    if(document.getElementById("tdBreakOv")||document.getElementById("tdWinOverlay"))return;
+    var since=Math.max(tdSessionStart,tdBreakShownAt);
+    if(Date.now()-since>=s.reminder*60000)showTdBreakCard();
+  },15000);
+}
+function showTdBreakCard(){
+  var R=r11();
+  tdBreakShownAt=Date.now();
+  var ov=document.createElement("div");ov.className="overlay";ov.id="tdBreakOv";
+  ov.innerHTML='<div class="overlayCard resultCard">'+
+    '<img class="usagiJump celebrateImg" src="'+USAGI+'" alt="Usagi">'+
+    '<div class="speech">'+esc(R.breakTitle)+'</div>'+
+    '<p style="font-weight:700">'+esc(R.breakText)+'</p>'+
+    '<div class="resultBtns">'+
+    '<button class="btn wide tdBigBtn" id="tdBreakGo">'+esc(R.breakContinue)+'</button>'+
+    '<button class="btn violet tdBigBtn" id="tdBreakBed">'+esc(R.breakBed)+'</button>'+
+    '<button class="btn ghost tdBigBtn" id="tdBreakHome">'+esc(td().home)+'</button>'+
+    '</div></div>';
+  document.body.appendChild(ov);
+  speak(R.breakText,"usagi");
+  document.getElementById("tdBreakGo").onclick=function(){ov.remove();sndClick();};
+  document.getElementById("tdBreakBed").onclick=function(){ov.remove();sndClick();showBedtime("ocean");};
+  document.getElementById("tdBreakHome").onclick=function(){ov.remove();sndClick();showHome();};
+}
+function showToddlerSettings(){
+  currentScreen={name:"toddlerSettings"};
+  clearTimers();applyLang();setBG(chosenEnvSrc()||JAPAN);
+  var R=r11(),D=td(),s=tdSettings();
+  function toggleBtn(id,on,label){
+    return '<button class="setToggle'+(on?" on":"")+'" id="'+id+'" aria-pressed="'+!!on+'">'+esc(label)+'</button>';
+  }
+  app.innerHTML='<div class="wrap">'+topBar('<button class="chip" id="setBackBtn">'+esc(D.back)+'</button>')+
+    '<h1 class="title" style="font-size:clamp(1.6rem,6vw,2.4rem)">'+esc(R.setTitle)+'</h1>'+
+    '<p class="subtitle">'+esc(R.setSub)+'</p>'+
+    '<div class="setPanel">'+
+    '<div class="setRow"><div><div class="setName">'+esc(R.setVoice)+'</div>'+
+      '<div class="setSub">'+esc(R.setVoiceSub)+'</div></div>'+
+      toggleBtn("setVoiceBtn",s.voice,s.voice?R.on:R.off)+'</div>'+
+    '<div class="setRow"><div><div class="setName">'+esc(R.setMusic)+'</div>'+
+      '<div class="setSub">'+esc(R.setMusicSub)+'</div></div>'+
+      toggleBtn("setMusicBtn",s.music,s.music?R.on:R.off)+'</div>'+
+    '<div class="setRow"><div><div class="setName">'+esc(R.setReminder)+'</div>'+
+      '<div class="setSub">'+esc(R.setReminderSub)+'</div></div>'+
+      '<div style="display:flex;gap:8px;flex-wrap:wrap">'+
+      [0,10,15,20].map(function(n){
+        return '<button class="setToggle'+(s.reminder===n?" on":"")+'" data-reminder="'+n+'">'+
+          esc(n===0?R.noReminder:R.minutes(n))+'</button>';
+      }).join("")+'</div></div>'+
+    '<div class="setRow"><div><div class="setName">'+esc(R.setGames)+'</div>'+
+      '<div class="setSub">'+esc(R.setGamesSub)+'</div></div></div>'+
+    TD_GAMES.map(function(g){
+      var shown=!s.hidden[g.id];
+      return '<div class="setRow"><div class="setName" style="font-size:1.05rem">'+esc(g.name())+'</div>'+
+        '<button class="setToggle'+(shown?" on":"")+'" data-game-toggle="'+g.id+'" aria-pressed="'+shown+'">'+
+        esc(shown?R.shown:R.hidden)+'</button></div>';
+    }).join("")+
+    '</div>'+
+    '<button class="btn teal tdBigBtn" id="setDoneBtn">'+esc(D.title)+'</button></div>';
+  wireTop();
+  document.getElementById("setBackBtn").onclick=function(){sndClick();showToddler();};
+  document.getElementById("setDoneBtn").onclick=function(){sndClick();showToddler();};
+  document.getElementById("setVoiceBtn").onclick=function(){
+    s.voice=!s.voice;save();sndClick();showToddlerSettings();};
+  document.getElementById("setMusicBtn").onclick=function(){
+    s.music=!s.music;save();sndClick();
+    if(!s.music)stopMusic();else updateMusicForScreen();
+    showToddlerSettings();};
+  app.querySelectorAll("[data-reminder]").forEach(function(b){
+    b.onclick=function(){
+      s.reminder=parseInt(b.getAttribute("data-reminder"),10);
+      tdSessionStart=Date.now();tdBreakShownAt=0;save();sndClick();showToddlerSettings();};
+  });
+  app.querySelectorAll("[data-game-toggle]").forEach(function(b){
+    b.onclick=function(){
+      var id=b.getAttribute("data-game-toggle");
+      if(s.hidden[id])delete s.hidden[id];else s.hidden[id]=true;
+      save();sndClick();showToddlerSettings();};
+  });
+}
+
+/* ----- E3 outfits: clear drawn prop overlays + label, faces untouched ----- */
+var OUTFITS={
+ school:{icons:"🧢🎒",key:"outfitSchool"},
+ street:{icons:"🧢🛍️",key:"outfitStreet"},
+ ocean:{icons:"🤿🩴",key:"outfitOcean"},
+ chef:{icons:"👨‍🍳",key:"outfitChef"},
+ market:{icons:"🧺🛒",key:"outfitMarket"},
+ bedtime:{icons:"🌙💤",key:"outfitBed"},
+ station:{icons:"🚃🧢",key:"outfitStation"},
+ konbini:{icons:"🛍️🏪",key:"outfitKonbini"}};
+function outfitMeta(kind){
+  var o=OUTFITS[kind]||OUTFITS.school;
+  return {icons:o.icons,ar:R11.ar[o.key],en:R11.en[o.key],ja:R11.ja[o.key]};
+}
+function outfitForPlace(placeId){
+  var p=placeMeta(placeId);
+  if(placeId==="jp-lunch"||placeId==="jp-kitchen")return outfitMeta("chef");
+  if(placeId==="jp-station")return outfitMeta("station");
+  if(placeId==="jp-konbini")return outfitMeta("konbini");
+  if(placeId==="eg-market")return outfitMeta("market");
+  if(p.group==="ocean")return outfitMeta("ocean");
+  if(p.group==="street")return outfitMeta("street");
+  return outfitMeta("school");
+}
+function outfitBadgeHTML(kind){
+  var o=outfitMeta(kind),img=charImg(profile.player.character,1);
+  var av=img?'<img src="'+img+'" alt="">':
+    '<span style="font-size:2.2rem">'+(charMeta(profile.player.character).face||"⭐")+'</span>';
+  return '<span class="propBadge" title="'+esc(o[profile.lang])+'">'+av+
+    '<span class="propIc" aria-hidden="true">'+o.icons+'</span>'+
+    '<span class="outfitLabel">'+esc(o[profile.lang])+'</span></span>';
+}
+
+/* ----- toddler corner: add songs + bedtime cards, parent entry, filter ----- */
+function r11ToddlerAugment(){
+  tdSessionTouch();
+  var R=r11(),s=tdSettings(),grid=app.querySelector(".tdGrid");
+  if(grid&&!document.getElementById("tdSongs")){
+    var extra=document.createElement("div");extra.style.display="contents";
+    extra.innerHTML=
+    '<button class="tdCard songs" id="tdSongs"><span class="tdIc" aria-hidden="true">🎵⭐🐠</span>'+
+      '<span class="tdName">'+esc(R.songs)+'</span><span class="tdSub">'+esc(R.songsSub)+'</span></button>'+
+    '<button class="tdCard bedtime" id="tdBedtime"><span class="tdIc" aria-hidden="true">🌙⭐💤</span>'+
+      '<span class="tdName">'+esc(R.bedtime)+'</span><span class="tdSub">'+esc(R.bedtimeSub)+'</span></button>';
+    grid.appendChild(extra);
+    document.getElementById("tdSongs").onclick=function(){sndJump();showCountingSongs();};
+    document.getElementById("tdBedtime").onclick=function(){sndJump();showBedtime("ocean");};
+  }
+  TD_GAMES.forEach(function(g){
+    var el=document.getElementById(g.el);
+    if(el&&s.hidden[g.id])el.style.display="none";
+  });
+  var places=document.getElementById("tdPlaces");
+  if(places&&!document.getElementById("tdParentBtn")){
+    var btn=document.createElement("button");
+    btn.className="btn ghost tdBigBtn";btn.id="tdParentBtn";
+    btn.textContent=R.parentBtn;
+    places.parentNode.insertBefore(btn,places.nextSibling);
+    btn.onclick=function(){sndClick();showParentGate("toddler");};
+  }
+}
+
+/* ----- counting songs: tap the glowing item, sing 1-10 ----- */
+var SONGS={
+ stars:{icon:"⭐",items:["⭐","🌟","✨","⭐","🌟","✨","⭐","🌟","✨","⭐"],
+   notes:[523,587,659,784,880,784,880,1047,1175,1319],scene:null},
+ fish:{icon:"🐠",items:["🐠","🐟","🐡","🐠","🐟","🐡","🐠","🐟","🐡","🐠"],
+   notes:[440,523,587,659,587,659,784,880,784,1047],scene:"ocean-reef"},
+ fruit:{icon:"🍎",items:["🍎","🍊","🍌","🍓","🍎","🍊","🍌","🍓","🍎","🍊"],
+   notes:[587,659,784,659,880,784,880,1047,880,1175],scene:"jp-shotengai"}};
+function songName(id){
+  var R=r11();
+  return id==="fish"?R.songFish:id==="fruit"?R.songFruit:R.songStars;
+}
+function songSub(id){
+  var R=r11();
+  return id==="fish"?R.songFishSub:id==="fruit"?R.songFruitSub:R.songStarsSub;
+}
+function nightSkySVG(){
+  var stars="";
+  for(var i=0;i<46;i++){
+    var x=(i*173)%790+5,y=(i*97)%330+12,r=1.6+(i%3);
+    stars+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#fef9c3" opacity="'+(0.45+(i%5)*0.12)+'"/>';
+  }
+  return '<svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" role="img" aria-label="">'+
+   '<defs><linearGradient id="songSky" x1="0" y1="0" x2="0" y2="1">'+
+   '<stop offset="0" stop-color="#0b1026"/><stop offset="1" stop-color="#312e81"/></linearGradient></defs>'+
+   '<rect width="800" height="450" fill="url(#songSky)"/>'+stars+
+   '<circle cx="688" cy="78" r="42" fill="#fef3c7"/><circle cx="710" cy="64" r="36" fill="#141c42"/>'+
+   '<ellipse cx="400" cy="470" rx="520" ry="90" fill="#1e2a5a"/></svg>';
+}
+function singerRowHTML(pajamas){
+  var R=r11(),hero=charMeta(profile.player.character),img=charImg(profile.player.character,1);
+  var bounce=profile.reduced?"":" singBounce";
+  return '<div class="singerRow">'+
+   '<figure><img class="'+bounce.trim()+'" src="'+USAGI+'" alt="Usagi">'+
+   '<figcaption>'+esc(charMeta("usagi")[profile.lang])+(pajamas?" "+R.sleepy:" 🎵")+'</figcaption></figure>'+
+   '<figure>'+(img?'<img class="'+bounce.trim()+'" src="'+img+'" alt="">':
+     '<span style="font-size:4.4rem">'+(hero.face||"⭐")+'</span>')+
+   '<figcaption>'+esc(playerName(profile.player,hero[profile.lang]))+
+   (pajamas?" "+R.sleepy:" 🎵")+'</figcaption></figure></div>';
+}
+function showCountingSongs(){
+  currentScreen={name:"toddlerSongs"};
+  clearTimers();applyLang();setBG(chosenEnvSrc()||JAPAN);tdSessionTouch();
+  var R=r11(),D=td();
+  app.innerHTML='<div class="wrap">'+topBar('<button class="chip" id="tdBackBtn">'+esc(D.back)+'</button>')+
+    '<h1 class="title" style="font-size:clamp(1.7rem,6vw,2.6rem)">'+esc(R.songs)+'</h1>'+
+    '<p class="subtitle">'+esc(R.songsSub)+'</p>'+
+    hostBarHTML(charMeta("usagi"),R.chooseSong,"songHost")+
+    singerRowHTML(false)+
+    '<div class="tdGrid">'+
+    ["stars","fish","fruit"].map(function(id){
+      return '<button class="tdCard songs" data-song="'+id+'"><span class="tdIc" aria-hidden="true">'+
+        SONGS[id].icon+'🎵</span><span class="tdName">'+esc(songName(id))+'</span>'+
+        '<span class="tdSub">'+esc(songSub(id))+'</span></button>';
+    }).join("")+'</div>'+stickerStripHTML()+'</div>';
+  wireTop();
+  document.getElementById("tdBackBtn").onclick=function(){sndClick();showToddler();};
+  app.querySelectorAll("[data-song]").forEach(function(b){
+    b.onclick=function(){sndJump();showCountingSong(b.getAttribute("data-song"));};
+  });
+  speak(R.chooseSong,"usagi");
+}
+function showCountingSong(id){
+  currentScreen={name:"toddlerSong",song:id};
+  clearTimers();applyLang();tdSessionTouch();
+  var R=r11(),D=td(),song=SONGS[id]||SONGS.stars,count=0,done=false;
+  setBG(id==="fruit"?JAPAN:EGYPT);
+  if(tdSettings().music===false)stopMusic();
+  var bg=song.scene?sceneSVG(song.scene,false,"sun"):nightSkySVG();
+  app.innerHTML='<div class="wrap">'+topBar('<button class="chip" id="tdBackBtn">'+esc(D.back)+'</button>')+
+    '<h1 class="title" style="font-size:clamp(1.7rem,6vw,2.6rem)">'+esc(songName(id))+'</h1>'+
+    hostBarHTML(charMeta("usagi"),R.songHow,"songHost")+
+    singerRowHTML(false)+
+    '<div class="bigCountNum" id="songNum" aria-live="polite">0</div>'+
+    '<div class="songStage"><div class="countBg">'+bg+'</div>'+
+    '<div class="songItems" id="songItems">'+song.items.map(function(ic,i){
+      return '<button class="songItem'+(i===0?" next":"")+'" data-i="'+i+'" aria-label="'+ic+" "+(i+1)+'">'+ic+
+        '<span class="cNum"></span></button>';
+    }).join("")+'</div></div>'+
+    '<div class="feedback" id="songMsg" style="color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.55)"></div>'+
+    '<button class="btn teal tdBigBtn" id="songReplay">'+esc(R.replay)+'</button>'+
+    stickerStripHTML()+'</div>';
+  wireTop();
+  document.getElementById("tdBackBtn").onclick=function(){sndClick();showCountingSongs();};
+  document.getElementById("songReplay").onclick=function(){sndClick();showCountingSong(id);};
+  var big=document.getElementById("songNum"),msg=document.getElementById("songMsg");
+  app.querySelectorAll(".songItem").forEach(function(btn){
+    btn.onclick=function(){
+      if(done)return;
+      var i=parseInt(btn.getAttribute("data-i"),10);
+      if(i!==count){
+        btn.classList.remove("wiggle");void btn.offsetWidth;btn.classList.add("wiggle");
+        var gentle=D.praise[count%D.praise.length];
+        msg.textContent=gentle;speak(gentle,"usagi");sndPop();return;
+      }
+      count++;
+      btn.classList.remove("next");btn.classList.add("sung");
+      btn.querySelector(".cNum").textContent=count;
+      var items=app.querySelectorAll(".songItem");
+      if(items[count])items[count].classList.add("next");
+      big.textContent=count;
+      big.classList.remove("pop");void big.offsetWidth;big.classList.add("pop");
+      /* melody note + a happy clap, music toggle respected */
+      if(tdSettings().music!==false&&profile.musicOn!==false)
+        tone(song.notes[count-1],.42,"triangle",0,.13,{harmonic:.22});
+      noiseBurst(.09,.02,.05,1800,"bandpass",{q:1.1});
+      burstAt(btn);
+      var word=D.nums[count-1],line=R.songTap(word);
+      msg.textContent=count+" — "+line;
+      hostSay("songHost",charMeta("usagi"),line);
+      if(count>=10){
+        done=true;confetti();
+        later(function(){
+          speak(R.songDone,"usagi");
+          toddlerWin("song-"+id,song.icon,function(){showCountingSong(id);});
+        },1150);
+      }
+    };
+  });
+  speak(R.songHow,"usagi");
+}
+
+/* ----- bedtime calm: breathing star + sleepy counting, no pressure ----- */
+function bedroomSVG(){
+  return '<svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" role="img" aria-label="">'+
+   '<rect width="800" height="450" fill="#1e2a5a"/>'+
+   '<rect y="340" width="800" height="110" fill="#312e81"/>'+
+   '<rect x="560" y="46" width="170" height="190" rx="14" fill="#0b1026" stroke="#8a5a2b" stroke-width="10"/>'+
+   '<circle cx="672" cy="104" r="34" fill="#fef3c7"/><circle cx="690" cy="92" r="28" fill="#0b1026"/>'+
+   '<g fill="#fef9c3"><circle cx="596" cy="84" r="3"/><circle cx="626" cy="150" r="2.6"/>'+
+   '<circle cx="700" cy="190" r="3"/><circle cx="600" cy="206" r="2.4"/></g>'+
+   '<rect x="70" y="270" width="430" height="92" rx="20" fill="#7c5cd6"/>'+
+   '<rect x="70" y="238" width="120" height="72" rx="18" fill="#ffffff"/>'+
+   '<path d="M70 310 Q285 262 500 310 L500 362 L70 362 Z" fill="#38b6e8"/>'+
+   '<text x="120" y="300" font-size="54">🐰</text>'+
+   '<text x="300" y="330" font-size="40">⭐ 🌙 ⭐</text>'+
+   '<rect x="120" y="70" width="190" height="120" rx="14" fill="#312e81" stroke="#ffd93c" stroke-width="6"/>'+
+   '<text x="150" y="150" font-size="52">🗻🌸</text>'+
+   '<text x="70" y="428" font-size="42">🧸 📚 🩴</text></svg>';
+}
+function bedtimeWin(scene){
+  var R=r11(),D=td(),data=ensureToddlerData();
+  data.stickers.push({icon:"🌙",game:"bedtime",at:Date.now()});
+  if(data.stickers.length>120)data.stickers=data.stickers.slice(-120);
+  data.plays.bedtime=(data.plays.bedtime||0)+1;
+  save();
+  var earned=awardCoins(BigInt(10),null);
+  tone(392,.7,"sine",0,.035,{harmonic:.15});
+  tone(523,.9,"sine",.35,.03,{harmonic:.15});
+  var ov=document.createElement("div");ov.className="overlay";ov.id="tdWinOverlay";
+  ov.innerHTML='<div class="overlayCard resultCard" style="background:linear-gradient(170deg,#1e2a5a,#312e81);color:#fff">'+
+    '<img class="celebrateImg" src="'+USAGI+'" alt="Usagi" style="height:130px">'+
+    '<div style="font-size:3.6rem;line-height:1.1" aria-hidden="true">🌙💤</div>'+
+    '<div class="speech" style="color:#17324f">'+esc(R.bedDone)+'</div>'+
+    '<div class="coinLine" style="color:#fff">🪙 +'+esc(fmtCoins(earned,profile.lang))+
+    '<small>'+esc(D.stickers)+' · '+data.stickers.length+'</small></div>'+
+    '<div class="resultBtns">'+
+    '<button class="btn wide tdBigBtn" id="bedAgain">'+esc(D.again)+'</button>'+
+    '<button class="btn teal tdBigBtn" id="bedCorner">'+esc(D.title)+'</button>'+
+    '<button class="btn ghost tdBigBtn" id="bedHome">'+esc(D.home)+'</button>'+
+    '</div></div>';
+  document.body.appendChild(ov);
+  speak(R.bedDone,"usagi");
+  document.getElementById("bedAgain").onclick=function(){ov.remove();sndClick();showBedtime(scene);};
+  document.getElementById("bedCorner").onclick=function(){ov.remove();sndClick();showToddler();};
+  document.getElementById("bedHome").onclick=function(){ov.remove();sndClick();showHome();};
+}
+function showBedtime(scene){
+  currentScreen={name:"toddlerBedtime",scene:scene||"ocean"};
+  clearTimers();applyLang();tdSessionTouch();
+  var R=r11(),D=td(),count=0,done=false,breathIn=true;
+  scene=scene==="room"?"room":"ocean";
+  setBG(EGYPT);
+  if(tdSettings().music===false)stopMusic();
+  var items=["⭐","🐑","🌙","⭐","🐑","⭐","🌙","🐑","⭐","🌙"];
+  app.innerHTML='<div class="wrap">'+topBar('<button class="chip" id="tdBackBtn">'+esc(D.back)+'</button>')+
+    '<h1 class="title" style="font-size:clamp(1.7rem,6vw,2.6rem)">'+esc(R.bedtime)+'</h1>'+
+    hostBarHTML(charMeta("usagi"),R.bedHow,"bedHost")+
+    '<div class="yawnRow">'+singerRowHTML(true)+
+      '<span class="pjBadge">'+outfitMeta("bedtime").icons+" "+esc(outfitMeta("bedtime")[profile.lang])+'</span></div>'+
+    '<div class="placeToggles">'+
+    '<button class="chip'+(scene==="ocean"?" sel":"")+'" id="bedOceanBtn" style="min-height:64px;font-size:1.1rem">'+esc(R.bedOcean)+'</button>'+
+    '<button class="chip'+(scene==="room"?" sel":"")+'" id="bedRoomBtn" style="min-height:64px;font-size:1.1rem">'+esc(R.bedRoom)+'</button>'+
+    '</div>'+
+    '<div class="bedStage">'+(scene==="room"?bedroomSVG():sceneSVG("ocean-reef",true,"sun"))+'</div>'+
+    '<div class="breathWrap"><div class="breathStar" aria-hidden="true">⭐</div>'+
+    '<div class="breathText" id="breathText">'+esc(R.breatheIn)+'</div></div>'+
+    '<div class="bigCountNum" id="bedNum" aria-live="polite" style="font-size:clamp(3rem,12vw,4.6rem)">0</div>'+
+    '<div class="sleepItems" id="sleepItems">'+items.map(function(ic,i){
+      return '<button class="sleepItem" data-i="'+i+'" aria-label="'+ic+" "+(i+1)+'">'+ic+
+        '<span class="cNum"></span></button>';
+    }).join("")+'</div>'+
+    '<div class="feedback" id="bedMsg" style="color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.55)"></div>'+
+    '<button class="btn ghost tdBigBtn" id="bedExitBtn">'+esc(R.bedExit)+'</button>'+
+    stickerStripHTML()+'</div>';
+  wireTop();
+  document.getElementById("tdBackBtn").onclick=function(){sndClick();showToddler();};
+  document.getElementById("bedExitBtn").onclick=function(){sndClick();showHome();};
+  document.getElementById("bedOceanBtn").onclick=function(){sndClick();showBedtime("ocean");};
+  document.getElementById("bedRoomBtn").onclick=function(){sndClick();showBedtime("room");};
+  var big=document.getElementById("bedNum"),msg=document.getElementById("bedMsg");
+  /* slow breathing words; the star itself is CSS, off with reduced motion */
+  (function breathe(){
+    var el=document.getElementById("breathText");
+    if(!el||done)return;
+    el.textContent=breathIn?R.breatheIn:R.breatheOut;
+    if(profile.sfxOn!==false&&tdSettings().music!==false)
+      tone(breathIn?330:262,1.6,"sine",0,.018,{harmonic:.1});
+    breathIn=!breathIn;
+    later(breathe,4000);
+  })();
+  app.querySelectorAll(".sleepItem").forEach(function(btn){
+    btn.onclick=function(){
+      if(done)return;
+      if(btn.classList.contains("counted")){
+        msg.textContent=R.sleepy+" 🌙";sndPop();return;
+      }
+      count++;
+      btn.classList.add("counted");
+      btn.querySelector(".cNum").textContent=count;
+      big.textContent=count;
+      tone(262+count*22,.55,"sine",0,.03,{harmonic:.14});
+      var word=D.nums[count-1],line=R.bedCount(word);
+      msg.textContent=count+" — "+line;
+      speak(word+"…","usagi");
+      if(count>=10){
+        done=true;
+        later(function(){bedtimeWin(scene);},1200);
+      }
+    };
+  });
+  speak(R.bedHow,"usagi");
 }
 
 /* ---------- init: restore a saved player, or create the first one ---------- */
