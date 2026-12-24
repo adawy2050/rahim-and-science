@@ -2936,7 +2936,7 @@ var POWERS={
 var POWER_VALS={lucky:[10,20,30],nitro:[25,50,80],hint:[1,2,3],magnet:[1,2,3],
   shield:[1,2,3],double:[50,75,100],slow:[3,5,8],heart:[1,2,3],combo:[1,2,3],
   cheer:[10,25,50]};
-var PL={
+var PWL={ /* hero-power labels; PL/pl() below belong to Places */
  ar:{title:"قوة البطل ⚡",locked:"القوة مقفولة 🔒",now:"قوتك دلوقتي",
   next:"المستوى اللي جاي",max:"القوة في أقصاها! ⭐ رقّي أكتر عشان التاج والهالة 👑",
   active:"شغالة",charges:function(n){return "فاضل ×"+n;},
@@ -2956,7 +2956,7 @@ var PL={
   unlockBuy:function(price){return price+"まいで かって、レベル1に すると パワーが オンに なるよ！ 🛒";},
   onLine:function(name,desc){return "⚡ パワーが オンに なって つよく なった："+name+" — "+desc;}}
 };
-function pl(){return PL[profile.lang]||PL.ar;}
+function pwl(){return PWL[profile.lang]||PWL.ar;}
 function powerOf(id){
   var def=POWERS[id];if(!def)return null;
   var level=charLevelOf(id);
@@ -3053,7 +3053,7 @@ function powerBadgeHTML(id){
 }
 function powerCardHTML(c,lockedChar){
   var p=powerOf(c.id);if(!p)return "";
-  var L=pl(),cost=upgradeCost(p.level);
+  var L=pwl(),cost=upgradeCost(p.level);
   var now,next;
   if(lockedChar){
     now='<div class="pDesc">'+esc(L.locked)+"<br>"+esc(powerDesc(p,1))+"</div>";
@@ -3075,7 +3075,7 @@ function powerChipHTML(){
   var p=activePower();if(!p)return "";
   var left=powerChargesLeft(p.kind);
   return '<button class="chip powerChip'+(p.tier?"":" locked")+'" id="powerChip" aria-label="'+
-    esc(pl().title+" "+powerName(p))+'">'+p.icon+" "+esc(powerName(p))+
+    esc(pwl().title+" "+powerName(p))+'">'+p.icon+" "+esc(powerName(p))+
     (p.tier?" Lv "+p.level+" ⚡"+(left!=null?" ×"+left:""):" 🔒")+"</button>";
 }
 function updatePowerChip(){
@@ -3247,7 +3247,7 @@ function showShopCelebration(c,line,playId){
     lvStarsHTML(c.id)+
     (powerOf(c.id)&&powerOf(c.id).tier>0
       ?'<div style="font-weight:800;line-height:1.5">'+
-        esc(pl().onLine(powerName(powerOf(c.id)),
+        esc(pwl().onLine(powerName(powerOf(c.id)),
           powerDesc(powerOf(c.id),powerOf(c.id).tier)))+'</div>'
       :powerCardHTML(c,false))+
     '<div style="font-weight:800">'+esc(L.balanceLine(fmtCoins(coinsOf(profile),profile.lang)))+'</div>'+
